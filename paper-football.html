@@ -842,13 +842,32 @@ function startKick(kind) {
   const r = kind === 'pat' ? Math.random : rng(G.seed + (kind === 'st' ? G.st.n : kind === 'ch' ? G.ch.i : 0) * 7919);
   G.kick = { kind, Zp, crossed: false, result: null, ghosts: [], t0: gt,
     ball: { x: 0, z: 0, h: 0, vx: 0, vz: 0, vh: 0, rot: 0, spin: 0 },
-    fan: dkPlan ? dkPlan.fan : fanMax ? { dir: r() < 0.5 ? 1 : -1, max: fanMax, speed: Math.min(3, 1.1 + fanSpeed + r() * 0.6), phase: r() * 6.28, ang: 0 } : null };
+    fan: dkPlan ? dkPlan.fan : fanMax ? makeFan(r, fanMax, fanSpeed) : null };
   G.state = 'kaim'; hud(); prompt();
 }
+// An oscillating desk fan: the head swivels across the kick on an uneven beat (its sweep speeds up
+// and slows down), and the motor surges in random gusts on top. Everything comes from the kick's
+// seeded random numbers and runs on time since the kick appeared, so a challenge or Daily Kick
+// blows the same for everyone, but it never settles into a rhythm you can count.
+function makeFan(r, max, extraSpeed) {
+  const f = { dir: r() < 0.5 ? 1 : -1, max, ang: 0, face: 0,
+    period: (2.3 + r() * 1.7) / (1 + (extraSpeed || 0)), ph: r() * 6.283,
+    wob: 0.5 + r() * 0.7, wf: 0.35 + r() * 0.45, wph: r() * 6.283, gusts: [] };
+  for (let t = r() * 1.5; t < 40; t += 0.9 + r() * 2.8) f.gusts.push({ t, d: 0.45 + r() * 1.1, a: 0.4 + r() * 0.6 });
+  return f;
+}
+function fanWind(f, t) {
+  const th = 6.283 * t / f.period + f.ph + f.wob * Math.sin(6.283 * f.wf * t + f.wph);
+  const s = 0.5 + 0.5 * Math.sin(th);
+  f.face = s * s;                                           // 1 = pointing straight across the kick
+  let gust = 0;
+  for (const g of f.gusts) { if (g.t > t) break; const u = (t - g.t) / g.d; if (u < 1) gust += g.a * Math.sin(Math.PI * u) ** 2; }
+  return f.dir * f.max * Math.min(1, 0.12 + 1.04 * f.face * (0.75 + 0.5 * Math.min(1, gust)));   // averages what the old fan blew
+}
+const WIND_FULL = 260;                                      // the strongest fan, for gauges that read the same in every mode
 function windNow() {
   const f = G && G.kick && G.kick.fan; if (!f) return 0;
-  const s = 0.5 + 0.5 * Math.sin((gt - G.kick.t0) * f.speed + f.phase);
-  return f.dir * f.max * (0.12 + 0.88 * s * s);
+  return fanWind(f, gt - G.kick.t0);
 }
 function kickWorld(v, ang) {
   const b = G.kick.ball, horiz = v * Math.cos(ELEV);
@@ -2432,8 +2451,10 @@ function drawKick() {
   drawArms(Zp, def);
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, A[1]); ctx.clip(); drawOpponent(Zp, def); ctx.restore();
 
-  if (b.z >= Zp) { drawKickBall(); drawHands(Zp, def); } else { drawHands(Zp, def); drawKickBall(); }
-  if (k.fan) drawFan();
+  const fz = k.fan ? fanSpot().z : -1e9;
+  if (b.z >= Zp) { drawKickBall(); drawHands(Zp, def); if (k.fan) drawFan(); }
+  else { drawHands(Zp, def); if (b.z >= fz) { drawKickBall(); if (k.fan) drawFan(); } else { if (k.fan) drawFan(); drawKickBall(); } }
+  if (k.fan) drawWindLines();
   ctx.restore();
   drawParts(false);
 }
@@ -2572,7 +2593,33 @@ function drawHands(Zp, def) {
     });
     ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 2.4 * k;
     line(PX(-6.5), Y(TOPH - 10), PX(-6.5), Y(74)); ctx.restore();
+    if (G.kick.fan) streamer(PX(0), Y(TOPH - 8), k, s);
   }
+  ctx.restore();
+}
+// A ribbon tied round each upright: hangs limp in a lull, streams sideways in a gust.
+// It reads the wind right where you are aiming, so you can time the kick without looking away.
+function streamer(x, y, k, s) {
+  const w = windNow(), n = Math.min(1, Math.abs(w) / WIND_FULL), dir = Math.sign(w) || 1, len = 108 * k, t = gt * (7 + 12 * n);
+  const c = [];                                             // centre line, knot outwards
+  for (let i = 0; i <= 8; i++) {
+    const u = i / 8, wave = Math.sin(t - i * 0.9 + s) * (3 + 10 * n) * k * u;
+    c.push([x + dir * len * u * (0.12 + 0.88 * n) + (1 - n) * wave * 0.5, y + len * u * (1 - n) * 0.92 + n * wave]);
+  }
+  const L = [], Rr = [];
+  c.forEach(([px, py], i) => {                               // fabric strip, tapering to a ragged tail
+    const [qx, qy] = c[Math.min(i + 1, 8)], [ox, oy] = c[Math.max(i - 1, 0)];
+    let nx = -(qy - oy), ny = qx - ox; const m = Math.hypot(nx, ny) || 1; nx /= m; ny /= m;
+    const hw = (8.5 - 4.5 * i / 8) * k;
+    L.push([px + nx * hw, py + ny * hw]); Rr.push([px - nx * hw, py - ny * hw]);
+  });
+  ctx.save(); ctx.lineJoin = 'round';
+  ctx.beginPath(); L.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
+  const tip = c[8]; ctx.lineTo(tip[0] + dir * 4 * k, tip[1] + 2 * k);
+  for (let i = 8; i >= 0; i--) ctx.lineTo(Rr[i][0], Rr[i][1]);
+  ctx.closePath();
+  ctx.fillStyle = s < 0 ? C.gold : C.p2; ctx.strokeStyle = C.outline; ctx.lineWidth = Math.max(1.4, 2.4 * k); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = C.outline; ctx.beginPath(); ctx.arc(x, y, 4 * k, 0, 7); ctx.fill();   // the knot
   ctx.restore();
 }
 function drawKickBall() {
@@ -2590,25 +2637,34 @@ function drawKickBall() {
   const squash = flying ? Math.max(0.16, Math.abs(Math.cos(b.rot))) : 1;
   drawPaper(sx, sy - BR * kk * 0.5 * squash, -Math.PI / 2 + (flying ? b.rot * 0.12 : 0), BR * kk, team, { squash, shadow: false });
 }
-// Oscillating desk fan parked on one side of the table; streaks show the gust
+// The desk fan stands on the table halfway down the kick, off to one side, blowing across the ball's path.
+// It is pulled in toward the middle as far as it takes to stay on screen.
 const streaks = Array.from({ length: 30 }, () => ({ x: Math.random(), y: Math.random(), l: 12 + Math.random() * 28, s: 0.6 + Math.random() * 0.8 }));
-function drawFan() {
-  const f = G.kick.fan, w = windNow(), n = Math.abs(w) / f.max;
+function fanSpot() {
+  const k = G.kick, z = Math.min(230, k.Zp * 0.42), kk = proj(0, z, 0)[2];
+  return { x: -k.fan.dir * Math.min(TW - 34, (W / 2 - 74) / kk), z };
+}
+function drawWindLines() {
+  const w = windNow(), n = Math.min(1, Math.abs(w) / WIND_FULL);
   ctx.save(); ctx.lineCap = 'round';
   for (const p of streaks) {
-    const x = p.x * (W + 80) - 40, y = L.hz + 20 + p.y * 300, len = p.l * (0.4 + n * 1.2);
-    ctx.strokeStyle = `rgba(255,255,255,${0.1 + n * 0.5})`; ctx.lineWidth = 2.5;
+    const x = p.x * (W + 80) - 40, y = L.hz + 30 + p.y * 300, len = p.l * (0.3 + n * 1.4);
+    ctx.strokeStyle = `rgba(255,255,255,${0.06 + n * 0.5})`; ctx.lineWidth = 2.5;
     line(x, y, x - Math.sign(w || 1) * len, y);
   }
   ctx.restore();
-  const x = f.dir > 0 ? L.cx - TW + 60 : L.cx + TW - 60, y = L.hz + 210, face = 0.45 + 0.55 * n;
-  ctx.save(); ctx.translate(x, y); ctx.scale(1.55, 1.55); ctx.lineJoin = 'round';
+}
+function drawFan() {
+  const f = G.kick.fan, w = windNow(), n = Math.min(1, Math.abs(w) / WIND_FULL);
+  const spot = fanSpot(), [sx, sy, kk] = proj(spot.x, spot.z, 0), sc = kk * 1.3;
+  const turn = 0.4 + 0.6 * f.face;                          // the head foreshortens as it swivels away
+  ctx.save(); ctx.translate(sx, sy - 40 * sc); ctx.scale(sc, sc); ctx.lineJoin = 'round';
   ctx.strokeStyle = C.outline; ctx.lineWidth = 2.2;
   ctx.save(); ctx.shadowColor = 'rgba(30,10,0,.45)'; ctx.shadowBlur = 8 * blurK; ctx.shadowOffsetY = 4 * blurK;
   ctx.fillStyle = C.metal; ctx.beginPath(); ctx.ellipse(0, 40, 24, 8, 0, 0, 7); ctx.fill(); ctx.restore();
   ctx.fillStyle = C.metal; ctx.beginPath(); ctx.ellipse(0, 40, 24, 8, 0, 0, 7); ctx.stroke();
   rr(-4, 16, 8, 24, 3); fillStroke();
-  ctx.save(); ctx.rotate(f.dir * (1 - n) * 0.25); ctx.scale(face, 1);
+  ctx.save(); ctx.translate(f.dir * (1 - f.face) * 4, 0); ctx.rotate(f.dir * (1 - f.face) * 0.22); ctx.scale(turn, 1);
   ctx.fillStyle = 'rgba(214,236,246,.6)'; ctx.beginPath(); ctx.arc(0, 0, 27, 0, 7); ctx.fill();
   for (let i = 0; i < 3; i++) {
     ctx.save(); ctx.rotate(f.ang + i * 2.0944);
@@ -2621,10 +2677,9 @@ function drawFan() {
   ctx.beginPath(); ctx.arc(0, 0, 17, 0, 7); ctx.stroke();
   ctx.strokeStyle = C.outline; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(0, 0, 27, 0, 7); ctx.stroke();
   ctx.restore();
-  ctx.font = '11px ' + FD; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
-  ctx.lineWidth = 3; ctx.strokeStyle = C.outline; ctx.strokeText('WIND', 0, 60); ctx.fillStyle = '#fff'; ctx.fillText('WIND', 0, 60);
-  const bars = Math.ceil(n * 5);
-  for (let i = 0; i < 5; i++) { ctx.fillStyle = i < bars ? C.gold : 'rgba(255,255,255,.3)'; ctx.lineWidth = 1.2; rr(-17 + i * 7, 64, 5.5, 7, 1.5); fillStroke(); }
+  // gauge on the base: five bars against the strongest fan in the game
+  const bars = Math.ceil(n * 5 - 0.05);
+  for (let i = 0; i < 5; i++) { ctx.fillStyle = i < bars ? C.gold : 'rgba(255,255,255,.3)'; ctx.lineWidth = 1.2; rr(-17 + i * 7, 51, 5.5, 7, 1.5); fillStroke(); }
   ctx.restore();
 }
 function drawSwipe() {
@@ -2645,7 +2700,7 @@ function dailyKick(n, i) {
   const r = rng(n * 104729 + i * 7919 + 17);
   const Zp = [330, 375, 420, 465, 510][i] + Math.round(r() * 30);
   const max = i === 0 ? 0 : Math.round([90, 130, 170, 210][i - 1] * (0.8 + r() * 0.4));
-  return { Zp, fan: max ? { dir: r() < 0.5 ? 1 : -1, max, speed: 1.1 + r() * 0.7, phase: r() * 6.28, ang: 0 } : null };
+  return { Zp, fan: max ? makeFan(r, max, 0) : null };
 }
 let daily = { n: 0, res: [] };
 try { Object.assign(daily, JSON.parse(localStorage.getItem('pf-daily') || '{}')); } catch (e) {}
@@ -2848,8 +2903,8 @@ function update(dt) {
     } else if (k.ghosts.length) k.ghosts.shift();
     const f = k.fan;
     if (f) {
-      const w = windNow(), nn = Math.abs(w) / f.max; f.ang += dt * (5 + 30 * nn);
-      for (const p of streaks) { p.x += (w / f.max) * 0.9 * p.s * dt + Math.sign(w) * 0.05 * dt; if (p.x > 1) p.x -= 1; if (p.x < 0) p.x += 1; }
+      const w = windNow(), nn = Math.min(1, Math.abs(w) / WIND_FULL); f.ang += dt * (5 + 34 * nn);
+      for (const p of streaks) { p.x += (w / WIND_FULL) * 1.1 * p.s * dt + Math.sign(w) * 0.04 * dt; if (p.x > 1) p.x -= 1; if (p.x < 0) p.x += 1; }
     }
   }
 }
