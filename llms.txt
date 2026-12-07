@@ -22,6 +22,7 @@ DahVio Studios is an independent software studio founded by Ray Ro. The studio p
 
 - [Hydrate or Diedrate](https://dahvio.com/hydrate): Water tracker with a dark sense of humor. Fast-log servings, a status system from Desiccating to Preserved, and reminders that read like official dehydration notices.
 - [Rant & Private Burn Journal](https://dahvio.com/rant): Private iPhone journal for messy thoughts, voice notes, Sparks, and letting go (formerly Ember Journal). Write what you can't text. Keep what helps. Burn what doesn't.
+- [DBT Skills & Diary Card](https://dahvio.com/dbt-daily): Free DBT diary card app for iPhone with no subscription and no account. Rate mood, anxiety, urges and stress, log the DBT skills you used, and export a CSV for your therapist. Works offline, no streaks. Not a crisis service.
 - [Confidence Daily](https://dahvio.com/confidence-daily): Premium wellness app with an 8-week structured confidence-building program. Daily practices and progress tracking.
 - [MySocialBattery](https://mysocialbattery.app): Social energy tracking app for introverts.
 - [SplitSecond Pay](https://splitsecondpay.com): iOS bill-splitting app for real-world use.
