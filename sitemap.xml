@@ -150,6 +150,18 @@
 
     <!-- App Landing Pages -->
     <url>
+        <loc>https://dahvio.com/confidence-daily</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://dahvio.com/confidence-daily-about</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
         <loc>https://dahvio.com/just-walk</loc>
         <lastmod>2026-09-01</lastmod>
         <changefreq>monthly</changefreq>
