@@ -273,6 +273,12 @@
 
     <!-- Games -->
     <url>
+        <loc>https://dahvio.com/mile-marker-v2</loc>
+        <lastmod>2026-12-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://dahvio.com/paper-football</loc>
         <lastmod>2026-10-16</lastmod>
         <changefreq>monthly</changefreq>
