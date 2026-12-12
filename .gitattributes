@@ -1,0 +1,3 @@
+# Impeccable's launcher is a POSIX shell script: a CRLF checkout
+# (core.autocrlf=true on Windows) breaks its #!/bin/sh line.
+.claude/skills/impeccable/scripts/impeccable text eol=lf
