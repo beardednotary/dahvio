@@ -1,0 +1,13 @@
+# Keep repo tooling and private notes off dahvio.com.
+# Vercel serves every deployed file, dot-folders included.
+
+# Claude Code and Impeccable design tooling
+/.claude/
+/.impeccable/
+/PRODUCT.md
+/.gitattributes
+
+# Local Python scripts (the IndexNow key .txt file stays public)
+/indexnow.py
+/tools/*.py
+__pycache__/
