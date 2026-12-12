@@ -40,6 +40,63 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/dahvio.css">
+    <style>
+        /* Page-local: a shorter hero, and the product-line index that
+           sits at the bottom of it so every line is one tap away. */
+        .hero {
+            padding: 4.5rem 0 3.5rem;
+        }
+
+        .hero h1 {
+            margin-bottom: 1.25rem;
+        }
+
+        .line-index {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            margin-top: 2.5rem;
+            border-top: 1px solid var(--rule);
+            border-left: 1px solid var(--rule);
+        }
+
+        .line-index a {
+            display: flex;
+            align-items: baseline;
+            gap: 0.75rem;
+            min-height: 3rem;
+            padding: 0.8rem 1rem;
+            border-right: 1px solid var(--rule);
+            border-bottom: 1px solid var(--rule);
+            font-weight: 500;
+            font-size: 0.9375rem;
+            text-decoration: none;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .line-index .mono {
+            color: var(--accent);
+        }
+
+        .line-index a:is(:hover, :focus-visible) {
+            background: var(--raise);
+            color: var(--accent);
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 3rem 0 2.5rem;
+            }
+
+            .line-index {
+                grid-template-columns: repeat(2, 1fr);
+                margin-top: 2rem;
+            }
+
+            .line-index a {
+                padding: 0.8rem 0.875rem;
+            }
+        }
+    </style>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-RW9L8BTBBW"></script>
@@ -68,18 +125,25 @@
     <section class="hero">
         <div class="container">
             <h1>Tools for people whose jobs have standards.</h1>
-            <p>DahVio Studios is a one-person studio in Long Beach, California. Most of what I build is scoring and reference work — a service member's PT test, a hazmat placard, a firefighter's CPAT, a promotion board. Where there's a published standard, the standard is the product: if the number is wrong, the app is worthless, so the numbers come straight from the regulation.</p>
-            <p>The rest is what a working studio picks up along the way — browser extensions, earlier apps, a few web properties. All of it shipped.</p>
+            <p>A one-person studio in Long Beach, California. Where there's a published standard, the standard is the product: if the number is wrong, the app is worthless, so the numbers come straight from the regulation.</p>
             <div class="hero-meta mono">
                 <span>Solo developer</span>
                 <span>Marine Corps veteran</span>
                 <span>Father of two</span>
                 <span>Long Beach, CA</span>
             </div>
+            <nav class="line-index" id="work" aria-label="Product lines">
+                <a href="#military"><span class="mono">01</span>Military</a>
+                <a href="#field-trade"><span class="mono">02</span>Field &amp; trade</a>
+                <a href="#games"><span class="mono">03</span>Games</a>
+                <a href="#wellness"><span class="mono">04</span>Wellness</a>
+                <a href="#extensions"><span class="mono">05</span>Extensions</a>
+                <a href="#more"><span class="mono">06</span>Also shipped</a>
+            </nav>
         </div>
     </section>
 
-    <section class="section" id="work">
+    <section class="section" id="military">
         <div class="container">
             <div class="section-head">
                 <span class="section-num mono">01</span>
@@ -185,7 +249,7 @@
         </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="field-trade">
         <div class="container">
             <div class="section-head">
                 <span class="section-num mono">02</span>
@@ -237,13 +301,137 @@
         </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="games">
         <div class="container">
             <div class="section-head">
                 <span class="section-num mono">03</span>
-                <h2>Browser</h2>
+                <h2>Games</h2>
             </div>
-            <p class="section-lede">Chrome extensions. Local-first — no account, and the data stays in the browser.</p>
+            <p class="section-lede">Games to play on iPhone or right in the browser.</p>
+
+            <div class="rows">
+                <a href="/mile-marker" class="row">
+                    <span class="row-label mono">Text adventure</span>
+                    <span class="row-main">
+                        <span class="row-name">Mile Marker</span>
+                        <span class="row-desc">A drive across America on not quite enough gas. Four real highways on iPhone, and the first 300 miles free in your browser.</span>
+                    </span>
+                    <span class="row-ref mono">App Store &middot; Web</span>
+                    <span class="row-arrow mono">&rarr;</span>
+                </a>
+
+                <a href="/telos" class="row">
+                    <span class="row-label mono">Focus RPG</span>
+                    <span class="row-main">
+                        <span class="row-name">Telos</span>
+                        <span class="row-desc">The focus timer that rewards you for leaving it alone: your guild heads out for exactly as long as you work. Free on iPhone.</span>
+                    </span>
+                    <span class="row-ref mono">App Store</span>
+                    <span class="row-arrow mono">&rarr;</span>
+                </a>
+
+                <a href="/paper-football" class="row">
+                    <span class="row-label mono">Tabletop</span>
+                    <span class="row-main">
+                        <span class="row-name">Paper Football</span>
+                        <span class="row-desc">Flick the folded note, hang it off the edge for a touchdown, and kick extra points through finger goalposts. Free in your browser.</span>
+                    </span>
+                    <span class="row-ref mono">Web</span>
+                    <span class="row-arrow mono">&rarr;</span>
+                </a>
+
+                <a href="https://playthepush.com" target="_blank" rel="noopener" class="row">
+                    <span class="row-label mono">Wrestling</span>
+                    <span class="row-main">
+                        <span class="row-name">The Push</span>
+                        <span class="row-desc">Daily wrestling games: a trivia quiz, a grid and Wrestling Wordle.</span>
+                    </span>
+                    <span class="row-ref mono">Web</span>
+                    <span class="row-arrow mono">&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="wellness">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-num mono">04</span>
+                <h2>Wellness</h2>
+            </div>
+            <p class="section-lede">iPhone apps for mood, journaling and everyday habits.</p>
+
+            <div class="rows">
+                <a href="/dbt-daily" class="row">
+                    <span class="row-label mono">DBT</span>
+                    <span class="row-main">
+                        <span class="row-name">DBT Skills &amp; Diary Card</span>
+                        <span class="row-desc">A free DBT diary card with no subscription and no account. Log the skills you used and export a CSV for your therapist. Works offline.</span>
+                    </span>
+                    <span class="row-ref mono">App Store</span>
+                    <span class="row-arrow mono">&rarr;</span>
+                </a>
+
+                <a href="/confidence-daily" class="row">
+                    <span class="row-label mono">Confidence</span>
+                    <span class="row-main">
+                        <span class="row-name">Confidence Daily</span>
+                        <span class="row-desc">One 30-second practice every day, inside an 8-week structured confidence program.</span>
+                    </span>
+                    <span class="row-ref mono">App Store</span>
+                    <span class="row-arrow mono">&rarr;</span>
+                </a>
+
+                <a href="/rant" class="row">
+                    <span class="row-label mono">Journal</span>
+                    <span class="row-main">
+                        <span class="row-name">Rant &amp; Private Burn Journal</span>
+                        <span class="row-desc">A private journal for the messy version. Write or record what's in your head, keep what helps, burn what doesn't. On-device, no account.</span>
+                    </span>
+                    <span class="row-ref mono">App Store</span>
+                    <span class="row-arrow mono">&rarr;</span>
+                </a>
+
+                <a href="https://mysocialbattery.app" target="_blank" rel="noopener" class="row">
+                    <span class="row-label mono">Social energy</span>
+                    <span class="row-main">
+                        <span class="row-name">MySocialBattery</span>
+                        <span class="row-desc">Social energy tracking for introverts.</span>
+                    </span>
+                    <span class="row-ref mono">App Store</span>
+                    <span class="row-arrow mono">&rarr;</span>
+                </a>
+
+                <a href="/just-walk" class="row">
+                    <span class="row-label mono">Walking</span>
+                    <span class="row-main">
+                        <span class="row-name">Just Walk</span>
+                        <span class="row-desc">Start a walk, see time, steps and distance, and keep a streak without extra clutter.</span>
+                    </span>
+                    <span class="row-ref mono">App Store</span>
+                    <span class="row-arrow mono">&rarr;</span>
+                </a>
+
+                <a href="/hydrate" class="row">
+                    <span class="row-label mono">Water</span>
+                    <span class="row-main">
+                        <span class="row-name">Hydrate or Diedrate</span>
+                        <span class="row-desc">A water tracker with a dark sense of humor. Log from a widget or Apple Watch, and get reminders that read like official dehydration notices.</span>
+                    </span>
+                    <span class="row-ref mono">App Store</span>
+                    <span class="row-arrow mono">&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="extensions">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-num mono">05</span>
+                <h2>Chrome extensions</h2>
+            </div>
+            <p class="section-lede">Small tools that live in your browser. Most are local-first: no account, and the data stays in the browser.</p>
 
             <div class="rows">
                 <a href="https://loadout.page" target="_blank" rel="noopener" class="row">
@@ -275,32 +463,40 @@
                     <span class="row-ref mono">Chrome Web Store</span>
                     <span class="row-arrow mono">&rarr;</span>
                 </a>
+
+                <a href="https://localschemahelper.com" target="_blank" rel="noopener" class="row">
+                    <span class="row-label mono">Local SEO</span>
+                    <span class="row-main">
+                        <span class="row-name">Local Schema Helper</span>
+                        <span class="row-desc">Generates JSON-LD structured data for local businesses. Built for SEO professionals.</span>
+                    </span>
+                    <span class="row-ref mono">Chrome Web Store</span>
+                    <span class="row-arrow mono">&rarr;</span>
+                </a>
+
+                <a href="https://chromewebstore.google.com/detail/local-seo-citation-manage/obpobpkmhihkeminlfajfipdmijmlnbf" target="_blank" rel="noopener" class="row">
+                    <span class="row-label mono">Local SEO</span>
+                    <span class="row-main">
+                        <span class="row-name">Citation Manager</span>
+                        <span class="row-desc">Audits name, address and phone (NAP) consistency for a Google Business Profile.</span>
+                    </span>
+                    <span class="row-ref mono">Chrome Web Store</span>
+                    <span class="row-arrow mono">&rarr;</span>
+                </a>
             </div>
         </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="more">
         <div class="container">
             <div class="section-head">
-                <span class="section-num mono">04</span>
+                <span class="section-num mono">06</span>
                 <h2>Also shipped</h2>
             </div>
-            <p class="section-lede">Everything else that's live — earlier apps, side projects, and web properties.</p>
+            <p class="section-lede">Earlier work that's still live: my first iOS app and a few web properties.</p>
 
             <ul class="archive">
-                <li><a href="/mile-marker">Mile Marker</a><em class="kind mono">Game</em><span>Road-trip text adventure, on iPhone and free to mile 300 in the browser</span></li>
-                <li><a href="/paper-football">Paper Football</a><em class="kind mono">Game</em><span>Flick-and-hang tabletop football, free in the browser</span></li>
-                <li><a href="/telos">Telos</a><em class="kind mono">App</em><span>Focus timer RPG: your guild explores while you work, free on iPhone</span></li>
-                <li><a href="/rant">Rant &amp; Private Burn Journal</a><em class="kind mono">App</em><span>Private iPhone journal for messy thoughts and voice notes</span></li>
-                <li><a href="/just-walk">Just Walk</a><em class="kind mono">App</em><span>Minimal walking tracker, on-device</span></li>
-                <li><a href="/hydrate">Hydrate or Diedrate</a><em class="kind mono">App</em><span>Water tracker with a dark sense of humor</span></li>
-                <li><a href="/dbt-daily">DBT Skills &amp; Diary Card</a><em class="kind mono">App</em><span>Free DBT diary card for iPhone &mdash; no subscription, CSV export for your therapist</span></li>
-                <li><a href="/confidence-daily">Confidence Daily</a><em class="kind mono">App</em><span>8-week structured confidence program</span></li>
-                <li><a href="https://mysocialbattery.app" target="_blank" rel="noopener">MySocialBattery</a><em class="kind mono">App</em><span>Social energy tracking for introverts</span></li>
                 <li><a href="https://splitsecondpay.com" target="_blank" rel="noopener">SplitSecond Pay</a><em class="kind mono">App</em><span>iOS bill splitting — the first one I shipped</span></li>
-                <li><a href="https://localschemahelper.com" target="_blank" rel="noopener">Local Schema Helper</a><em class="kind mono">Extension</em><span>JSON-LD generator for local businesses</span></li>
-                <li><a href="https://chromewebstore.google.com/detail/local-seo-citation-manage/obpobpkmhihkeminlfajfipdmijmlnbf" target="_blank" rel="noopener">Citation Manager</a><em class="kind mono">Extension</em><span>NAP consistency auditing for Google Business Profile</span></li>
-                <li><a href="https://playthepush.com" target="_blank" rel="noopener">The Push</a><em class="kind mono">Web</em><span>Daily wrestling games: a trivia quiz, a grid and Wrestling Wordle</span></li>
                 <li><a href="https://speechtechjobs.com" target="_blank" rel="noopener">SpeechTechJobs</a><em class="kind mono">Web</em><span>Job board for speech technology professionals</span></li>
                 <li><a href="https://cleanproteinlist.com" target="_blank" rel="noopener">Clean Protein List</a><em class="kind mono">Web</em><span>Interactive tools and reviews for clean protein</span></li>
                 <li><a href="https://www.homehazardsreport.com" target="_blank" rel="noopener">Home Hazards Report</a><em class="kind mono">Web</em><span>Household environmental hazard guides</span></li>
@@ -311,7 +507,7 @@
     <section class="section" id="now">
         <div class="container">
             <div class="section-head">
-                <span class="section-num mono">05</span>
+                <span class="section-num mono">07</span>
                 <h2>Now</h2>
             </div>
             <p class="section-lede">What I'm actually working on this month.</p>
@@ -365,7 +561,7 @@
     <section class="section" id="about">
         <div class="container">
             <div class="section-head">
-                <span class="section-num mono">06</span>
+                <span class="section-num mono">08</span>
                 <h2>About</h2>
             </div>
             <div class="prose">
@@ -380,7 +576,7 @@
     <section class="section" id="contact">
         <div class="container">
             <div class="section-head">
-                <span class="section-num mono">07</span>
+                <span class="section-num mono">09</span>
                 <h2>Contact</h2>
             </div>
             <p class="section-lede">Press, partnerships, bug reports, or a standard I've gotten wrong — all welcome at the same address.</p>
