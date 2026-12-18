@@ -8,6 +8,21 @@
     <meta name="description" content="A printable 8-week WAPS 2027 study planner for Airmen preparing for E5 and E6 promotion testing with AFH-1 review and SJT practice.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://dahvio.com/waps-2027-study-plan">
+    <meta name="apple-itunes-app" content="app-id=6762496327">
+    <meta property="og:title" content="WAPS 2027 8-Week Study Planner">
+    <meta property="og:description" content="A printable 8-week WAPS 2027 study planner for Airmen preparing for E5 and E6 promotion testing with AFH-1 review and SJT practice.">
+    <meta property="og:image" content="https://dahvio.com/waps-og-image.png">
+    <meta property="og:url" content="https://dahvio.com/waps-2027-study-plan">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RW9L8BTBBW"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-RW9L8BTBBW');
+    </script>
+    <script src="/js/waps-app-links.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -116,6 +131,31 @@
         @media (max-width: 768px) {
             h1 { font-size: 2.1rem; }
         }
+        .app-cta {
+            margin-top: 1.25rem;
+            background: #14213d;
+            color: #ffffff;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 1.5rem;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--sans);
+        }
+        .app-cta h2 { font-size: 1.2rem; margin-bottom: 0.35rem; color: #ffffff; }
+        .app-cta p { color: rgba(255, 255, 255, 0.78); margin: 0; max-width: 560px; }
+        .app-cta a {
+            background: #ffc72c;
+            color: #14213d;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.6rem;
+            white-space: nowrap;
+        }
+        @media print { .app-cta { display: none; } }
     </style>
 </head>
 <body>
@@ -190,7 +230,7 @@
                 <h2>Week 7: Simulate test rhythm</h2>
                 <p>Build comfort with the pace and mental switching.</p>
                 <ul>
-                    <li>Use timed quizzes or exam mode if available.</li>
+                    <li>Take a full practice test in exam mode.</li>
                     <li>Review flagged and missed questions in one batch.</li>
                     <li>Do a final targeted SJT block on the weakest competency area.</li>
                 </ul>
@@ -216,6 +256,13 @@
                 <div class="line"></div>
             </div>
         </section>
+        <aside class="app-cta">
+            <div>
+                <h2>Let the app build this plan for you.</h2>
+                <p>Enter your test date in WAPS Study and it lists this week's sections, checks whether you are ahead or behind, and adjusts as you study. Questions are built on AFH 1 dated 1 November 2026.</p>
+            </div>
+            <a href="https://apps.apple.com/app/id6762496327" data-app-link data-ct="waps-planner" target="_blank" rel="noopener">Get WAPS Study</a>
+        </aside>
     </div>
 </body>
 </html>

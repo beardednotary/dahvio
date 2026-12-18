@@ -3,20 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WAPS Study App for E5 and E6 - AFH-1 and SJT Prep for the 2027 Cycle</title>
+    <title>Air Force WAPS Study App 2027 - PFE &amp; SJT Prep on the Nov 2026 AFH 1</title>
     <link rel="icon" type="image/jpeg" href="dahvio-logo.jpg">
-    <meta name="description" content="WAPS study app for Airmen preparing for E5 and E6 promotion testing. Study AFH-1, drill SJT scenarios, review weak areas, and prep for the 2027 cycle.">
-    <meta name="keywords" content="waps study app, WAPS 2027, AFH-1 study app, SJT study app, E5 WAPS prep, E6 WAPS prep, Air Force promotion study app">
+    <meta name="description" content="Air Force WAPS study app for SSgt (E5) and TSgt (E6) testers in the 2027 cycle. 439 PFE practice questions built on AFH 1 dated 1 November 2026, SJT scenarios, and a study plan to your test date.">
     <meta name="robots" content="index, follow">
+    <meta name="apple-itunes-app" content="app-id=6762496327">
     <link rel="canonical" href="https://dahvio.com/waps-study-2026">
-    <meta property="og:title" content="WAPS Study App for E5 and E6">
-    <meta property="og:description" content="AFH-1 review, flashcards, drills, and deeper SJT practice for Airmen preparing for the next promotion cycle.">
-    <meta property="og:image" content="waps-og-image.png">
+    <meta property="og:title" content="Air Force WAPS Study App for the 2027 Cycle">
+    <meta property="og:description" content="PFE practice questions on the November 2026 AFH 1, SJT scenarios, a score report by section, and a plan to your test date.">
+    <meta property="og:image" content="https://dahvio.com/waps-og-image.png">
+    <meta property="og:url" content="https://dahvio.com/waps-study-2026">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="WAPS Study App for E5 and E6">
-    <meta name="twitter:description" content="Focused WAPS prep with AFH-1 review and SJT practice.">
-    <meta name="twitter:image" content="waps-og-image.png">
+    <meta name="twitter:title" content="Air Force WAPS Study App for the 2027 Cycle">
+    <meta name="twitter:description" content="PFE and SJT prep built on AFH 1 dated 1 November 2026.">
+    <meta name="twitter:image" content="https://dahvio.com/waps-og-image.png">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-RW9L8BTBBW"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -24,18 +25,26 @@
         gtag('js', new Date());
         gtag('config', 'G-RW9L8BTBBW');
     </script>
+    <script src="/js/waps-app-links.js" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "SoftwareApplication",
-          "name": "WAPS Study App for E5 and E6",
+          "@type": "MobileApplication",
+          "name": "WAPS Study",
           "applicationCategory": "EducationalApplication",
           "operatingSystem": "iOS",
           "url": "https://dahvio.com/waps-study-2026",
-          "downloadUrl": "https://apps.apple.com/us/app/waps-pdg-2026-pfe-study-prep/id6762496327",
-          "description": "Air Force promotion study app with AFH-1 review, flashcards, quick drills, flagged-question review, and deeper Situational Judgment Test practice for E5 and E6 Airmen.",
+          "downloadUrl": "https://apps.apple.com/app/id6762496327",
+          "installUrl": "https://apps.apple.com/app/id6762496327",
+          "image": "https://dahvio.com/waps-og-image.png",
+          "screenshot": [
+            "https://dahvio.com/waps/01_score_report.webp",
+            "https://dahvio.com/waps/02_test_plan.webp",
+            "https://dahvio.com/waps/03_score_trend.webp"
+          ],
+          "description": "Air Force promotion study app for SSgt and TSgt testers: 439 PFE practice questions with explanations built on AFH 1 dated 1 November 2026, 81 study sections, 382 flashcards, 15 SJT scenarios, a study plan to the test date, and a score report by section.",
           "publisher": {
             "@type": "Organization",
             "name": "DahVio Studios",
@@ -47,18 +56,18 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "What is this WAPS study app built for?",
+              "name": "Which AFH 1 edition is the app built on?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "This app is built for Airmen preparing for E5 and E6 promotion testing with AFH-1 review, flashcards, drills, and dedicated SJT practice."
+                "text": "AFH 1 dated 1 November 2026, the edition the 2027 TSgt WAPS catalog lists as the PFE reference. Every section in the app was checked against it in December 2026."
               }
             },
             {
               "@type": "Question",
-              "name": "What makes it different from other WAPS apps?",
+              "name": "When is 2027 WAPS testing?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "It puts unusual emphasis on SJT practice, weak-area tracking, and the ability to flag questions mid-session for review later."
+                "text": "The TSgt (27E6) testing window runs 15 February to 15 April 2027. The SSgt catalog and window are scheduled for release on 1 January 2027."
               }
             },
             {
@@ -66,7 +75,7 @@
               "name": "Does it require an account?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No. The app does not require an account and stores study progress locally on the device."
+                "text": "No. The app does not require an account and stores study progress on the device."
               }
             }
           ]
@@ -406,13 +415,56 @@
             .hero-card .stat-row { grid-template-columns: 1fr; }
         }
     </style>
+    <style>
+        .update-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.5rem;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-card);
+            border: 1px solid var(--accent-border);
+            border-radius: 0.95rem;
+            padding: 1.1rem 1.4rem;
+            margin-top: 2.5rem;
+        }
+        .update-strip p { color: var(--text); margin: 0; }
+        .update-strip a { color: var(--accent); font-weight: 700; text-decoration: none; }
+        .shots {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(180px, 1fr));
+            gap: 1rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            scroll-snap-type: x mandatory;
+        }
+        .shots figure { margin: 0; scroll-snap-align: start; }
+        .shots img {
+            width: 100%;
+            height: auto;
+            border-radius: 1rem;
+            border: 1px solid var(--border-light);
+            display: block;
+        }
+        .shots figcaption { color: var(--dim); font-size: 0.86rem; margin-top: 0.6rem; }
+        .dates-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+        .dates-table th, .dates-table td {
+            text-align: left;
+            padding: 0.8rem 0.9rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .dates-table th { color: var(--dim); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+        @media (max-width: 920px) {
+            .shots { grid-template-columns: repeat(6, 62%); }
+        }
+    </style>
 </head>
 <body>
     <header>
         <div class="container">
             <div class="header-inner">
                 <a href="/" class="logo">DahVio<span>.</span></a>
-                <a href="https://apps.apple.com/us/app/waps-pdg-2026-pfe-study-prep/id6762496327" target="_blank" rel="noopener" class="header-cta">App Store</a>
+                <a href="https://apps.apple.com/app/id6762496327" data-app-link data-ct="waps-main-header" target="_blank" rel="noopener" class="header-cta">App Store</a>
             </div>
         </div>
     </header>
@@ -421,39 +473,77 @@
         <div class="container">
             <div class="hero-grid">
                 <div>
-                    <div class="eyebrow">Air Force Promotion Prep</div>
-                    <h1>AFH-1 matters. But a lot of Airmen get tripped up by <span class="highlight">SJT</span> and inconsistent study habits.</h1>
-                    <p class="hero-subtitle">This WAPS study app is built for E5 and E6 Airmen who want focused AFH-1 review, flashcards, quick drills, flagged-question review, and deeper Situational Judgment practice heading into the 2027 cycle.</p>
+                    <div class="eyebrow">Air Force Promotion Prep · 2027 Cycle</div>
+                    <h1>The Air Force WAPS study app for <span class="highlight">2027</span>.</h1>
+                    <p class="hero-subtitle">PFE practice questions built on AFH 1 dated 1 November 2026, the edition the 2027 TSgt catalog lists. Every answer is explained, the SJT gets its own scenarios, and the app builds a study plan around your test date. For SSgt (E5) and TSgt (E6) testers.</p>
                     <div class="cta-row">
-                        <a href="https://apps.apple.com/us/app/waps-pdg-2026-pfe-study-prep/id6762496327" target="_blank" rel="noopener" class="btn-primary">Download on the App Store</a>
-                        <a href="/waps-study-resources" class="btn-secondary">Get Free Study Guides</a>
+                        <a href="https://apps.apple.com/app/id6762496327" data-app-link data-ct="waps-main-hero" target="_blank" rel="noopener" class="btn-primary">Download on the App Store</a>
+                        <a href="/waps-afh-1-2026-changes" class="btn-secondary">What changed in AFH 1</a>
                     </div>
-                    <p class="hero-note">One-time purchase. No subscription. Study progress stays on-device.</p>
+                    <p class="hero-note">One-time purchase. No subscription. No account. Study progress stays on your iPhone.</p>
                 </div>
 
                 <aside class="hero-card">
-                    <h2>Built for the way Airmen actually study</h2>
-                    <p>Most people are not sitting down for perfect two-hour study blocks. This app is built for short reps, steady review, and the parts of WAPS prep that usually start causing friction once test season gets close.</p>
+                    <h2>What's inside</h2>
                     <ul class="bullet-list">
-                        <li>Study AFH-1 in smaller sections instead of trying to brute-force the whole thing.</li>
-                        <li>Use SJT practice that feels like a real part of the app, not an afterthought.</li>
-                        <li>Flag weak questions and come back to them when you are ready to clean up misses.</li>
+                        <li>A score report by section after every practice test, so you know exactly what to drill next.</li>
+                        <li>A study plan to test day: enter your date and get this week's sections and a pace check.</li>
+                        <li>Questions filtered for your rank, with flagging and missed-question review.</li>
                     </ul>
                     <div class="stat-row">
                         <div class="stat-box">
-                            <strong>AFH-1</strong>
-                            <span>Section-based review</span>
+                            <strong>439</strong>
+                            <span>PFE questions, all explained</span>
                         </div>
                         <div class="stat-box">
-                            <strong>E5 / E6</strong>
-                            <span>Rank-specific prep</span>
+                            <strong>81</strong>
+                            <span>AFH 1 study sections</span>
                         </div>
                         <div class="stat-box">
-                            <strong>SJT</strong>
-                            <span>Not treated like filler</span>
+                            <strong>15</strong>
+                            <span>SJT scenarios</span>
                         </div>
                     </div>
                 </aside>
+            </div>
+
+            <div class="update-strip">
+                <p><strong>Updated for the November 2026 AFH 1.</strong> Fitness, enlisted PME, emergency management, finance and the Department of War renaming all changed.</p>
+                <a href="/waps-afh-1-2026-changes">See every change</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-label">In The App</div>
+            <h2 class="section-title">See where you stand before test day.</h2>
+            <p class="section-intro">Real screens from the app. Practice tests end in a score report by section, scores chart over time, and the plan tells you what to study this week.</p>
+            <div class="shots">
+                <figure>
+                    <img src="/waps/01_score_report.webp" width="645" height="1398" loading="lazy" alt="WAPS practice test score report showing 88 percent with a breakdown by AFH 1 section">
+                    <figcaption>Your score, by section</figcaption>
+                </figure>
+                <figure>
+                    <img src="/waps/02_test_plan.webp" width="645" height="1398" loading="lazy" alt="Test plan showing days until the WAPS test, pace and sections to study this week">
+                    <figcaption>A plan to test day</figcaption>
+                </figure>
+                <figure>
+                    <img src="/waps/03_score_trend.webp" width="645" height="1398" loading="lazy" alt="Score trend chart rising from 68 to 88 percent across four practice tests">
+                    <figcaption>Watch your score climb</figcaption>
+                </figure>
+                <figure>
+                    <img src="/waps/04_explained_answer.webp" width="645" height="1398" loading="lazy" alt="PFE practice question about NCO Academy with the answer explained from AFH 1">
+                    <figcaption>Learn why it's right</figcaption>
+                </figure>
+                <figure>
+                    <img src="/waps/05_sjt.webp" width="645" height="1398" loading="lazy" alt="Situational judgment test scenario with most and least effective responses">
+                    <figcaption>Train for the SJT</figcaption>
+                </figure>
+                <figure>
+                    <img src="/waps/06_study_section.webp" width="645" height="1398" loading="lazy" alt="AFH 1 study section with summary, key points, flashcards and quick drill">
+                    <figcaption>The handbook, distilled</figcaption>
+                </figure>
             </div>
         </div>
     </section>
@@ -462,24 +552,24 @@
         <div class="container">
             <div class="section-label">What Makes It Different</div>
             <h2 class="section-title">Built around the parts of WAPS prep that usually need the most help.</h2>
-            <p class="section-intro">A lot of WAPS tools cover the basic material. The harder part is staying consistent, figuring out what is actually weak, and getting enough SJT practice to feel ready when questions get less predictable.</p>
+            <p class="section-intro">A lot of WAPS tools cover the basic material. The harder part is knowing what is actually weak, staying consistent until test day, and getting enough SJT practice to feel ready.</p>
 
             <div class="feature-grid">
                 <div class="card">
-                    <h3>Deeper SJT practice</h3>
-                    <p>Instead of treating Situational Judgment like a side mode, the app gives SJT its own space so Airmen can practice reasoning, not just memorize answer patterns.</p>
+                    <h3>Score report by section</h3>
+                    <p>Every practice test ends with your score broken down by AFH 1 section, banded from Needs work to Test ready, and the one section to drill next.</p>
                 </div>
                 <div class="card">
-                    <h3>Flag questions mid-session</h3>
-                    <p>Mark anything uncertain while you are in the drill, then revisit those misses in one focused batch instead of hoping you remember them later.</p>
+                    <h3>A plan to your test date</h3>
+                    <p>Log your PFE date. The app counts the days, checks whether you are ahead or behind, and lists the sections to cover this week.</p>
                 </div>
                 <div class="card">
-                    <h3>Weak-area tracking that actually helps</h3>
-                    <p>Study history points back to what needs attention so the next session has a clear target instead of becoming another random scroll through content.</p>
+                    <h3>Current to the new AFH 1</h3>
+                    <p>Each section was checked against AFH 1 dated 1 November 2026, so you are not memorizing rules that changed, like the old PT test or SGLI limits.</p>
                 </div>
                 <div class="card">
-                    <h3>Short-session friendly</h3>
-                    <p>Quick drills, flashcards, and section summaries are built for people squeezing study time around duty, family, and normal life.</p>
+                    <h3>SJT that isn't filler</h3>
+                    <p>15 leadership scenarios scored on most and least effective responses, in their own space instead of mixed into the PFE drills.</p>
                 </div>
             </div>
         </div>
@@ -489,86 +579,90 @@
         <div class="container">
             <div class="section-label">Inside The App</div>
             <h2 class="section-title">One app, several ways to study.</h2>
-            <p class="section-intro">Some Airmen want to read summaries first. Some want to jump straight into questions. Others need dedicated SJT reps. The app supports all three so you can study in the way that actually keeps you coming back.</p>
+            <p class="section-intro">Read summaries first, jump straight into questions, or listen on the drive to base. Study for five minutes or fifty and pick up where you left off.</p>
 
             <div class="feature-grid">
                 <div class="card">
-                    <h3>AFH-1 review</h3>
-                    <p>Section summaries make the source material easier to scan before drilling questions or reviewing flashcards.</p>
+                    <h3>Full practice tests</h3>
+                    <p>Choose 10, 20, 45 or all questions. Test mode holds your score until the end, like the real exam.</p>
                 </div>
                 <div class="card">
-                    <h3>Flashcards by section</h3>
-                    <p>Review key terms and ideas in shorter bursts when you do not have time for a full study block.</p>
+                    <h3>Summaries and key points</h3>
+                    <p>81 AFH 1 sections, each with a summary and key points to scan before you drill.</p>
                 </div>
                 <div class="card">
-                    <h3>Quick drills</h3>
-                    <p>Run focused question sets when you want repetitions on one area instead of a large mixed session.</p>
+                    <h3>382 flashcards</h3>
+                    <p>Key terms by section for five-minute windows between tasks.</p>
                 </div>
                 <div class="card">
-                    <h3>Daily study rhythm</h3>
-                    <p>Use the app for a few minutes or a longer practice session depending on where you are in the study cycle.</p>
+                    <h3>Daily and quick drills</h3>
+                    <p>A 10-question daily drill, or a quick drill on one section when you want reps on a weak area.</p>
                 </div>
                 <div class="card">
-                    <h3>Flagged review</h3>
-                    <p>Keep the questions that gave you trouble grouped together for a cleaner second pass.</p>
+                    <h3>Flagged and missed review</h3>
+                    <p>Flag questions mid-session and keep your misses together for a clean second pass.</p>
                 </div>
                 <div class="card">
-                    <h3>SJT scenario work</h3>
-                    <p>Practice leadership judgment with dedicated SJT content built around professionalism, decision-making, and Air Force scenarios.</p>
+                    <h3>Listen mode</h3>
+                    <p>Text-to-speech reads study content aloud for commutes, the gym and the flight line.</p>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-label">2027 Testing Dates</div>
+            <h2 class="section-title">When you test.</h2>
+            <table class="dates-table">
+                <thead>
+                    <tr><th>Grade</th><th>Testing window</th><th>Source</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>TSgt (27E6)</td><td>15 February – 15 April 2027</td><td>2027 E6 WAPS catalog</td></tr>
+                    <tr><td>SSgt (27E5)</td><td>Catalog due 1 January 2027</td><td>studyguides.af.mil</td></tr>
+                </tbody>
+            </table>
+            <a href="/waps-2027-testing-dates" class="card-link">2027 WAPS testing dates and what to study</a>
         </div>
     </section>
 
     <section class="section">
         <div class="container">
             <div class="section-label">Free Study Tools</div>
-            <h2 class="section-title">Free WAPS resources if you want a clearer study plan.</h2>
-            <p class="section-intro">If you are still figuring out how to organize your prep, start with the free guides. They are built to help you structure AFH-1 review, tighten up SJT practice, and study more consistently.</p>
+            <h2 class="section-title">Free WAPS resources.</h2>
+            <p class="section-intro">Start here if you are still organizing your prep. Each one stands on its own, with or without the app.</p>
 
             <div class="resource-grid">
                 <div class="card">
-                    <h3>Free WAPS resource bundle</h3>
-                    <p>Get the full set of free study guides in one place, including planning help for AFH-1 review, weekly pacing, and SJT prep.</p>
-                    <a href="/waps-study-resources" class="card-link">Open free resources</a>
+                    <h3>What changed in AFH 1 (Nov 2026)</h3>
+                    <p>The changes most likely to cost you points if you studied from an older guide.</p>
+                    <a href="/waps-afh-1-2026-changes" class="card-link">Read the changes</a>
                 </div>
                 <div class="card">
-                    <h3>Printable study planner</h3>
-                    <p>An 8-week WAPS study plan that Airmen can print, save as a PDF, or use on mobile while studying.</p>
+                    <h3>AFH 1 practice questions</h3>
+                    <p>Free sample questions with explanations for the chapters that changed most.</p>
+                    <a href="/afh-1-practice-questions" class="card-link">Try practice questions</a>
+                </div>
+                <div class="card">
+                    <h3>2027 WAPS testing dates</h3>
+                    <p>The TSgt window, the SSgt catalog date and what the last cycle's selectees scored.</p>
+                    <a href="/waps-2027-testing-dates" class="card-link">See the dates</a>
+                </div>
+                <div class="card">
+                    <h3>8-week study planner</h3>
+                    <p>A printable week-by-week plan for AFH 1 review, drills and SJT reps.</p>
                     <a href="/waps-2027-study-plan" class="card-link">Open study planner</a>
                 </div>
                 <div class="card">
-                    <h3>AFH-1 study outline</h3>
-                    <p>A simple planning sheet for organizing section reviews, question practice, and second-pass weak areas.</p>
-                    <a href="/waps-afh-1-study-outline" class="card-link">Open AFH-1 guide</a>
+                    <h3>AFH 1 study outline</h3>
+                    <p>A planning sheet for section reviews, confidence checks and second-pass weak areas.</p>
+                    <a href="/waps-afh-1-study-outline" class="card-link">Open AFH 1 guide</a>
                 </div>
                 <div class="card">
                     <h3>SJT cheat sheet</h3>
-                    <p>A short reference on how to reason through most-effective and least-effective answer choices.</p>
+                    <p>How to reason through most-effective and least-effective answer choices.</p>
                     <a href="/waps-sjt-cheat-sheet" class="card-link">Open SJT guide</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="container">
-            <div class="section-label">How To Use It</div>
-            <h2 class="section-title">Start where you need to.</h2>
-            <p class="section-intro">If you already want a dedicated WAPS app, go straight to it. If you want to start with a planner, an AFH-1 outline, or a quick SJT guide first, those are here too.</p>
-
-            <div class="seo-grid">
-                <div class="card">
-                    <h3>Start with the app</h3>
-                    <p>If you want drills, flashcards, AFH-1 review, and SJT practice in one place, go straight to the App Store version.</p>
-                </div>
-                <div class="card">
-                    <h3>Start with the free guides</h3>
-                    <p>If you are still building your study plan, start with the free resources and use them to organize your prep.</p>
-                </div>
-                <div class="card">
-                    <h3>Keep your study momentum</h3>
-                    <p>Use whichever path helps you stay consistent, clean up weak areas, and avoid cramming everything at the last minute.</p>
                 </div>
             </div>
         </div>
@@ -581,20 +675,20 @@
 
             <div class="faq-grid">
                 <div class="faq-card">
-                    <h3>Is this an official Air Force app?</h3>
-                    <p>No. It is an independent study tool from DahVio Studios and is not affiliated with or endorsed by the U.S. Air Force.</p>
+                    <h3>Which AFH 1 edition is it built on?</h3>
+                    <p>AFH 1 dated 1 November 2026, the edition the 2027 TSgt WAPS catalog lists. Every section was checked against it in December 2026.</p>
                 </div>
                 <div class="faq-card">
                     <h3>Who is it for?</h3>
-                    <p>Airmen preparing for E5 and E6 promotion testing who want AFH-1 review plus stronger SJT practice and a more focused study flow.</p>
+                    <p>Airmen testing for SSgt (E5) or TSgt (E6) in the 2027 cycle. Questions filter to your rank.</p>
                 </div>
                 <div class="faq-card">
                     <h3>Does it require an account?</h3>
-                    <p>No. Study progress stays on-device and the app does not require a login.</p>
+                    <p>No. Study progress stays on your device and the app does not require a login.</p>
                 </div>
                 <div class="faq-card">
-                    <h3>Do I need the app to use the free guides?</h3>
-                    <p>No. The free guides stand on their own. They are there to help you plan your study time better, whether you use the app right away or not.</p>
+                    <h3>Is this an official Air Force app?</h3>
+                    <p>No. It is an independent study tool from DahVio Studios, not affiliated with or endorsed by the U.S. Air Force, the Department of the Air Force, or the Department of War.</p>
                 </div>
             </div>
         </div>
@@ -603,12 +697,12 @@
     <section class="section" style="border-bottom: 0;">
         <div class="container">
             <div class="cta-panel">
-                <div class="section-label">Download Or Start Free</div>
-                <h2 class="section-title">Start with the full app or the free guides.</h2>
-                <p>If you are ready for structured drills, flashcards, AFH-1 review, and SJT practice, go straight to the app. If you want a lighter starting point first, use the free guides and build your study plan from there.</p>
+                <div class="section-label">2027 Cycle</div>
+                <h2 class="section-title">Walk into the PFE ready.</h2>
+                <p>One purchase covers the full 2027 cycle: practice tests on the new AFH 1, SJT scenarios, a score report by section and a plan to your test date.</p>
                 <div class="cta-row" style="justify-content:center;">
-                    <a href="https://apps.apple.com/us/app/waps-pdg-2026-pfe-study-prep/id6762496327" target="_blank" rel="noopener" class="btn-primary">Open App Store</a>
-                    <a href="/waps-study-resources" class="btn-secondary">Open Free Resources</a>
+                    <a href="https://apps.apple.com/app/id6762496327" data-app-link data-ct="waps-main-footer" target="_blank" rel="noopener" class="btn-primary">Download on the App Store</a>
+                    <a href="/waps-study-resources" class="btn-secondary">Free study guides</a>
                 </div>
             </div>
         </div>
@@ -619,6 +713,8 @@
             <p>
                 <a href="/">DahVio Studios</a>
                 <a href="/waps-study-resources">Resources</a>
+                <a href="/air-force-pt-calculator-2026">Air Force PT Calculator</a>
+                <a href="/epb-builder">EPB Brief Builder</a>
                 <a href="/waps-study-support">Support</a>
                 <a href="/waps-study-privacy">Privacy Policy</a>
             </p>
