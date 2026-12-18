@@ -11,12 +11,14 @@
     <link rel="canonical" href="https://dahvio.com/waps-study-resources">
     <meta property="og:title" content="Free WAPS 2027 Study Guides">
     <meta property="og:description" content="Free AFH-1, SJT, and study-planning resources for Airmen preparing for E5 and E6 promotion testing.">
-    <meta property="og:image" content="waps-og-image.png">
+    <meta property="og:image" content="https://dahvio.com/waps-og-image.png">
+    <meta property="og:url" content="https://dahvio.com/waps-study-resources">
+    <meta name="apple-itunes-app" content="app-id=6762496327">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Free WAPS 2027 Study Guides">
     <meta name="twitter:description" content="Download free WAPS study resources for the 2027 promotion cycle.">
-    <meta name="twitter:image" content="waps-og-image.png">
+    <meta name="twitter:image" content="https://dahvio.com/waps-og-image.png">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-RW9L8BTBBW"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -24,6 +26,7 @@
         gtag('js', new Date());
         gtag('config', 'G-RW9L8BTBBW');
     </script>
+    <script src="/js/waps-app-links.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -227,7 +230,8 @@
             margin-top: 1.2rem;
         }
 
-        .lead-form input {
+        .lead-form input,
+        .lead-form select {
             width: 100%;
             padding: 0.9rem 1rem;
             border-radius: 0.6rem;
@@ -237,7 +241,8 @@
             font: inherit;
         }
 
-        .lead-form input:focus {
+        .lead-form input:focus,
+        .lead-form select:focus {
             outline: none;
             border-color: var(--accent);
         }
@@ -390,31 +395,32 @@
                 <div>
                     <div class="eyebrow">Free WAPS 2027 Resources</div>
                     <h1>Free WAPS study guides for Airmen preparing for E5 and E6 testing.</h1>
-                    <p class="hero-subtitle">This free resource bundle is for Airmen who want a clearer study plan for AFH-1, better SJT prep, and a weekly rhythm they can actually stick to.</p>
+                    <p class="hero-subtitle">Free, no sign-up needed: a printable 8-week planner, an AFH 1 study map and an SJT cheat sheet, plus what changed in the November 2026 AFH 1.</p>
                     <ul class="hero-points">
-                        <li>Printable 8-week WAPS study planner for E5 and E6 pacing.</li>
-                        <li>AFH-1 study map showing what to review, what to drill, and what to revisit.</li>
-                        <li>SJT prep sheet focused on decision-making patterns, not random guessing.</li>
+                        <li><a href="/waps-2027-study-plan">Printable 8-week WAPS study planner</a> for E5 and E6 pacing.</li>
+                        <li><a href="/waps-afh-1-study-outline">AFH 1 study map</a> showing what to review, what to drill, and what to revisit.</li>
+                        <li><a href="/waps-sjt-cheat-sheet">SJT cheat sheet</a> focused on decision-making patterns, not random guessing.</li>
+                        <li><a href="/waps-afh-1-2026-changes">What changed in AFH 1 (Nov 2026)</a> and <a href="/afh-1-practice-questions">free practice questions</a>.</li>
                     </ul>
                 </div>
 
                 <div class="form-card">
-                    <h2>Unlock the free bundle</h2>
-                    <p>Enter your email to open the downloads page and get the free WAPS study guides.</p>
-                    <ul class="bundle-list">
-                        <li><strong>AFH-1 Study Map</strong> Section-by-section review priorities for fast scanning and smarter repetition.</li>
-                        <li><strong>8-Week Study Planner</strong> Weekly breakdown for AFH-1 review, drills, and SJT reps.</li>
-                        <li><strong>SJT Prep Guide</strong> A short framework for most-effective and least-effective answer choices.</li>
-                    </ul>
+                    <h2>Get testing-date reminders</h2>
+                    <p>Two emails, nothing else: one when the SSgt catalog and window are published (due 1 January 2027), and one four weeks before your testing window opens.</p>
                     <form class="lead-form" action="https://formspree.io/f/xbgrnkyp" method="POST">
-                        <input type="hidden" name="_subject" value="New WAPS free resource lead">
+                        <input type="hidden" name="_subject" value="WAPS testing-date reminder signup">
                         <input type="hidden" name="_next" value="https://dahvio.com/waps-study-downloads">
                         <input type="hidden" name="source_page" value="waps-study-resources">
-                        <input type="hidden" name="interest" value="WAPS 2027 Resources">
-                        <input type="email" name="email" placeholder="your@email.com" required>
-                        <button type="submit">Unlock Free Downloads</button>
+                        <input type="hidden" name="interest" value="WAPS 2027 testing-date reminders">
+                        <label for="lead-grade" class="form-note">Testing for</label>
+                        <select id="lead-grade" name="testing_for" required>
+                            <option value="SSgt (E5)">SSgt (E5)</option>
+                            <option value="TSgt (E6)">TSgt (E6)</option>
+                        </select>
+                        <input type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
+                        <button type="submit">Remind me</button>
                     </form>
-                    <p class="form-note">You will be sent to the downloads page right after you submit.</p>
+                    <p class="form-note">The guides are free either way: open them below. Reply to any email to unsubscribe.</p>
                 </div>
             </div>
         </div>
@@ -430,17 +436,17 @@
                 <div class="card">
                     <h3>WAPS 2027 Study Planner</h3>
                     <p>An 8-week structure for balancing AFH-1 review, flashcards, quick drills, and SJT practice without trying to do everything every day.</p>
-                    <a href="/waps-2027-study-plan" class="resource-link">Preview Planner</a>
+                    <a href="/waps-2027-study-plan" class="resource-link">Open Planner</a>
                 </div>
                 <div class="card">
                     <h3>AFH-1 Study Map</h3>
                     <p>A printable planning sheet for breaking AFH-1 into manageable review blocks and tracking where confidence is actually weak.</p>
-                    <a href="/waps-afh-1-study-outline" class="resource-link">Preview AFH-1 Guide</a>
+                    <a href="/waps-afh-1-study-outline" class="resource-link">Open AFH 1 Guide</a>
                 </div>
                 <div class="card">
                     <h3>SJT Prep Guide</h3>
                     <p>A short reference that explains how to think through most-effective and least-effective choices under pressure.</p>
-                    <a href="/waps-sjt-cheat-sheet" class="resource-link">Preview SJT Guide</a>
+                    <a href="/waps-sjt-cheat-sheet" class="resource-link">Open SJT Guide</a>
                 </div>
             </div>
         </div>
