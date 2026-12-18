@@ -4,7 +4,7 @@
 (function () {
     // App Store Connect provider ID ("pt"). Campaign data is only recorded
     // once this is filled in; links work either way.
-    var PROVIDER_ID = '';
+    var PROVIDER_ID = '128202524';
     var APP_URL = 'https://apps.apple.com/app/apple-store/id6762496327';
 
     function placement(a) {
