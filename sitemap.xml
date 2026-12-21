@@ -312,6 +312,12 @@
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
+    <url>
+        <loc>https://dahvio.com/ncoer-builder</loc>
+        <lastmod>2026-12-21</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
 
     <!-- Games -->
     <url>

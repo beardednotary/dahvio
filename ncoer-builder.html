@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCOER Bullet Writer App for Army NCOs — NCOER Builder by DahVio</title>
+    <link rel="icon" type="image/jpeg" href="dahvio-logo.jpg">
+    <meta name="description" content="NCOER Builder is an NCOER bullet writer app for Army NCOs, SGT through 1SG. Log accomplishments all year, then turn them into one-line rater bullets for all six Part IV blocks. Free to start on iPhone.">
+    <meta name="keywords" content="NCOER bullets, NCOER builder, NCOER bullet writer, Army NCOER, NCOER support form, DA Form 2166-9-1, DA Form 2166-9-2, Part IV, rater bullets, EES, DA PAM 623-3, AR 623-3">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://dahvio.com/ncoer-builder">
+
+    <meta property="og:title" content="NCOER Builder — Army NCOER Bullet Writer App">
+    <meta property="og:description" content="Log what you did all year. Get one-line NCOER bullets for all six Part IV blocks when your THRU date arrives.">
+    <meta property="og:image" content="https://dahvio.com/ncoer-builder-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dahvio.com/ncoer-builder">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:image" content="https://dahvio.com/ncoer-builder-icon.png">
+    <meta name="twitter:title" content="NCOER Builder — Army NCOER Bullet Writer App">
+    <meta name="twitter:description" content="Log accomplishments all year. Turn them into one-line NCOER bullets for all six Part IV blocks.">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RW9L8BTBBW"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-RW9L8BTBBW');
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "NCOER Builder: Army Bullets",
+          "alternateName": "NCOER Builder",
+          "applicationCategory": "ProductivityApplication",
+          "operatingSystem": "iOS",
+          "url": "https://dahvio.com/ncoer-builder",
+          "downloadUrl": "https://apps.apple.com/app/id6850386042",
+          "description": "NCOER bullet writer app for Army NCOs, SGT through 1SG. Log accomplishments throughout the rating period, tag them to the six Part IV blocks, and turn them into one-line rater bullets in the NCOER format.",
+          "offers": [
+            { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "Free download with 5 AI writes" },
+            { "@type": "Offer", "name": "Monthly", "price": "3.99", "priceCurrency": "USD", "description": "Unlimited AI writing, billed monthly" },
+            { "@type": "Offer", "name": "Annual", "price": "14.99", "priceCurrency": "USD", "description": "Unlimited AI writing, billed yearly" },
+            { "@type": "Offer", "name": "Lifetime", "price": "24.99", "priceCurrency": "USD", "description": "Unlimited AI writing, one-time purchase" }
+          ],
+          "publisher": {
+            "@type": "Organization",
+            "name": "DahVio Studios",
+            "url": "https://dahvio.com/"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is NCOER Builder an official Army app?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. NCOER Builder is an independent tool from DahVio Studios. It is not affiliated with, endorsed by, or sponsored by the U.S. Army or the Department of Defense, and it does not connect to EES."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How long can an NCOER bullet be?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "DA PAM 623-3 says a bullet is no longer than two lines, preferably one, with no more than one bullet to a line. NCOER Builder writes toward one line and shows a line count for every bullet and every block."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which ranks and forms does it support?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "SGT on DA Form 2166-9-1, and SSG, SFC, MSG and 1SG on DA Form 2166-9-2, in the Regular Army, Army Reserve and Army National Guard. SGM and CSM (DA Form 2166-9-3) are not supported, because their rater comments are narrative."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where is my NCOER content stored?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Your log entries and bullets are stored on your own device. There is no account. When you ask the app to write bullets for an entry, that entry's text is sent to an AI service to write them and is not stored by DahVio Studios."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does NCOER Builder write OER comments?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. NCOER Builder writes NCOER rater bullets only. Officer evaluations and the SGM/CSM NCOER use narrative comments, which the app does not write."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dahvio.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0b0c0a;
+            --bg-card: #141a0d;
+            --bg-card-alt: #22300f;
+            --text: #e8e9e4;
+            --accent: #ffcc01;
+            --on-accent: #1c211b;
+            --accent-muted: rgba(255, 204, 1, 0.1);
+            --accent-border: rgba(255, 204, 1, 0.3);
+            --dim: #8b9084;
+            --dim-light: #aab0a2;
+            --border: #1d2119;
+            --border-light: #2a3520;
+            --slate: #a3b38a;
+        }
+
+        body {
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        header {
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .logo span { color: var(--accent); }
+
+        .header-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent);
+            color: var(--on-accent);
+            text-decoration: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 0.5rem;
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 7rem 0 5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-icon {
+            display: block;
+            width: 96px;
+            height: 96px;
+            border-radius: 22px;
+            margin-bottom: 1.75rem;
+            border: 1px solid var(--border-light);
+        }
+
+        .hero-eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            background: var(--accent-muted);
+            border: 1px solid var(--accent-border);
+            padding: 0.35rem 0.9rem;
+            border-radius: 2rem;
+            margin-bottom: 1.75rem;
+        }
+
+        h1 {
+            font-size: 3.75rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            margin-bottom: 1.25rem;
+            max-width: 860px;
+        }
+
+        h1 .highlight { color: var(--accent); }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--dim-light);
+            max-width: 660px;
+            margin-bottom: 3rem;
+            line-height: 1.7;
+        }
+
+        /* App Store button */
+        .app-store-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--on-accent);
+            text-decoration: none;
+            border-radius: 0.5rem;
+            padding: 0.95rem 1.75rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .app-store-btn:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+        .cta-note {
+            margin-top: 0.75rem;
+            font-size: 0.85rem;
+            color: var(--dim);
+        }
+
+        /* Pricing */
+        .pricing {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            max-width: 900px;
+        }
+
+        .price-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+
+        .price-card.featured { border-color: var(--accent-border); }
+
+        .price-name {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--dim);
+            margin-bottom: 0.75rem;
+        }
+
+        .price-card.featured .price-name { color: var(--accent); }
+
+        .price-amount {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+
+        .price-amount span {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--dim);
+        }
+
+        .price-card p {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--dim-light);
+            line-height: 1.55;
+        }
+
+        /* Sections */
+        .section {
+            padding: 6rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+
+        h2 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            max-width: 780px;
+        }
+
+        .section-intro {
+            font-size: 1rem;
+            color: var(--dim-light);
+            max-width: 700px;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-intro a,
+        .card a,
+        .faq-card a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid var(--accent-border);
+        }
+
+        /* Before/After block */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            max-width: 860px;
+            margin-bottom: 2rem;
+        }
+
+        .comparison-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+
+        .comparison-card.after { border-color: var(--accent-border); }
+
+        .comparison-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.75rem;
+        }
+
+        .comparison-label.before-label { color: var(--dim); }
+        .comparison-label.after-label { color: var(--accent); }
+
+        .comparison-card p {
+            font-size: 0.9rem;
+            color: var(--dim-light);
+            line-height: 1.65;
+            font-style: italic;
+        }
+
+        .comparison-card.after p {
+            color: var(--text);
+            font-style: normal;
+        }
+
+        .comparison-meta {
+            display: block;
+            margin-top: 0.9rem;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--dim);
+        }
+
+        /* Numbered steps */
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 720px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1.25rem;
+            align-items: flex-start;
+            padding: 1.25rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-left: 3px solid var(--accent);
+            border-radius: 0.6rem;
+        }
+
+        .feature-num {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--accent);
+            min-width: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .feature-item h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        .feature-item p {
+            font-size: 0.875rem;
+            color: var(--dim-light);
+            line-height: 1.6;
+        }
+
+        /* Card grids */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .card,
+        .faq-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+
+        .card h3,
+        .faq-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.55rem;
+        }
+
+        .card p,
+        .faq-card p {
+            font-size: 0.9rem;
+            color: var(--dim-light);
+            line-height: 1.65;
+        }
+
+        .card .card-tag {
+            display: block;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.6rem;
+        }
+
+        /* Forms table */
+        .table-wrap {
+            max-width: 860px;
+            overflow-x: auto;
+            border: 1px solid var(--border-light);
+            border-radius: 0.75rem;
+            background: var(--bg-card);
+        }
+
+        .form-table {
+            width: 100%;
+            min-width: 560px;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .form-table th,
+        .form-table td {
+            text-align: left;
+            padding: 0.85rem 1.1rem;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--dim-light);
+        }
+
+        .form-table thead th {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .form-table tbody th {
+            font-weight: 700;
+            color: var(--text);
+            white-space: nowrap;
+        }
+
+        .form-table tbody tr:last-child th,
+        .form-table tbody tr:last-child td { border-bottom: 0; }
+
+        /* Bottom CTA */
+        .bottom-cta {
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .bottom-cta h2 { margin: 0 auto 1rem; }
+
+        .bottom-cta p {
+            font-size: 1rem;
+            color: var(--dim-light);
+            max-width: 520px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: var(--dim);
+            font-size: 0.875rem;
+        }
+
+        footer a {
+            color: var(--dim);
+            text-decoration: none;
+            margin: 0 0.75rem;
+            transition: color 0.2s;
+        }
+
+        footer a:hover { color: var(--accent); }
+
+        .disclaimer {
+            max-width: 640px;
+            margin: 1.25rem auto 0;
+            font-size: 0.78rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 1.25rem; }
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.7rem; }
+            .hero { padding: 4.5rem 0 3.5rem; }
+            .section { padding: 4rem 0; }
+            .comparison { grid-template-columns: 1fr; }
+            .pricing { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="/" class="logo">DahVio<span>.</span></a>
+                <a href="https://apps.apple.com/app/id6850386042?pt=128202524&amp;ct=ncoer-nav&amp;mt=8" target="_blank" rel="noopener" class="header-cta">Get the App</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+    <section class="hero">
+        <div class="container">
+            <img class="hero-icon" src="/ncoer-builder-icon.png" width="96" height="96" alt="NCOER Builder app icon: sergeant chevrons over a pencil and the word NCOER">
+            <div class="hero-eyebrow">Army NCOER Bullet Writer · For iPhone</div>
+            <h1>Build your NCOER all year, not the week it's <span class="highlight">due</span>.</h1>
+            <p class="hero-subtitle">NCOER Builder is an NCOER bullet writer for Army NCOs, SGT through 1SG. Log what you did while you still remember it, then turn each entry into a one-line rater bullet for the right Part IV block, ready to hand to your rater or paste into EES.</p>
+
+            <a href="https://apps.apple.com/app/id6850386042?pt=128202524&amp;ct=ncoer-hero&amp;mt=8" target="_blank" rel="noopener" class="app-store-btn">Download on the App Store</a>
+            <p class="cta-note">Free to start &middot; 5 AI writes included</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-label">The Problem</div>
+            <h2>You did the work. By your THRU date, you can't remember it.</h2>
+            <p class="section-intro">Most NCOER inputs get pulled together from memory in the week the support form is due. Then comes the second problem: turning what you remember into a bullet that leads with the action, keeps the numbers and fits on one line. NCOER Builder handles both.</p>
+
+            <div class="comparison">
+                <div class="comparison-card">
+                    <div class="comparison-label before-label">What you log</div>
+                    <p>"did the arms room inventory with my squad, 300 weapons, took 2 days, nothing missing"</p>
+                    <span class="comparison-meta">Typed in 20 seconds, the day it happened</span>
+                </div>
+                <div class="comparison-card after">
+                    <div class="comparison-label after-label">What goes in the Achieves block</div>
+                    <p>o led 6-Soldier team through 300-weapon arms room inventory in 2 days; zero discrepancies</p>
+                    <span class="comparison-meta">Example output · one line</span>
+                </div>
+            </div>
+
+            <p class="section-intro" style="margin-bottom: 0;">The work is the same in both. The second one is written the way DA PAM 623-3 asks for it: a bullet, not a sentence, lowercase with no period, action first and the result after it.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-label">How It Works</div>
+            <h2>Log it now. Write it when you need it.</h2>
+
+            <div class="features-list">
+                <div class="feature-item">
+                    <span class="feature-num">1</span>
+                    <div>
+                        <h3>Log accomplishments as they happen</h3>
+                        <p>Dump it in plain language, or use the guided form: what you did, the result, any numbers, and the setting. Tag each entry to one of the six Part IV blocks and what it shows, so it lands in the right place later.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-num">2</span>
+                    <div>
+                        <h3>Get two bullet options per entry</h3>
+                        <p>The AI writer turns an entry into two rater bullets in the NCOER format, written toward the box your form offers: met, exceeded or far exceeded standard. Every option shows how many lines it takes. Not quite right? Ask for another version.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-num">3</span>
+                    <div>
+                        <h3>Build all six blocks</h3>
+                        <p>Pick the bullet you want and it goes into that entry's block. The Builder shows which blocks are done and which still need a bullet, keeps a line count on each one, and copies a block with the "o" in front of every bullet, ready for EES or your rater.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-label">NCOER Basics</div>
+            <h2>The six Part IV blocks.</h2>
+            <p class="section-intro">Part IV of the NCOER follows the Army Leadership Requirements Model. Three blocks cover attributes and three cover competencies, and your rater writes at least one bullet in every block.</p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <span class="card-tag">Attribute</span>
+                    <h3>Character</h3>
+                    <p>Army Values, empathy, Warrior Ethos/Service Ethos and discipline. Fully supports SHARP, EO and EEO.</p>
+                </div>
+                <div class="card">
+                    <span class="card-tag">Attribute</span>
+                    <h3>Presence</h3>
+                    <p>Military and professional bearing, fitness, confidence, and resilience.</p>
+                </div>
+                <div class="card">
+                    <span class="card-tag">Attribute</span>
+                    <h3>Intellect</h3>
+                    <p>Mental agility, sound judgment, innovation, interpersonal tact, and expertise.</p>
+                </div>
+                <div class="card">
+                    <span class="card-tag">Competency</span>
+                    <h3>Leads</h3>
+                    <p>Leads others, builds trust, extends influence beyond the chain of command, leads by example, and communicates.</p>
+                </div>
+                <div class="card">
+                    <span class="card-tag">Competency</span>
+                    <h3>Develops</h3>
+                    <p>Creates a positive environment and fosters esprit de corps, prepares self, develops others, and stewards the profession.</p>
+                </div>
+                <div class="card">
+                    <span class="card-tag">Competency</span>
+                    <h3>Achieves</h3>
+                    <p>Gets results: the mission done on time and to standard, with outcomes you can measure.</p>
+                </div>
+            </div>
+
+            <p class="section-intro" style="margin: 2.5rem 0 0;">NCOER Builder lets you tag an entry with the block and the item it shows, such as builds trust or gets results, and the writer aims the bullet at it.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-label">Forms by Rank</div>
+            <h2>Which NCOER you get, and what your rater can check.</h2>
+            <p class="section-intro">AR 623-3 and DA PAM 623-3 set the form by grade. The boxes your rater checks in each Part IV block depend on the form, so NCOER Builder writes toward the ones your form offers.</p>
+
+            <div class="table-wrap">
+                <table class="form-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Form</th>
+                            <th scope="col">Rated NCO</th>
+                            <th scope="col">Rater box checks</th>
+                            <th scope="col">In NCOER Builder</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">DA Form 2166-9-1</th><td>SGT</td><td>Met standard, did not meet standard</td><td>Yes</td></tr>
+                        <tr><th scope="row">DA Form 2166-9-2</th><td>SSG, SFC, MSG, 1SG</td><td>Far exceeded, exceeded, met, did not meet standard</td><td>Yes</td></tr>
+                        <tr><th scope="row">DA Form 2166-9-3</th><td>SGM, CSM</td><td>Narrative comments</td><td>No</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="section-intro" style="margin: 2rem 0 0;">The app counts down to the THRU date of your rating period and can remind you to log along the way. Confirm your own THRU date with your rater or S1.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-label">What Makes a Strong Bullet</div>
+            <h2>The rules the writer follows.</h2>
+            <p class="section-intro">Most come from DA PAM 623-3 and AR 623-3; the app adds a few of its own to keep things out that don't belong on an evaluation. They are also a useful checklist if you are writing your bullets by hand.</p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3>One line, two at most</h3>
+                    <p>A bullet is no longer than two lines and preferably one, with no more than one bullet to a line.</p>
+                </div>
+                <div class="card">
+                    <h3>A bullet, not a sentence</h3>
+                    <p>Each one starts with an "o", begins in lowercase (acronyms stay uppercase) and has no ending period.</p>
+                </div>
+                <div class="card">
+                    <h3>Numbers kept</h3>
+                    <p>Soldiers led, equipment accounted for, go rates, hours saved. If you logged a number, the bullet uses it.</p>
+                </div>
+                <div class="card">
+                    <h3>Nothing that doesn't belong</h3>
+                    <p>No empty clichés, no names, no medical details, and nothing about race, religion, gender, age or any other protected trait.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-label">Who It's For</div>
+            <h2>Built for NCOs, SGT through 1SG.</h2>
+            <p class="section-intro">NCOER Builder is set up around your rank, MOS, component and THRU date, and it supports the Regular Army, Army Reserve and Army National Guard. Use it to keep your own support form current, or to walk into your counseling with inputs your rater can use.</p>
+            <p class="section-intro" style="margin-bottom: 0;">Logging is free and unlimited. The AI writer includes five free writes, with an <a href="#pricing">upgrade</a> for unlimited writing. Getting ready for the AFT? DahVio Studios also makes the <a href="/army-aft-calculator-2026">Army AFT calculator</a> (<a href="https://apps.apple.com/us/app/army-aft-calculator-2026/id6761638851?pt=128202524&amp;ct=ncoer-links&amp;mt=8" target="_blank" rel="noopener">App Store</a>).</p>
+        </div>
+    </section>
+
+    <section class="section" id="pricing">
+        <div class="container">
+            <div class="section-label">Pricing</div>
+            <h2>Free to start. Unlimited when you need it.</h2>
+            <p class="section-intro">Download free and get 5 AI writes to try it on your own entries. Every paid plan unlocks unlimited writing. Share your referral code and a friend gets a free month of Pro; you get one when they write their first bullet.</p>
+
+            <div class="pricing">
+                <div class="price-card">
+                    <div class="price-name">Free</div>
+                    <div class="price-amount">$0</div>
+                    <p>Unlimited logging, the full builder, and 5 AI writes.</p>
+                </div>
+                <div class="price-card">
+                    <div class="price-name">Monthly</div>
+                    <div class="price-amount">$3.99<span>/mo</span></div>
+                    <p>Unlimited AI writing.</p>
+                </div>
+                <div class="price-card featured">
+                    <div class="price-name">Annual</div>
+                    <div class="price-amount">$14.99<span>/yr</span></div>
+                    <p>Unlimited AI writing.</p>
+                </div>
+                <div class="price-card">
+                    <div class="price-name">Lifetime</div>
+                    <div class="price-amount">$24.99</div>
+                    <p>Unlimited AI writing, one-time purchase.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-label">FAQ</div>
+            <h2>A few direct answers.</h2>
+
+            <div class="card-grid">
+                <div class="faq-card">
+                    <h3>Is NCOER Builder an official Army app?</h3>
+                    <p>No. NCOER Builder is an independent tool from DahVio Studios. It is not affiliated with, endorsed by, or sponsored by the U.S. Army or the Department of Defense, and it does not connect to EES.</p>
+                </div>
+                <div class="faq-card">
+                    <h3>How long can an NCOER bullet be?</h3>
+                    <p>DA PAM 623-3 says no longer than two lines, preferably one, with no more than one bullet to a line. NCOER Builder writes toward one line and shows a line count for every bullet and every block.</p>
+                </div>
+                <div class="faq-card">
+                    <h3>Which ranks and forms does it support?</h3>
+                    <p>SGT on DA Form 2166-9-1, and SSG, SFC, MSG and 1SG on DA Form 2166-9-2. SGM and CSM are not supported, because their rater comments are narrative.</p>
+                </div>
+                <div class="faq-card">
+                    <h3>Where is my NCOER content stored?</h3>
+                    <p>Your log entries and bullets are stored on your own device. There is no account. When you ask the app to write bullets for an entry, that entry's text is sent to an AI service to write them and is not stored by DahVio Studios. Details are in the <a href="/ncoer-builder-privacy">privacy policy</a>.</p>
+                </div>
+                <div class="faq-card">
+                    <h3>Should I put sensitive details in an entry?</h3>
+                    <p>No. Never enter classified or controlled unclassified information, names, SSNs, or anyone's medical details. Write entries the way the finished NCOER will read.</p>
+                </div>
+                <div class="faq-card">
+                    <h3>Who writes my NCOER?</h3>
+                    <p>Your rater writes and signs it. NCOER Builder helps you hand your rater clear, well-formed inputs. You are responsible for the accuracy of what you submit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="bottom-cta">
+        <div class="container">
+            <h2>Get NCOER Builder for iPhone.</h2>
+            <p>Built by a Marine Corps veteran who knows what it takes to write for a promotion board, and how much harder it is to do it from memory.</p>
+            <a href="https://apps.apple.com/app/id6850386042?pt=128202524&amp;ct=ncoer-cta&amp;mt=8" target="_blank" rel="noopener" class="app-store-btn">Download on the App Store</a>
+            <p class="cta-note">Free to start &middot; 5 AI writes included</p>
+        </div>
+    </div>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>
+                <a href="/">DahVio Studios</a>
+                <a href="/about">About Ray</a>
+                <a href="https://apps.apple.com/app/id6850386042?pt=128202524&amp;ct=ncoer-footer&amp;mt=8" target="_blank" rel="noopener">App Store</a>
+                <a href="/ncoer-builder-support">Support</a>
+                <a href="/ncoer-builder-privacy">Privacy Policy</a>
+                <a href="mailto:ray@dahvio.com">Contact</a>
+            </p>
+            <p style="margin-top: 0.75rem;">&copy; 2026 DahVio Studios. Long Beach, California.</p>
+            <p class="disclaimer">NCOER Builder is an independent tool and is not affiliated with, endorsed by, or sponsored by the U.S. Army or the Department of Defense. Evaluation rules come from AR 623-3 and DA PAM 623-3. You are responsible for the accuracy of everything you submit on your NCOER.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
