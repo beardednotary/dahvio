@@ -69,7 +69,7 @@ body {
   justify-content: center;
   transition: background 0.9s ease, color 0.9s ease;
 }
-#app { width: 100%; max-width: 420px; height: 100%; min-height: 0; overflow: hidden; display: flex; flex-direction: column; padding: calc(10px + env(safe-area-inset-top, 0px)) calc(10px + env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) calc(10px + env(safe-area-inset-left, 0px)); }
+#app { width: 100%; max-width: 420px; height: 100%; min-height: 0; overflow: hidden; display: flex; flex-direction: column; padding: calc(10px + max(env(safe-area-inset-top, 0px), var(--mm-safe-top, 0px))) calc(10px + max(env(safe-area-inset-right, 0px), var(--mm-safe-right, 0px))) max(env(safe-area-inset-bottom, 0px), var(--mm-safe-bottom, 0px)) calc(10px + max(env(safe-area-inset-left, 0px), var(--mm-safe-left, 0px))); }
 /* The shell: the sign, odometer, resources and receipt stay put; one region scrolls. */
 #header, #odometer, #stats-panel, #effects-log { flex-shrink: 0; }
 #main-screen { flex: 1; min-height: 0; flex-direction: column; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; }
@@ -77,7 +77,7 @@ body {
 #scene { min-height: 0; overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; }
 /* inside the app shell (native-bridge.js sets the class) */
 html.app, html.app body { overscroll-behavior: none; }
-html.app body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: var(--ground); z-index: 1000; pointer-events: none; transition: background 0.9s ease; }
+html.app body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: max(env(safe-area-inset-top, 0px), var(--mm-safe-top, 0px)); background: var(--ground); z-index: 1000; pointer-events: none; transition: background 0.9s ease; }
 html.app body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 html.app input { -webkit-user-select: text; user-select: text; }
 
@@ -377,6 +377,149 @@ body[data-lit="off"] .rs-bar { background: repeating-linear-gradient(90deg, #4a1
 .rs-paint .p2 { display: block; font-size: 16px; line-height: 1.2; margin-top: 4px; letter-spacing: 0.05em; }
 .rs-paint .p3 { display: block; font-size: 20px; line-height: 1.1; margin-top: 4px; color: #9c2a1e; }
 .rs-paint .rs-arrow { display: block; margin: 7px auto 1px; width: 46px; height: 22px; fill: #1d1b17; }
+/* ── ?look=worn prototype ─────────────────────────────────────────────────────────────── */
+html.look-worn #app::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 900;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); opacity: 0.07; mix-blend-mode: multiply; }
+html.look-worn body[data-time="night"] #app::after { mix-blend-mode: screen; opacity: 0.05; }
+
+html.look-worn #header, html.look-worn #stats-panel {
+  background-image: 
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), linear-gradient(180deg, rgba(255,255,255,0.07), rgba(0,0,0,0.1)); }
+html.look-worn body[data-time="night"] #header, html.look-worn body[data-time="night"] #stats-panel {
+  background-image: 
+    linear-gradient(112deg, transparent 38%, rgba(255,255,255,0.13) 47%, rgba(255,255,255,0.03) 55%, transparent 62%), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+html.look-worn .rs-wrap:has(.rs-paint) { padding-bottom: 30px; margin-top: 10px; }
+html.look-worn .rs-paint { position: relative; border: none; border-radius: 3px 5px 2px 6px; max-width: 300px; padding: 14px 16px 12px;
+  transform: rotate(-1.3deg); font-family: 'Overpass', sans-serif; font-weight: 900; text-transform: uppercase; color: #201a12;
+  background:
+    linear-gradient(180deg, transparent 32.6%, rgba(60,40,20,0.35) 33.1%, transparent 34%, transparent 65.8%, rgba(60,40,20,0.35) 66.3%, transparent 67.2%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.06 0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.16 0 0 0 0 0.06 0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.28 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    radial-gradient(130% 100% at 72% 18%, #efe3c2 0%, #dcc79b 55%, #b99d6c 100%);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.25), 0 10px 18px -6px rgba(0,0,0,0.55), inset 0 0 0 2px rgba(70,48,24,0.55), inset 0 0 18px rgba(80,55,25,0.35); }
+html.look-worn .rs-paint::before, html.look-worn .rs-paint::after { content: ''; position: absolute; bottom: -30px; width: 11px; height: 32px; z-index: -1;
+  background: linear-gradient(90deg, #4a3520, #7a5a36 45%, #3e2c1a); box-shadow: 0 2px 3px rgba(0,0,0,0.4); }
+html.look-worn .rs-paint::before { left: 21%; transform: rotate(1deg); }
+html.look-worn .rs-paint::after { right: 23%; transform: rotate(-1.5deg); }
+html.look-worn .rs-paint .hand { filter: url(#mm-brush); }
+html.look-worn .rs-paint .p1 { font-size: 25px; letter-spacing: 0.01em; color: #8c2416; line-height: 1; }
+html.look-worn .rs-paint .p2 { font-size: 14px; letter-spacing: 0.12em; margin-top: 7px; }
+html.look-worn .rs-paint .p3 { font-size: 22px; color: #8c2416; margin-top: 6px; }
+html.look-worn .rs-paint .rs-arrow { filter: url(#mm-brush); transform: rotate(1.5deg); fill: #201a12; margin-top: 9px; }
+html.look-worn .rs-paint.worn { transform: rotate(0.9deg); }
+html.look-worn .rs-paint.worn > * { filter: url(#mm-flake); -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.6) 38%, #000 70%); mask-image: linear-gradient(90deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.6) 38%, #000 70%); }
+/* headlights: lit from below-left, the top falls off into the dark */
+html.look-worn body[data-time="night"] .rs-paint { box-shadow: 0 10px 24px -6px rgba(0,0,0,0.8), inset 0 0 0 2px rgba(70,48,24,0.6), inset 0 0 26px rgba(40,25,10,0.55); }
+html.look-worn body[data-time="night"] .rs-paint > :first-child::before { content: none; }
+html.look-worn body[data-time="night"] .rs-paint { filter: brightness(0.92) contrast(1.05); }
+html.look-worn body[data-time="night"] .rs-paint::after { filter: brightness(0.6); }
+/* road signs: printed, so the lettering stays crisp; the sheet gets grain, grime and fade */
+html.look-worn .rs-wrap .sign { background-image: radial-gradient(120% 90% at 85% 10%, rgba(255,255,255,0.10), transparent 60%), linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 70%, rgba(40,28,12,0.22) 100%), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  box-shadow: 0 8px 16px -6px rgba(0,0,0,0.45), inset 0 0 14px rgba(30,20,8,0.22); }
+html.look-worn .rs-wrap .rs-white { background-image: linear-gradient(180deg, rgba(0,0,0,0) 65%, rgba(60,45,20,0.10) 100%), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), radial-gradient(70% 50% at 12% 96%, rgba(120,90,40,0.10), transparent 70%); }
+html.look-worn .rs-wrap .rs-brown { background-image: radial-gradient(140% 100% at 90% 0%, rgba(255,230,190,0.16), transparent 55%), linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 70%, rgba(40,28,12,0.22) 100%), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.32 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+html.look-worn body[data-time="night"] .rs-wrap .sign { background-image: linear-gradient(112deg, transparent 38%, rgba(255,255,255,0.14) 47%, rgba(255,255,255,0.03) 55%, transparent 62%), linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 70%, rgba(40,28,12,0.22) 100%), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+html.look-worn .rs-toll { background-image: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 70%, rgba(40,28,12,0.22) 100%), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+html.look-worn .rs-bar { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), repeating-linear-gradient(90deg, #b5142c 0 26px, #ebe8e0 26px 52px); }
+html.look-worn .rs-beam { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.4 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+/* the detour board: orange paint, lettered by hand in block capitals */
+html.look-worn .rs-detour { font-family: 'Overpass', sans-serif; font-weight: 900; text-transform: uppercase; border-color: #1b1610;
+  background-image: radial-gradient(120% 90% at 85% 10%, rgba(255,255,255,0.10), transparent 60%), linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 70%, rgba(40,28,12,0.22) 100%), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='130' height='130'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); box-shadow: 0 9px 16px -6px rgba(0,0,0,0.5), inset 0 0 16px rgba(60,20,0,0.3); }
+html.look-worn .rs-detour .hand { filter: url(#mm-brush); }
+html.look-worn .rs-detour .d1 { font-size: 30px; letter-spacing: 0.03em; }
+html.look-worn .rs-detour .d2 { font-size: 14px; letter-spacing: 0.08em; margin-top: 6px; }
+
+/* cardboard: torn, stained, marker that bled into it */
+html.look-worn .rs-cardboard { font-family: 'Overpass', sans-serif; font-weight: 900; text-transform: uppercase; color: #15120d;
+  clip-path: polygon(0% 3%, 7% 0%, 18% 2%, 31% 0%, 52% 1.5%, 70% 0%, 88% 2.5%, 100% 0.5%, 99% 22%, 100% 47%, 98.5% 71%, 100% 97%, 84% 100%, 63% 98%, 41% 100%, 22% 98.5%, 6% 100%, 0% 96%, 1.5% 70%, 0% 44%, 1% 21%);
+  background:
+    radial-gradient(38% 30% at 78% 72%, rgba(90,60,25,0.30), rgba(90,60,25,0.12) 60%, transparent 72%),
+    radial-gradient(30% 24% at 18% 20%, rgba(255,240,210,0.18), transparent 70%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.07) 0 2px, rgba(255,255,255,0.05) 2px 5px), #b58e58; }
+html.look-worn .rs-cardboard > .hand { filter: url(#mm-ink); font-size: 18px; letter-spacing: 0.04em; line-height: 1.25; }
+
+/* the church board: weathered panel, every plastic letter a little crooked (lookWorn() splits them) */
+html.look-worn .rs-marquee { border-color: #34312c; background-image: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 70%, rgba(40,28,12,0.22) 100%), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  box-shadow: 0 9px 16px -6px rgba(0,0,0,0.45), inset 0 0 0 1px rgba(255,255,255,0.4), inset 0 0 16px rgba(60,50,30,0.25); }
+html.look-worn .mq-row .mq-l { display: inline-block; }
+
+/* index card behind glass, the guest book: paper grain, and ink that sinks in a little */
+html.look-worn .rs-card { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), radial-gradient(70% 50% at 80% 90%, rgba(150,120,60,0.12), transparent 70%); }
+html.look-worn .rs-card .m1, html.look-worn .rs-card .m2 { filter: url(#mm-ink); }
+html.look-worn .rs-book { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), radial-gradient(28% 22% at 86% 18%, rgba(120,80,30,0.16), rgba(120,80,30,0.05) 70%, transparent 74%), linear-gradient(90deg, rgba(0,0,0,0.08), transparent 8%); }
+html.look-worn .rs-book .br > * { filter: url(#mm-ink); }
+
+/* chalkboard: dust, and the ghost of what was written there before */
+html.look-worn .rs-chalk { border-color: #6c4e33;
+  background-image: radial-gradient(60% 35% at 40% 55%, rgba(240,238,228,0.07), transparent 70%), radial-gradient(40% 20% at 70% 25%, rgba(240,238,228,0.06), transparent 70%), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.94 0 0 0 0 0.93 0 0 0 0 0.89 0 0 0 0.45 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+html.look-worn .rs-chalk .hand { filter: url(#mm-chalk); }
+
+/* the LED clock: you can see the dots, and they glow */
+
+/* ── ?ui=next prototype ───────────────────────────────────────────────────────────────── */
+.choice-cost, .choice-tag, .stat-delta, #location-name .loc-sep-next { display: none; }
+
+/* the instrument cluster */
+html.ui-next #stats-panel { background: #22251f; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), linear-gradient(180deg, #2b2e27 0%, #1c1e19 100%);
+  border: 2px solid #0f110d; border-radius: 12px; padding: 10px 6px 9px; gap: 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), inset 0 0 0 1px rgba(255,255,255,0.03), 0 6px 14px -6px rgba(0,0,0,0.6); }
+html.ui-next .stat-line { flex: 1; align-items: stretch; gap: 3px; padding: 0 8px; }
+html.ui-next .stat-line + .stat-line { border-left: 1px solid rgba(255,255,255,0.07); }
+html.ui-next .stat-name { order: 1; color: #9aa08f; font-size: 9px; letter-spacing: 0.12em; text-align: left; }
+html.ui-next .stat-val { order: 2; position: static; width: auto; height: auto; justify-content: flex-start; font-size: 21px; line-height: 1.05;
+  color: #f2ead8; font-variant-numeric: tabular-nums; text-shadow: 0 0 8px rgba(255,220,160,0.18); }
+html.ui-next #stat-tank-val { color: #ffcf73; text-shadow: 0 0 10px rgba(255,190,80,0.35); }
+html.ui-next .stat-bar { order: 3; width: 100%; height: 3px; border-radius: 2px; background: #3a3e35; overflow: hidden; }
+html.ui-next .stat-fill { top: 0; height: 100% !important; width: var(--pct, 0%); background: #c9c3ae; transition: width 0.5s ease; }
+html.ui-next #stat-tank-fill { background: #ffc15e; }
+html.ui-next .stat-fill.low { background: #ff6b45; }
+html.ui-next .stat-delta { display: block; order: 4; min-height: 13px; font-size: 10px; font-weight: 800; letter-spacing: 0.02em; color: #ffb48a; }
+html.ui-next .stat-delta.up { color: #b9dc8c; }
+html.ui-next .stat-line.changed .stat-val { animation: mm-flash 0.9s ease-out; }
+@keyframes mm-flash { 0% { color: #fff; text-shadow: 0 0 14px rgba(255,230,180,0.9); } 100% { } }
+html.ui-next .stat-kept .stat-val { font-size: 12px; letter-spacing: 0.06em; padding-top: 6px; }
+html.ui-next .stat-kept.empty { opacity: 0.4; }
+html.ui-next .stat-kept.empty .stat-bar { border: none; background: #3a3e35; }
+html.ui-next .stat-kept .stat-bar { visibility: hidden; }
+html.ui-next #effects-log { display: none !important; }
+
+/* the scene's name as a heading */
+html.ui-next #location-name { text-transform: none; letter-spacing: 0; }
+html.ui-next #location-name .loc-place { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+html.ui-next #location-name .loc-sep { display: none; }
+html.ui-next #location-name .loc-stop { display: block; font-size: 27px; font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; color: var(--text); margin-top: 3px; }
+html.ui-next #scene-header .location-dot { display: none; }
+html.ui-next #location-name .loc-stop::first-letter { text-transform: uppercase; }
+
+/* choices: paper rows, a band for what kind of choice it is, the cost on the right */
+html.ui-next .choice-btn { grid-template-columns: 6px 1fr auto; grid-template-areas: "pre text cost" "pre sub cost"; column-gap: 12px;
+  background: #faf8f2; color: #1c1b18; border: 1px solid #d6cfbd; border-radius: 6px; padding: 11px 13px 11px 10px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06), 0 6px 14px -10px rgba(0,0,0,0.35); }
+html.ui-next body[data-time="night"] .choice-btn, html.ui-next .choice-btn { }
+html.ui-next .choice-btn::after { content: none; }
+html.ui-next .choice-btn::before { display: block; content: ''; grid-area: pre; width: 6px; height: auto; align-self: stretch; margin: 0; border-radius: 3px; transform: none; background: #8b8a83; }
+html.ui-next .choice-btn.safe::before { background: var(--green); }
+html.ui-next .choice-btn.money::before { background: var(--blue); }
+html.ui-next .choice-btn.risky::before { background: var(--yellow); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25); }
+html.ui-next .choice-btn.locked::before { background: repeating-linear-gradient(135deg, var(--orange) 0 6px, #fff 6px 12px); }
+html.ui-next .choice-btn.locked { opacity: 0.8; }
+html.ui-next .choice-text { font-size: 16px; }
+html.ui-next .choice-sub { font-size: 12px; opacity: 0.75; font-weight: 400; }
+html.ui-next .choice-btn.risky .choice-sub { font-weight: 400; }
+html.ui-next .choice-cost { display: block; grid-area: cost; align-self: center; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; color: #1c1b18; }
+html.ui-next .choice-btn.locked .choice-cost { color: #8b8a83; text-decoration: line-through; text-decoration-thickness: 2px; }
+html.ui-next .choice-tag { display: block; grid-area: cost; align-self: center; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  background: #f7e3a0; color: #3d3005; padding: 5px 7px 4px; border-radius: 3px; white-space: nowrap; }
+html.ui-next body[data-time="night"] .choice-btn { background: #ece7da; border-color: #8e8775; }
+
+html.look-worn .rs-led { position: relative; text-shadow: 0 0 6px rgba(255,176,0,0.55), 0 0 14px rgba(255,140,0,0.25); }
+html.look-worn .rs-led::after { content: ''; position: absolute; inset: 0; border-radius: 4px; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,0.16) 0 1px, transparent 1px 3px); }
+
+
 /* the weather only ever comes from one direction */
 .rs-paint.worn > * { -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.45) 36%, #000 68%); mask-image: linear-gradient(90deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.45) 36%, #000 68%); }
 .rs-detour { background: var(--orange); border: 3px solid #111; border-radius: 4px; max-width: 250px; width: 100%; padding: 11px 12px 8px; text-align: center; transform: rotate(-1.3deg); box-shadow: 0 2px 5px rgba(0,0,0,0.3); font-family: 'Permanent Marker', cursive; color: #111; }
@@ -2466,8 +2609,49 @@ const SAVE_KEY = 'mm_save';
 // Everything that persists goes through here. In the app, each write is also handed to
 // the native side (window.MMNative, the Capacitor bridge), and boot() reads it all back
 // before the first screen, because iOS is allowed to clear a web view's storage.
-const STORE_KEYS = ['mm_save', 'mm_record', 'mm_memory', 'mm_keepsakes', 'mm_last_car', 'mm_owned'];
+const STORE_KEYS = ['mm_save', 'mm_record', 'mm_memory', 'mm_keepsakes', 'mm_last_car', 'mm_owned', 'mm_review_asked'];
 function nativeBridge() { return (typeof window !== 'undefined' && window.MMNative) || null; }
+// The instrument-cluster dashboard and paper choice rows (CSS under html.ui-next). On by default since 1.0.2; ?ui=old turns it off.
+(function uiNext() {
+  if (typeof location === 'undefined' || typeof document === 'undefined' || !document.documentElement || /[?&]ui=old\b/.test(location.search || '')) return;
+  document.documentElement.classList.add('ui-next');
+})();
+// The weathered look (CSS under html.look-worn). On by default since 2026-12-23; ?look=plain turns it off.
+(function lookWorn() {
+  if (typeof location === 'undefined' || typeof document === 'undefined' || typeof document.addEventListener !== 'function' || /[?&]look=plain\b/.test(location.search || '')) return;
+  document.documentElement.classList.add('look-worn');
+  const defs = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' +
+    '<filter id="mm-brush" x="-4%" y="-10%" width="108%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/>' +
+    '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
+    '<feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="9" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.75" result="sm"/>' +
+    '<feComposite in="d" in2="sm" operator="in"/></filter>' +
+    '<filter id="mm-ink" x="-4%" y="-10%" width="108%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="5" result="n"/>' +
+    '<feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.25"/></filter>' +
+    '<filter id="mm-chalk" x="-4%" y="-10%" width="108%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="8" result="n"/>' +
+    '<feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
+    '<feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 2.15" result="m"/><feComposite in="d" in2="m" operator="in"/></filter>' +
+    '<filter id="mm-flake" x="-4%" y="-10%" width="108%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.12" numOctaves="3" seed="11" result="n"/>' +
+    '<feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4.2 0 0 0 2.55" result="m"/>' +
+    '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
+    '<feComposite in="d" in2="m" operator="in"/></filter></svg>';
+  const put = () => { if (!document.getElementById('mm-brush')) document.body.insertAdjacentHTML('afterbegin', defs); };
+  if (document.body) put(); else document.addEventListener('DOMContentLoaded', put);
+  // Changeable-letter boards: split each row into its letters, each one slightly off true.
+  // Seeded by the text, so the same board looks the same every time.
+  const tiles = root => (root.querySelectorAll ? root.querySelectorAll('.mq-row') : []).forEach(row => {
+    if (row.dataset.tiled) return; row.dataset.tiled = '1';
+    const host = row.querySelector('.far') || row, text = host.textContent;
+    let h = [...text].reduce((a, c) => (Math.imul(a, 31) + c.charCodeAt(0)) >>> 0, 11);
+    const rnd = () => { h = (Math.imul(h, 1103515245) + 12345) >>> 0; return (h >>> 8) / 16777216; };
+    host.innerHTML = [...text].map(c => c === ' ' ? ' ' :
+      '<span class="mq-l" style="transform: translateY(' + ((rnd() - 0.5) * 3.2).toFixed(1) + 'px) rotate(' + ((rnd() - 0.5) * 7).toFixed(1) + 'deg)">' + c.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>').join('');
+  });
+  const watch = () => {
+    tiles(document);
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) tiles(n.matches && n.matches('.mq-row') ? n.parentNode : n); }))).observe(document.body, { childList: true, subtree: true });
+  };
+  if (document.body) watch(); else document.addEventListener('DOMContentLoaded', watch);
+})();
 // In the app only #scene and #main-screen scroll. If anything moves the page or the shell, put it back.
 (function pinShell() {
   if (typeof window === 'undefined' || typeof document === 'undefined' || typeof window.addEventListener !== 'function' || typeof document.addEventListener !== 'function') return;
@@ -2509,6 +2693,14 @@ const store = {
 // ═══════════════════════════════════════════════════════════════════════════
 const PRODUCTS = { all: 'com.dahvio.milemarker.allroutes' };
 const APP_STORE_URL = 'https://apps.apple.com/app/id6838958997';
+// After a purchase: the OS rating sheet, once per install, a few seconds after the road is back.
+function askForReview() {
+  const n = nativeBridge();
+  if (!n || !n.review || store.get('mm_review_asked')) return;
+  store.set('mm_review_asked', true);
+  setTimeout(() => { try { n.review(); } catch (e) {} }, 2500);
+}
+function rateApp() { const n = nativeBridge(); if (n && n.rate) { try { n.rate(); } catch (e) {} } }
 function openAppStore() { try { window.open(APP_STORE_URL, '_blank', 'noopener'); } catch (e) { location.href = APP_STORE_URL; } }
 const OWNED_KEY = 'mm_owned';
 const SHOP = {
@@ -2941,6 +3133,7 @@ function updateStatsUI(effects = []) {
     const label = document.getElementById(`stat-${stat}-val`);
     if (!fill || !label) return;
     fill.style.height = pct + '%';
+    if (fill.style && typeof fill.style.setProperty === 'function') fill.style.setProperty('--pct', pct + '%');
     fill.classList.toggle('low', pct <= 25);
     fill.classList.toggle('good', pct >= 70);
     label.textContent = stat === 'wallet' ? `$${val}` : `${val}${suffix}`;
@@ -2967,6 +3160,16 @@ function updateStatsUI(effects = []) {
     else if (net[e.stat] !== undefined) net[e.stat] += e.delta;
   });
   const signed = n => (n > 0 ? '+' : '−') + Math.abs(n);
+  // Under each gauge: what the last choice did to it, until the next one. (Shown with ?ui=next.)
+  ['tank', 'wallet', 'nerve', 'gut'].forEach(k => { try {
+    const line = document.getElementById('stat-' + k + '-val'); if (!line || !line.parentNode || !line.parentNode.querySelector) return;
+    const host = line.parentNode;
+    let d = host.querySelector('.stat-delta'); if (!d) { d = document.createElement('span'); d.className = 'stat-delta'; host.appendChild(d); }
+    const n = net[k];
+    d.textContent = n ? (k === 'wallet' ? (n > 0 ? '+' : '−') + '$' + Math.abs(n) : signed(n) + (k === 'tank' ? ' pts' : '')) : '';
+    d.className = 'stat-delta' + (n > 0 ? ' up' : '');
+    if (n && host.classList) { host.classList.remove('changed'); void host.offsetWidth; host.classList.add('changed'); }
+  } catch (e) {} });
   const items = [];
   if (net.miles)  items.push(`${net.miles} mi`);
   if (net.tank)   items.push(`fuel ${signed(net.tank)}%`);
@@ -3125,7 +3328,7 @@ function motionReduced() {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
 }
 // Bump this on every build that goes to testers, so "which one did you play?" has an answer.
-const BUILD = '2026-12-09.1';
+const BUILD = '2026-12-23.3';
 
 function startRadioTicker(block, tries) {
   if (block.dataset.started) return;
@@ -3250,7 +3453,15 @@ function loadNode(nodeId) {
   state.owed = node.owed || 0;
   if (node.mile != null) { updateOdometer(node.mile + (state.extra || 0)); state.lastMile = node.mile; }
 
-  document.getElementById('location-name').textContent = node.location;
+  {
+    const locEl = document.getElementById('location-name'), loc = node.location || '';
+    const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const parts = loc.split(' — ');
+    // Same text as before; ?ui=next styles the two halves as a kicker and a heading.
+    locEl.innerHTML = parts.length > 1
+      ? '<span class="loc-place">' + esc(parts[0]) + '</span><span class="loc-sep"> — </span><span class="loc-stop">' + esc(parts.slice(1).join(' — ')) + '</span>'
+      : '<span class="loc-stop loc-only">' + esc(loc) + '</span>';
+  }
 
   const tagsEl = document.getElementById('scene-tags');
   tagsEl.innerHTML = '';
@@ -3341,7 +3552,16 @@ function renderChoices(node) {
     const choiceText = typeof choice.text === 'function' ? choice.text(state) : (choice.text || '');
     const sub = typeof choice.sub === 'function' ? choice.sub(state) : (choice.sub || '');
     const lockText = locked ? getLockReason(choice) : sub;
-    btn.innerHTML = `<span class="choice-text">${choiceText}</span><span class="choice-sub ${locked ? 'lock-reason' : ''}">${lockText}</span>`;
+    // What it costs, for the right-hand column (?ui=next): cash, a pump's price, or the check.
+    const d0 = choice.deltas || {}, ds = (choice.success && choice.success.deltas) || {};
+    let cost = '';
+    if (choice.pump) { try { const fp = fuelPrice(state, choice.pump); if (fp.points > 0) cost = '$' + fp.cost; } catch (e) {} }
+    else if ((d0.wallet || 0) < 0) cost = '$' + Math.abs(d0.wallet);
+    else if (choice.requires && choice.requires.walletMin) cost = '$' + choice.requires.walletMin;
+    else if (!choice.check && (ds.wallet || 0) < 0) cost = '$' + Math.abs(ds.wallet);
+    const tag = choice.check ? (choice.check.stat.charAt(0).toUpperCase() + choice.check.stat.slice(1)) + ' check' : '';
+    btn.innerHTML = `<span class="choice-text">${choiceText}</span><span class="choice-sub ${locked ? 'lock-reason' : ''}">${lockText}</span>` +
+      (tag ? `<span class="choice-tag">${tag}</span>` : cost ? `<span class="choice-cost">${cost}</span>` : '');
     btn.onclick = () => handleChoice(choice);
     container.appendChild(btn);
   });
@@ -3525,7 +3745,7 @@ async function buyAtPaywall(key, nextNode) {
   const note = document.getElementById('pw-note');
   ['pw-one', 'pw-all'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = true; });
   const ok = await SHOP.buy(key);
-  if (ok) { unlockGame(nextNode); return; }
+  if (ok) { unlockGame(nextNode); askForReview(); return; }
   ['pw-one', 'pw-all'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = false; });
   if (note) note.textContent = "You weren't charged.";
 }
@@ -3713,6 +3933,7 @@ function renderRoads(note) {
     <div class="rt-note" id="rt-note">${note || ''}</div>
     <div class="rt-foot">
       ${SHOP.web() ? `<a href="${APP_STORE_URL}" target="_blank" rel="noopener">Mile Marker on the App Store</a>` : SHOP.beta() ? '<span>Beta: everything is free while we test</span>' : '<button onclick="restoreRoads()">Restore purchases</button>'}
+      ${(nativeBridge() && nativeBridge().rate) ? '<button onclick="rateApp()">Rate Mile Marker</button>' : ''}
       <a href="https://dahvio.com/mile-marker-privacy" target="_blank" rel="noopener">Privacy</a>
       <span>build ${BUILD}</span>
     </div>`;
@@ -3747,6 +3968,7 @@ async function buyRoad(key) {
   if (card) card.classList.add('busy');
   if (SHOP.web()) { if (card) card.classList.remove('busy'); openAppStore(); return; }
   const ok = await SHOP.buy();
+  if (ok) askForReview();
   if (ok && key !== 'all') { showTravellers(key); return; }
   renderRoads(ok ? 'All four roads are open.' : "You weren't charged.");
 }
