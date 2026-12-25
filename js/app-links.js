@@ -18,7 +18,11 @@
         '6766424867': 'just_walk',
         '6762496327': 'waps_study',
         '6761141936': 'af_pt_calculator',
-        '6838958997': 'mile_marker'
+        '6838958997': 'mile_marker',
+        '6850386042': 'ncoer_builder',
+        '6761638851': 'army_aft_calculator',
+        '6761248887': 'marine_pft_calculator',
+        '6761449605': 'navy_prt_calculator'
     };
 
     function param(url, name) {
