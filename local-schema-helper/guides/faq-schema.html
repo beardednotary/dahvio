@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Add FAQ Schema (JSON-LD) to Any Page (2026 Guide)</title>
+  <meta name="description" content="How to write valid FAQPage schema, where it still helps after Google restricted FAQ rich results, and why it still matters for AI answer engines.">
+  <link rel="canonical" href="https://dahvio.com/local-schema-helper/guides/faq-schema">
+  <link rel="icon" href="/local-schema-helper/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/local-schema-helper/favicon-32x32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="/local-schema-helper/favicon-16x16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/local-schema-helper/apple-touch-icon.png">
+  <link rel="manifest" href="/local-schema-helper/site.webmanifest">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dahvio.com/local-schema-helper" },
+      { "@type": "ListItem", "position": 2, "name": "How to Add FAQ Schema", "item": "https://dahvio.com/local-schema-helper/guides/faq-schema" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Add FAQ Schema (JSON-LD) to Any Page",
+    "description": "How to write valid FAQPage schema, where it still helps after Google restricted FAQ rich results, and why it still matters for AI answer engines.",
+    "datePublished": "2026-09-12",
+    "dateModified": "2026-09-12",
+    "author": { "@type": "Organization", "name": "DahVio Studios" },
+    "publisher": { "@type": "Organization", "name": "Local Schema Helper", "logo": { "@type": "ImageObject", "url": "https://dahvio.com/local-schema-helper/icon-128.png" } },
+    "mainEntityOfPage": "https://dahvio.com/local-schema-helper/guides/faq-schema"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Does FAQ schema still give me a rich result in Google?", "acceptedAnswer": { "@type": "Answer", "text": "For most sites, no. In August 2023 Google restricted the FAQ rich result to a small set of well-known, authoritative sites, mostly government and health organizations. Most local business and small business sites won't get the dropdown treatment in Google search results anymore, even with perfectly valid markup." } },
+      { "@type": "Question", "name": "So is FAQ schema pointless now?", "acceptedAnswer": { "@type": "Answer", "text": "No. It's still valid, still readable by search engines and AI crawlers, and question-and-answer formatted content performs well for AI Overviews and chatbot citations, which parse FAQPage schema as a clean signal of what your business gets asked and how it answers. You just shouldn't expect the Google search dropdown from it." } }
+    ]
+  }
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; color: #111; background: #fff; }
+
+    header { border-bottom: 4px solid #000; padding: 20px; display: flex; justify-content: space-between; align-items: center; background: #fff; position: sticky; top: 0; z-index: 100; gap: 16px; flex-wrap: wrap; }
+    .logo { font-size: 20px; font-weight: 900; color: #000; text-decoration: none; letter-spacing: -0.5px; }
+    .install-btn { background: #000; color: #fff; padding: 12px 24px; text-decoration: none; font-weight: 700; font-size: 14px; border: 3px solid #000; }
+    .install-btn:hover { background: #fff; color: #000; }
+
+    .breadcrumb { max-width: 720px; margin: 24px auto 0; padding: 0 20px; font-size: 13px; color: #666; }
+    .breadcrumb a { color: #666; }
+
+    main { max-width: 720px; margin: 0 auto; padding: 20px 20px 80px; }
+    h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 900; letter-spacing: -1px; margin: 20px 0 16px; }
+    .lede { font-size: 18px; color: #555; margin-bottom: 32px; }
+
+    h2 { font-size: 24px; font-weight: 800; margin: 40px 0 14px; }
+    h3 { font-size: 18px; font-weight: 800; margin: 24px 0 10px; }
+    p { margin-bottom: 14px; font-size: 16.5px; color: #222; }
+    ul, ol { margin: 0 0 16px 22px; }
+    li { margin-bottom: 8px; font-size: 16.5px; }
+    code { background: #f3f4f6; border: 1px solid #ddd; padding: 1px 6px; font-family: 'Monaco', 'Courier New', monospace; font-size: 14px; }
+
+    .code-block {
+      background: #111827; color: #f9fafb; border: 2px solid #000; padding: 18px;
+      font-family: 'Monaco', 'Courier New', monospace; font-size: 12.5px; line-height: 1.6;
+      overflow-x: auto; margin: 16px 0; white-space: pre;
+    }
+
+    .callout { border: 3px solid #000; background: #ffd700; padding: 20px 24px; margin: 28px 0; }
+    .callout strong { display: block; margin-bottom: 6px; }
+
+    .cta-band { margin-top: 56px; border: 3px solid #000; padding: 32px; background: #f3f4f6; }
+    .cta-band h2 { margin-top: 0; }
+    .cta-band a.btn { display: inline-block; background: #000; color: #fff; padding: 12px 24px; text-decoration: none; font-weight: 700; border: 3px solid #000; margin-top: 6px; }
+    .cta-band a.btn:hover { background: #fff; color: #000; }
+
+    footer { background: #000; color: #fff; padding: 60px 20px 30px; }
+    .footer-content { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+    .footer-col h4 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; margin: 0; }
+    .footer-col li { font-size: 14px; margin-bottom: 0; }
+    .footer-col a { color: #ccc; text-decoration: none; display: block; padding: 6px 0; }
+    .footer-col a:hover { color: #ffd700; }
+    .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid #333; color: #999; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="/local-schema-helper" class="logo">LOCAL SCHEMA HELPER</a>
+    <a href="https://chromewebstore.google.com/detail/hghjikgnjpjlmoplihgldlocecmediif" class="install-btn">ADD TO CHROME</a>
+  </header>
+
+  <nav class="breadcrumb"><a href="/local-schema-helper">Home</a> / FAQ Schema Guide</nav>
+
+  <main>
+    <h1>How to Add FAQ Schema (JSON-LD) to Any Page</h1>
+    <p class="lede">Including the part most guides skip: Google narrowed who gets the FAQ rich result in 2023, and this page tells you honestly where that leaves you.</p>
+
+    <h2>What FAQPage schema is</h2>
+    <p>FAQPage schema marks up a list of questions and answers already visible on your page in a format search engines and AI crawlers can parse directly, rather than having to infer question/answer pairs from surrounding text and formatting.</p>
+
+    <div class="callout">
+      <strong>The part most guides don't tell you:</strong>
+      In August 2023, Google restricted the FAQ rich result (the expandable dropdown in search results) to a small set of well-known, authoritative sites — mostly government and health organizations. If you run a local business, you almost certainly won't get that dropdown treatment in Google search anymore, regardless of how well you implement this.
+    </div>
+
+    <h2>So why add it at all?</h2>
+    <p>Three reasons it's still worth 10 minutes:</p>
+    <ul>
+      <li><strong>AI answer engines still use it.</strong> ChatGPT, Perplexity, and Google's AI Overviews parse FAQPage schema as a clean, unambiguous signal of what your business gets asked and how it answers — useful when someone asks an assistant a question your page already answers.</li>
+      <li><strong>It documents your content's structure for any future rich-result changes.</strong> Google's eligibility rules move; the markup being in place costs you nothing and means you're ready if the rules loosen again.</li>
+      <li><strong>It forces genuinely useful FAQ content.</strong> Writing real questions with real answers (not "Why choose us?") is good for visitors regardless of what any search engine does with it.</li>
+    </ul>
+
+    <h2>A working example</h2>
+    <div class="code-block">&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do you offer emergency plumbing service?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we offer 24/7 emergency service across the greater Springfield area. Call our main line and you'll reach an on-call plumber, not a call center."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does a service call cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our standard service call is $75, which is credited toward the repair if you go ahead with the work."
+      }
+    }
+  ]
+}
+&lt;/script&gt;</div>
+
+    <h2>Rules Google actually enforces</h2>
+    <ul>
+      <li>The questions and answers in your markup must match what's <strong>visibly on the page</strong> — this isn't a place to stuff extra keywords that aren't real content.</li>
+      <li>Don't mark up user-generated Q&amp;A (like a comments section) as FAQPage — that's a separate <code>QAPage</code> type with different rules.</li>
+      <li>Answers should be text, not just an image or a link with no supporting text.</li>
+      <li>One <code>FAQPage</code> block per page, containing all the questions on that page.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Skip typing this by hand.</strong>
+      The <a href="/local-schema-helper/schema-generator">free Schema Generator</a> has a dedicated FAQ builder — add your questions and answers in a form, copy out valid JSON-LD. The Chrome extension can also detect FAQ-style content already on your page.
+    </div>
+
+    <h2>Where to put it</h2>
+    <p>Same as any JSON-LD block: inside your page's <code>&lt;head&gt;</code>, on the specific page where those questions and answers actually appear as visible content — not injected sitewide on pages without matching visible text.</p>
+
+    <div class="cta-band">
+      <h2>Build your FAQ schema in the free generator</h2>
+      <p>Add your questions, get valid JSON-LD back. No install needed.</p>
+      <a href="/local-schema-helper/schema-generator" class="btn">Open the Free Generator</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="https://chromewebstore.google.com/detail/hghjikgnjpjlmoplihgldlocecmediif">Chrome Extension</a></li>
+          <li><a href="/local-schema-helper#pricing-section">Pricing</a></li>
+          <li><a href="/local-schema-helper/faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Free Tools</h4>
+        <ul>
+          <li><a href="/local-schema-helper/schema-generator">Schema Generator</a></li>
+          <li><a href="/local-schema-helper/ai-visibility-checker">AI Visibility Checker</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/local-schema-helper/guides/local-business-schema">How to Add LocalBusiness Schema</a></li>
+          <li><a href="/local-schema-helper/guides/faq-schema">How to Add FAQ Schema</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="mailto:hello@dahvio.com">Contact</a></li>
+          <li><a href="/local-schema-helper/privacy">Privacy</a></li>
+          <li><a href="/local-schema-helper/terms">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Local Schema Helper. Made by someone who was tired of manually coding JSON-LD.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Citation Manager – Privacy Policy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/citation-manager/icon32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/citation-manager/icon16.png" />
+  <link rel="canonical" href="https://dahvio.com/citation-manager/privacy" />
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f9fafb;
+      color: #111827;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 32px 16px 64px;
+    }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { margin-top: 32px; font-size: 18px; }
+    p, li { font-size: 14px; line-height: 1.65; color: #4b5563; }
+    a { color: #1d4ed8; }
+    code {
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-size: 13px;
+    }
+    .callout {
+      background: #FFFBEC;
+      border-left: 3px solid #FFD21E;
+      border-radius: 0 8px 8px 0;
+      padding: 14px 16px;
+      margin: 20px 0;
+    }
+    .callout p { margin: 0; color: #111827; }
+    .back { font-size: 13px; display: inline-block; margin-bottom: 20px; }
+    .footer-links {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="/citation-manager">&larr; Citation Manager</a>
+
+    <h1>Privacy Policy</h1>
+    <p><strong>Last updated:</strong> 8 September 2026</p>
+
+    <p>
+      Citation Manager is a Chrome extension that helps you manage local business
+      citations by auto-filling NAP data, tracking which directories you've completed,
+      and optionally generating business descriptions.
+    </p>
+
+    <div class="callout">
+      <p>
+        <strong>We do not run a server for your business data.</strong> Your profiles and
+        citation history are stored in your own browser and are never sent to us. The only
+        network requests the extension makes are the two described below, and both are
+        things you trigger.
+      </p>
+    </div>
+
+    <h2>What the extension stores on your device</h2>
+    <p>Using Chrome's <code>storage</code> API, on your device only:</p>
+    <ul>
+      <li>Business profiles (name, address, phone, website, industry, USP, master description)</li>
+      <li>Citation history for each profile — which directories have a citation, status, and date</li>
+      <li>Extension preferences (active profile, review prompt state, plan status)</li>
+      <li>Your OpenAI API key, if you choose to enter one</li>
+    </ul>
+    <p>
+      None of this is transmitted to us. You can edit or delete any of it from inside the
+      extension at any time, and removing the extension removes it entirely.
+    </p>
+
+    <h2>Network requests</h2>
+    <p>The extension makes network requests in exactly two situations:</p>
+
+    <h3 style="font-size:15px;margin-top:20px;">1. Generating a description (optional)</h3>
+    <p>
+      If you enter your own OpenAI API key and click Generate Description, the extension
+      sends the relevant business profile fields and your prompt directly from the
+      extension to OpenAI's API using your key. We never see the request, and we never
+      use your key for anything else. Your use of OpenAI is governed by
+      <a href="https://openai.com/policies/privacy-policy" rel="noopener">OpenAI's privacy policy</a>.
+      If you don't enter a key, this never happens and every other feature still works.
+    </p>
+
+    <h3 style="font-size:15px;margin-top:20px;">2. Checking your Pro subscription</h3>
+    <p>
+      Citation Manager Pro is billed through
+      <a href="https://extensionpay.com" rel="noopener">ExtensionPay</a>, which processes
+      payments via <a href="https://stripe.com" rel="noopener">Stripe</a>. When you
+      subscribe, the extension asks ExtensionPay whether your subscription is active, and
+      receives back your subscription status and the email address you used to pay. That
+      email is shown in the extension so you can confirm which account is unlocked, and is
+      stored locally in your browser.
+    </p>
+    <p>
+      <strong>We never see your card details.</strong> Payment happens on Stripe's checkout
+      page. See
+      <a href="https://extensionpay.com/privacy" rel="noopener">ExtensionPay's privacy policy</a>
+      and <a href="https://stripe.com/privacy" rel="noopener">Stripe's privacy policy</a>
+      for how those services handle your data. If you don't subscribe, no subscription
+      check is ever made.
+    </p>
+
+    <h2>Data we collect</h2>
+    <p>
+      No analytics, no tracking, no browsing history, and no page content. The extension
+      contains no analytics library of any kind.
+    </p>
+    <p>
+      The one piece of personal information that reaches the extension is the email
+      address associated with a Pro subscription, described above, and it comes from your
+      payment provider rather than being collected by us.
+    </p>
+
+    <h2>Permissions</h2>
+    <ul>
+      <li>
+        <code>storage</code> — to save your profiles, citation history and preferences
+        locally.
+      </li>
+      <li>
+        Host access to the supported citation directories (Yelp, YellowPages, BBB,
+        MapQuest, Apple Maps Connect, Bing Places) — so the sidebar can appear and fill
+        the NAP fields on those sites, and nowhere else.
+      </li>
+      <li>
+        Host access to <code>api.openai.com</code> — used only if you supply your own key
+        and request a description.
+      </li>
+    </ul>
+
+    <h2>Data sharing and selling</h2>
+    <p>
+      We do not sell, rent, or trade your business profile data, your citation history, or
+      your API key. Data is shared only as strictly necessary to:
+    </p>
+    <ul>
+      <li>Generate a description via OpenAI, when you explicitly trigger it with your own key</li>
+      <li>Verify a Pro subscription via ExtensionPay and Stripe, if you subscribe</li>
+      <li>Comply with applicable law or valid legal process</li>
+    </ul>
+
+    <h2>Security</h2>
+    <p>
+      Your data staying on your device is the main protection here — there is no central
+      database of Citation Manager users to breach. We take reasonable measures with what
+      we do handle, but no system is completely secure. You remain responsible for keeping
+      your browser and device secure, and for protecting your OpenAI API key.
+    </p>
+
+    <h2>Your choices</h2>
+    <ul>
+      <li>Edit or delete any business profile at any time from the extension.</li>
+      <li>Remove your OpenAI API key from the settings page at any time.</li>
+      <li>Cancel a Pro subscription at any time; free features keep working and your data stays put.</li>
+      <li>Delete everything by removing the extension from Chrome.</li>
+    </ul>
+
+    <h2>Changes to this policy</h2>
+    <p>
+      We may update this policy. When we do, the "Last updated" date above changes and any
+      new network requests or data handling will be documented here.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about this policy or how Citation Manager handles data:
+      <a href="mailto:hello@dahvio.com">hello@dahvio.com</a>
+    </p>
+
+    <div class="footer-links">
+      <a href="/citation-manager">Home</a>
+      <a href="/citation-manager/faq">FAQ</a>
+      <a href="/citation-manager/nap-formatter">NAP Formatter</a>
+      <a href="/citation-manager/terms">Terms</a>
+      <a href="mailto:hello@dahvio.com">Contact</a>
+    </div>
+  </div>
+</body>
+</html>

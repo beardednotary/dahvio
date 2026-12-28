@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Add LocalBusiness Schema to Your Website (2026 Guide)</title>
+  <meta name="description" content="Step-by-step guide to adding LocalBusiness schema (JSON-LD) to WordPress, Squarespace, Wix, or plain HTML — with a full working example and how to validate it.">
+  <link rel="canonical" href="https://dahvio.com/local-schema-helper/guides/local-business-schema">
+  <link rel="icon" href="/local-schema-helper/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/local-schema-helper/favicon-32x32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="/local-schema-helper/favicon-16x16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/local-schema-helper/apple-touch-icon.png">
+  <link rel="manifest" href="/local-schema-helper/site.webmanifest">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dahvio.com/local-schema-helper" },
+      { "@type": "ListItem", "position": 2, "name": "How to Add LocalBusiness Schema", "item": "https://dahvio.com/local-schema-helper/guides/local-business-schema" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Add LocalBusiness Schema to Your Website",
+    "description": "Step-by-step guide to adding LocalBusiness schema (JSON-LD) to WordPress, Squarespace, Wix, or plain HTML.",
+    "datePublished": "2026-09-12",
+    "dateModified": "2026-09-12",
+    "author": { "@type": "Organization", "name": "DahVio Studios" },
+    "publisher": { "@type": "Organization", "name": "Local Schema Helper", "logo": { "@type": "ImageObject", "url": "https://dahvio.com/local-schema-helper/icon-128.png" } },
+    "mainEntityOfPage": "https://dahvio.com/local-schema-helper/guides/local-business-schema"
+  }
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; color: #111; background: #fff; }
+
+    header { border-bottom: 4px solid #000; padding: 20px; display: flex; justify-content: space-between; align-items: center; background: #fff; position: sticky; top: 0; z-index: 100; gap: 16px; flex-wrap: wrap; }
+    .logo { font-size: 20px; font-weight: 900; color: #000; text-decoration: none; letter-spacing: -0.5px; }
+    .install-btn { background: #000; color: #fff; padding: 12px 24px; text-decoration: none; font-weight: 700; font-size: 14px; border: 3px solid #000; }
+    .install-btn:hover { background: #fff; color: #000; }
+
+    .breadcrumb { max-width: 720px; margin: 24px auto 0; padding: 0 20px; font-size: 13px; color: #666; }
+    .breadcrumb a { color: #666; }
+
+    main { max-width: 720px; margin: 0 auto; padding: 20px 20px 80px; }
+    h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 900; letter-spacing: -1px; margin: 20px 0 16px; }
+    .lede { font-size: 18px; color: #555; margin-bottom: 32px; }
+
+    h2 { font-size: 24px; font-weight: 800; margin: 40px 0 14px; }
+    h3 { font-size: 18px; font-weight: 800; margin: 24px 0 10px; }
+    p { margin-bottom: 14px; font-size: 16.5px; color: #222; }
+    ul, ol { margin: 0 0 16px 22px; }
+    li { margin-bottom: 8px; font-size: 16.5px; }
+    code { background: #f3f4f6; border: 1px solid #ddd; padding: 1px 6px; font-family: 'Monaco', 'Courier New', monospace; font-size: 14px; }
+
+    .code-block {
+      background: #111827; color: #f9fafb; border: 2px solid #000; padding: 18px;
+      font-family: 'Monaco', 'Courier New', monospace; font-size: 12.5px; line-height: 1.6;
+      overflow-x: auto; margin: 16px 0; white-space: pre;
+    }
+
+    .callout { border: 3px solid #000; background: #ffd700; padding: 20px 24px; margin: 28px 0; }
+    .callout strong { display: block; margin-bottom: 6px; }
+
+    .cta-band { margin-top: 56px; border: 3px solid #000; padding: 32px; background: #f3f4f6; }
+    .cta-band h2 { margin-top: 0; }
+    .cta-band a.btn { display: inline-block; background: #000; color: #fff; padding: 12px 24px; text-decoration: none; font-weight: 700; border: 3px solid #000; margin-top: 6px; }
+    .cta-band a.btn:hover { background: #fff; color: #000; }
+
+    footer { background: #000; color: #fff; padding: 60px 20px 30px; }
+    .footer-content { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+    .footer-col h4 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; margin: 0; }
+    .footer-col li { font-size: 14px; margin-bottom: 0; }
+    .footer-col a { color: #ccc; text-decoration: none; display: block; padding: 6px 0; }
+    .footer-col a:hover { color: #ffd700; }
+    .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid #333; color: #999; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="/local-schema-helper" class="logo">LOCAL SCHEMA HELPER</a>
+    <a href="https://chromewebstore.google.com/detail/hghjikgnjpjlmoplihgldlocecmediif" class="install-btn">ADD TO CHROME</a>
+  </header>
+
+  <nav class="breadcrumb"><a href="/local-schema-helper">Home</a> / LocalBusiness Schema Guide</nav>
+
+  <main>
+    <h1>How to Add LocalBusiness Schema to Your Website</h1>
+    <p class="lede">A working example, where the code actually goes, and how to check Google can read it — no agency required.</p>
+
+    <h2>What LocalBusiness schema actually is</h2>
+    <p>LocalBusiness schema is a small block of JSON you add to your page's <code>&lt;head&gt;</code> that states your business name, address, phone number, and hours in a format machines can parse without guessing. It uses the vocabulary from <a href="https://schema.org/LocalBusiness" rel="nofollow">schema.org</a> and is written as JSON-LD, which is the format Google recommends over the older microdata and RDFa approaches.</p>
+    <p>One honest note before you spend 15 minutes on this: schema markup is not a Google ranking factor. It makes your listing eligible for rich results (star ratings, business details shown directly in the search listing) and gives Google Maps, the Local Pack, and AI answer engines a clean source to read your business data from. It won't move your position. It can make the position you already have get clicked more, and it stops you from being invisible to anything that parses your page programmatically.</p>
+
+    <h2>A working example</h2>
+    <p>Here's valid LocalBusiness schema for a fictional plumbing company. Swap in your own details:</p>
+    <div class="code-block">&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Plumber",
+  "name": "Riverside Plumbing Co.",
+  "url": "https://riversideplumbing.com",
+  "telephone": "+1-555-123-4567",
+  "priceRange": "$$",
+  "image": "https://riversideplumbing.com/logo.png",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "123 Main St",
+    "addressLocality": "Springfield",
+    "addressRegion": "IL",
+    "postalCode": "62704",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 39.7817,
+    "longitude": -89.6501
+  },
+  "openingHours": ["Mo-Fr 08:00-18:00", "Sa 09:00-13:00"]
+}
+&lt;/script&gt;</div>
+    <p>Notice <code>"@type": "Plumber"</code> instead of the generic <code>LocalBusiness</code>. Schema.org has dozens of LocalBusiness subtypes — Restaurant, Dentist, Electrician, BeautySalon, and more — and using the specific one gives Google (and AI crawlers) a more precise signal than the generic type. Fall back to plain <code>LocalBusiness</code> only if nothing more specific fits.</p>
+
+    <h2>Which fields actually matter</h2>
+    <p><strong>Required for it to be useful at all:</strong> <code>name</code> and either <code>address</code> or <code>telephone</code>. Without at least one of those, you don't have a usable business identity.</p>
+    <p><strong>Worth adding if you have it:</strong> <code>openingHours</code>, <code>priceRange</code>, <code>image</code>, and <code>geo</code> coordinates. These are what unlock the fuller rich-result treatment and give Maps/Local Pack more to work with.</p>
+    <p><strong>Don't add:</strong> <code>aggregateRating</code> or <code>review</code> unless you have real, verifiable reviews collected the way Google's guidelines require. Fabricated or self-serving review markup gets rich results revoked and can trigger a manual action.</p>
+
+    <h2>Where to paste it, by platform</h2>
+    <h3>WordPress</h3>
+    <p>If you're running Yoast SEO or Rank Math, use the plugin's custom schema or "advanced" tab — some setups let you drop raw JSON-LD directly, otherwise a plugin like "Insert Headers and Footers" will place the script tag in your site's <code>&lt;head&gt;</code> globally.</p>
+    <h3>Squarespace</h3>
+    <p>Settings → Advanced → Code Injection → paste the whole <code>&lt;script&gt;</code> block into the Header field.</p>
+    <h3>Wix</h3>
+    <p>Settings → Custom Code → Add Custom Code → paste it in, set it to load on all pages, in the <code>&lt;head&gt;</code>.</p>
+    <h3>Plain HTML</h3>
+    <p>Paste it directly between your existing <code>&lt;head&gt;</code> and <code>&lt;/head&gt;</code> tags, on every page it applies to (usually the homepage and any location-specific pages).</p>
+
+    <h2>How to check it actually worked</h2>
+    <ol>
+      <li>Run the page through <a href="https://search.google.com/test/rich-results" rel="nofollow">Google's Rich Results Test</a> — it will tell you if the markup is valid and which rich result types it's eligible for.</li>
+      <li>Check <a href="https://validator.schema.org/" rel="nofollow">validator.schema.org</a> for a stricter schema.org-spec validation pass.</li>
+      <li>Give it 3–7 days, then check Google Search Console's "Enhancements" section for any errors Google's crawler actually encountered.</li>
+    </ol>
+
+    <div class="callout">
+      <strong>Skip the manual JSON.</strong>
+      The <a href="/local-schema-helper/schema-generator">free Schema Generator</a> builds and validates this for you from a form — no syntax to get wrong. The Chrome extension goes a step further and auto-detects your name, phone, and address straight off the page.
+    </div>
+
+    <h2>Common mistakes</h2>
+    <ul>
+      <li><strong>Multiple conflicting NAP details.</strong> If your schema says one phone number and your footer says another, that inconsistency is itself a bad signal — for Google and for AI crawlers trying to confirm your identity.</li>
+      <li><strong>Using generic <code>LocalBusiness</code> when a specific subtype exists.</strong> "Restaurant" beats "LocalBusiness" for a restaurant every time.</li>
+      <li><strong>Broken JSON syntax.</strong> A missing comma or quote makes the whole block get silently ignored by Google — no error shown to visitors, no benefit gained either. Always validate.</li>
+      <li><strong>Only putting it on the homepage.</strong> If you have multiple locations, each location page needs its own LocalBusiness block with that location's own NAP details.</li>
+    </ul>
+
+    <div class="cta-band">
+      <h2>Do this without typing any JSON</h2>
+      <p>Local Schema Helper auto-detects your business name, phone, and address from the page and generates validated JSON-LD in one click.</p>
+      <a href="https://chromewebstore.google.com/detail/hghjikgnjpjlmoplihgldlocecmediif" class="btn">Add to Chrome — Free</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="https://chromewebstore.google.com/detail/hghjikgnjpjlmoplihgldlocecmediif">Chrome Extension</a></li>
+          <li><a href="/local-schema-helper#pricing-section">Pricing</a></li>
+          <li><a href="/local-schema-helper/faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Free Tools</h4>
+        <ul>
+          <li><a href="/local-schema-helper/schema-generator">Schema Generator</a></li>
+          <li><a href="/local-schema-helper/ai-visibility-checker">AI Visibility Checker</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/local-schema-helper/guides/local-business-schema">How to Add LocalBusiness Schema</a></li>
+          <li><a href="/local-schema-helper/guides/faq-schema">How to Add FAQ Schema</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="mailto:hello@dahvio.com">Contact</a></li>
+          <li><a href="/local-schema-helper/privacy">Privacy</a></li>
+          <li><a href="/local-schema-helper/terms">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Local Schema Helper. Made by someone who was tired of manually coding JSON-LD.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

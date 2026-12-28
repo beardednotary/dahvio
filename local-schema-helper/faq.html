@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schema Markup FAQ - LocalBusiness, JSON-LD & AI Search | Local Schema Helper</title>
+  <meta name="description" content="Straight answers on LocalBusiness schema, JSON-LD, Google rich results, and whether structured data helps you get cited by AI. No hedging, no fake ranking claims.">
+  <link rel="canonical" href="https://dahvio.com/local-schema-helper/faq">
+  <link rel="icon" href="/local-schema-helper/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/local-schema-helper/favicon-32x32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="/local-schema-helper/favicon-16x16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/local-schema-helper/apple-touch-icon.png">
+  <link rel="manifest" href="/local-schema-helper/site.webmanifest">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dahvio.com/local-schema-helper" },
+      { "@type": "ListItem", "position": 2, "name": "FAQ", "item": "https://dahvio.com/local-schema-helper/faq" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "What is LocalBusiness schema?", "acceptedAnswer": { "@type": "Answer", "text": "LocalBusiness schema is a schema.org vocabulary you add to your site's HTML (usually as JSON-LD) that spells out your business name, address, phone number, hours, and price range in a format machines can parse. A human reads 'Call us at 555-1234' fine. Google and AI crawlers need it labeled as a telephone property to be sure that's what it is." } },
+      { "@type": "Question", "name": "Does schema markup improve my Google ranking?", "acceptedAnswer": { "@type": "Answer", "text": "No, and we're not going to pretend otherwise to sell you a tool. Google has stated directly that structured data is not a ranking factor. What it does is make you eligible for rich results (star ratings, FAQ dropdowns, business details in the listing itself), which can improve your click-through rate on the ranking you already have. Rich results and rankings are different things." } },
+      { "@type": "Question", "name": "If it doesn't help rankings, why bother?", "acceptedAnswer": { "@type": "Answer", "text": "Three reasons. First, rich results genuinely do increase clicks on the position you already hold. Second, Google Maps, the Local Pack, and 'near me' results are built from structured business data — if yours is missing or inconsistent, Google has less to work with. Third, AI answer engines (ChatGPT, Perplexity, Google AI Overviews) read structured data when they summarize a business, and that channel is only growing. Schema is plumbing, not marketing, but it's plumbing your site is currently missing." } },
+      { "@type": "Question", "name": "Do AI assistants like ChatGPT actually read schema markup?", "acceptedAnswer": { "@type": "Answer", "text": "They read structured data when it's present and can access the page. It's one of several signals — alongside plain-text content, headings, and page structure — that answer engines use to figure out what a business is and does. It does not guarantee a citation, but a page with no structured data and inconsistent NAP details gives an AI crawler nothing solid to extract. See our free AI Visibility Checker to see whether your site is even reachable by the major AI crawlers in the first place." } },
+      { "@type": "Question", "name": "What's the difference between LocalBusiness and Organization schema?", "acceptedAnswer": { "@type": "Answer", "text": "LocalBusiness is for a business with a physical location or service area that customers visit or are served in — a dentist, a plumber, a coffee shop. Organization is broader and fits a company that isn't tied to a physical storefront. If you have an address customers can visit or a service area you work in, use LocalBusiness or one of its subtypes (Restaurant, Store, ProfessionalService, and dozens more)." } },
+      { "@type": "Question", "name": "Do I need to know how to code to add schema markup?", "acceptedAnswer": { "@type": "Answer", "text": "No. That's the entire point of Local Schema Helper. Click the extension on your site, it auto-detects your business name, phone, address, and hours, you fill in anything it missed, and it generates valid JSON-LD you copy and paste into your site's <head>. No JSON syntax to learn." } },
+      { "@type": "Question", "name": "Where exactly do I paste the generated code?", "acceptedAnswer": { "@type": "Answer", "text": "Inside your page's <head> section, anywhere between <head> and </head>. If you're on WordPress, most SEO plugins (Yoast, Rank Math) have a custom code or header scripts field that does this without editing theme files. If you're on Squarespace or Wix, look for 'Code Injection' or 'Custom Code' in your site settings." } },
+      { "@type": "Question", "name": "Is Local Schema Helper actually free, or is that a trial?", "acceptedAnswer": { "@type": "Answer", "text": "It's free forever, not a trial. LocalBusiness schema generation, FAQ schema generation, auto-detection, manual overrides, built-in validation, and unlimited sites are all in the free tier permanently. If you're looking after one or two sites, the free tier is the whole tool." } },
+      { "@type": "Question", "name": "What does the Pro plan add?", "acceptedAnswer": { "@type": "Answer", "text": "Pro ($9/month or $69/year) is built for freelancers and agencies working across many client sites: bulk scanning up to 100 URLs per run with CSV export, Restaurant/Product/Service schema in addition to LocalBusiness and FAQ, saved per-client templates so you're not retyping NAP details, and printable scan reports you can hand to a client." } },
+      { "@type": "Question", "name": "Does adding schema markup let Google fake my star ratings or reviews?", "acceptedAnswer": { "@type": "Answer", "text": "No, and don't try. Google's rich results guidelines explicitly prohibit self-serving or fabricated review markup, and sites caught doing it lose rich result eligibility entirely, sometimes with a manual action attached. Local Schema Helper doesn't generate AggregateRating or Review schema for exactly this reason — only fields you can back up with real data." } },
+      { "@type": "Question", "name": "Will invalid schema markup hurt my site?", "acceptedAnswer": { "@type": "Answer", "text": "Invalid JSON-LD is usually just ignored by Google rather than penalized, but ignored means you get none of the benefit you added it for. Every schema Local Schema Helper generates is validated before you're shown the copy button, so you're not pasting something broken." } },
+      { "@type": "Question", "name": "Does this extension collect or sell my business data?", "acceptedAnswer": { "@type": "Answer", "text": "No. The free tier makes zero network requests — everything runs in your browser and your data is stored locally, not on our servers. Pro touches the network in exactly two places: bulk scan fetches the URLs you paste in to audit them, and subscription status is checked against our payment provider, ExtensionPay. That's the entire list." } },
+      { "@type": "Question", "name": "I run an agency — can I use this across client sites?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, that's what Pro is for. Bulk scan a client's sitemap to see which pages have schema and which don't, save that client's business data as a reusable template, and export a scan report you can attach to an invoice or send as a deliverable." } },
+      { "@type": "Question", "name": "What schema types does Local Schema Helper support?", "acceptedAnswer": { "@type": "Answer", "text": "Free: LocalBusiness (and its common subtypes) and FAQPage. Pro adds Restaurant, Product, and Service schema. If you need a schema type outside that list, email hello@dahvio.com — what gets built next is driven by what people actually ask for." } }
+    ]
+  }
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: #111;
+      background: #fff;
+    }
+
+    header {
+      border-bottom: 4px solid #000;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo { font-size: 20px; font-weight: 900; color: #000; text-decoration: none; letter-spacing: -0.5px; }
+
+    .install-btn {
+      background: #000; color: #fff; padding: 12px 24px; text-decoration: none;
+      font-weight: 700; font-size: 14px; border: 3px solid #000; letter-spacing: 0.5px;
+    }
+    .install-btn:hover { background: #fff; color: #000; }
+
+    .breadcrumb {
+      max-width: 760px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+      font-size: 13px;
+      color: #666;
+    }
+    .breadcrumb a { color: #666; }
+
+    main { max-width: 760px; margin: 0 auto; padding: 20px 20px 80px; }
+
+    h1 {
+      font-size: clamp(32px, 6vw, 52px);
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin: 20px 0 12px;
+    }
+
+    .lede { font-size: 19px; color: #555; margin-bottom: 40px; max-width: 620px; }
+
+    .faq-cat {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #666;
+      margin: 44px 0 4px;
+      border-bottom: 3px solid #ffd700;
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    .faq-item { border-top: 2px solid #000; padding: 22px 0; }
+    .faq-item h2 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+    .faq-item p { color: #333; font-size: 16px; }
+    .faq-item a { color: #111; }
+
+    .cta-band {
+      margin-top: 56px;
+      border: 3px solid #000;
+      padding: 32px;
+      background: #ffd700;
+    }
+    .cta-band h2 { font-size: 22px; font-weight: 900; margin-bottom: 8px; }
+    .cta-band p { margin-bottom: 16px; }
+    .cta-band a.btn {
+      display: inline-block;
+      background: #000; color: #fff; padding: 12px 24px; text-decoration: none;
+      font-weight: 700; border: 3px solid #000;
+    }
+    .cta-band a.btn:hover { background: #fff; color: #000; }
+
+    footer { background: #000; color: #fff; padding: 60px 20px 30px; }
+    .footer-content {
+      max-width: 1100px; margin: 0 auto; display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px; margin-bottom: 40px;
+    }
+    .footer-col h4 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col a { color: #ccc; text-decoration: none; display: block; padding: 6px 0; }
+    .footer-col a:hover { color: #ffd700; }
+    .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid #333; color: #999; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="/local-schema-helper" class="logo">LOCAL SCHEMA HELPER</a>
+    <a href="https://chromewebstore.google.com/detail/hghjikgnjpjlmoplihgldlocecmediif" class="install-btn">ADD TO CHROME</a>
+  </header>
+
+  <nav class="breadcrumb"><a href="/local-schema-helper">Home</a> / FAQ</nav>
+
+  <main>
+    <h1>Schema Markup FAQ</h1>
+    <p class="lede">Straight answers on LocalBusiness schema, JSON-LD, Google rich results, and whether any of this matters for getting cited by AI. No fake ranking claims.</p>
+
+    <p class="faq-cat">Schema basics</p>
+    <div class="faq-item">
+      <h2>What is LocalBusiness schema?</h2>
+      <p>LocalBusiness schema is a schema.org vocabulary you add to your site's HTML (usually as JSON-LD) that spells out your business name, address, phone number, hours, and price range in a format machines can parse. A human reads "Call us at 555-1234" fine. Google and AI crawlers need it labeled as a <code>telephone</code> property to be sure that's what it is.</p>
+    </div>
+    <div class="faq-item">
+      <h2>Does schema markup improve my Google ranking?</h2>
+      <p>No, and we're not going to pretend otherwise to sell you a tool. Google has stated directly that structured data is not a ranking factor. What it does is make you eligible for rich results (star ratings, FAQ dropdowns, business details in the listing itself), which can improve your click-through rate on the ranking you already have. Rich results and rankings are different things.</p>
+    </div>
+    <div class="faq-item">
+      <h2>If it doesn't help rankings, why bother?</h2>
+      <p>Three reasons. First, rich results genuinely do increase clicks on the position you already hold. Second, Google Maps, the Local Pack, and "near me" results are built from structured business data — if yours is missing or inconsistent, Google has less to work with. Third, AI answer engines (ChatGPT, Perplexity, Google AI Overviews) read structured data when they summarize a business, and that channel is only growing. Schema is plumbing, not marketing, but it's plumbing your site is currently missing.</p>
+    </div>
+    <div class="faq-item">
+      <h2>What's the difference between LocalBusiness and Organization schema?</h2>
+      <p>LocalBusiness is for a business with a physical location or service area that customers visit or are served in — a dentist, a plumber, a coffee shop. Organization is broader and fits a company that isn't tied to a physical storefront. If you have an address customers can visit or a service area you work in, use LocalBusiness or one of its subtypes (Restaurant, Store, ProfessionalService, and dozens more).</p>
+    </div>
+
+    <p class="faq-cat">AI &amp; answer engines</p>
+    <div class="faq-item">
+      <h2>Do AI assistants like ChatGPT actually read schema markup?</h2>
+      <p>They read structured data when it's present and can access the page. It's one of several signals — alongside plain-text content, headings, and page structure — that answer engines use to figure out what a business is and does. It does not guarantee a citation, but a page with no structured data and inconsistent NAP details gives an AI crawler nothing solid to extract. See our free <a href="/local-schema-helper/ai-visibility-checker">AI Visibility Checker</a> to see whether your site is even reachable by the major AI crawlers in the first place.</p>
+    </div>
+
+    <p class="faq-cat">Using the extension</p>
+    <div class="faq-item">
+      <h2>Do I need to know how to code to add schema markup?</h2>
+      <p>No. That's the entire point of Local Schema Helper. Click the extension on your site, it auto-detects your business name, phone, address, and hours, you fill in anything it missed, and it generates valid JSON-LD you copy and paste into your site's <code>&lt;head&gt;</code>. No JSON syntax to learn. Prefer to try it without installing anything first? Use the free <a href="/local-schema-helper/schema-generator">web-based Schema Generator</a>.</p>
+    </div>
+    <div class="faq-item">
+      <h2>Where exactly do I paste the generated code?</h2>
+      <p>Inside your page's <code>&lt;head&gt;</code> section, anywhere between <code>&lt;head&gt;</code> and <code>&lt;/head&gt;</code>. If you're on WordPress, most SEO plugins (Yoast, Rank Math) have a custom code or header scripts field that does this without editing theme files. If you're on Squarespace or Wix, look for "Code Injection" or "Custom Code" in your site settings.</p>
+    </div>
+    <div class="faq-item">
+      <h2>Does adding schema markup let me fake my star ratings or reviews?</h2>
+      <p>No, and don't try. Google's rich results guidelines explicitly prohibit self-serving or fabricated review markup, and sites caught doing it lose rich result eligibility entirely, sometimes with a manual action attached. Local Schema Helper doesn't generate AggregateRating or Review schema for exactly this reason — only fields you can back up with real data.</p>
+    </div>
+    <div class="faq-item">
+      <h2>Will invalid schema markup hurt my site?</h2>
+      <p>Invalid JSON-LD is usually just ignored by Google rather than penalized, but ignored means you get none of the benefit you added it for. Every schema Local Schema Helper generates is validated before you're shown the copy button, so you're not pasting something broken.</p>
+    </div>
+
+    <p class="faq-cat">Pricing &amp; agencies</p>
+    <div class="faq-item">
+      <h2>Is Local Schema Helper actually free, or is that a trial?</h2>
+      <p>It's free forever, not a trial. LocalBusiness schema generation, FAQ schema generation, auto-detection, manual overrides, built-in validation, and unlimited sites are all in the free tier permanently. If you're looking after one or two sites, the free tier is the whole tool.</p>
+    </div>
+    <div class="faq-item">
+      <h2>What does the Pro plan add?</h2>
+      <p>Pro ($9/month or $69/year) is built for freelancers and agencies working across many client sites: bulk scanning up to 100 URLs per run with CSV export, Restaurant/Product/Service schema in addition to LocalBusiness and FAQ, saved per-client templates so you're not retyping NAP details, and printable scan reports you can hand to a client.</p>
+    </div>
+    <div class="faq-item">
+      <h2>I run an agency — can I use this across client sites?</h2>
+      <p>Yes, that's what Pro is for. Bulk scan a client's sitemap to see which pages have schema and which don't, save that client's business data as a reusable template, and export a scan report you can attach to an invoice or send as a deliverable.</p>
+    </div>
+
+    <p class="faq-cat">Privacy &amp; technical</p>
+    <div class="faq-item">
+      <h2>Does this extension collect or sell my business data?</h2>
+      <p>No. The free tier makes zero network requests — everything runs in your browser and your data is stored locally, not on our servers. Pro touches the network in exactly two places: bulk scan fetches the URLs you paste in to audit them, and subscription status is checked against our payment provider, ExtensionPay. That's the entire list. Full detail on the <a href="/local-schema-helper/privacy">privacy page</a>.</p>
+    </div>
+    <div class="faq-item">
+      <h2>What schema types does Local Schema Helper support?</h2>
+      <p>Free: LocalBusiness (and its common subtypes) and FAQPage. Pro adds Restaurant, Product, and Service schema. If you need a schema type outside that list, email <a href="mailto:hello@dahvio.com">hello@dahvio.com</a> — what gets built next is driven by what people actually ask for.</p>
+    </div>
+
+    <div class="cta-band">
+      <h2>Still have a schema question specific to your site?</h2>
+      <p>Try the free web generator, no install required, or grab the extension for auto-detection.</p>
+      <a href="/local-schema-helper/schema-generator" class="btn">Try the Free Schema Generator</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="https://chromewebstore.google.com/detail/hghjikgnjpjlmoplihgldlocecmediif">Chrome Extension</a></li>
+          <li><a href="/local-schema-helper#pricing-section">Pricing</a></li>
+          <li><a href="/local-schema-helper/faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Free Tools</h4>
+        <ul>
+          <li><a href="/local-schema-helper/schema-generator">Schema Generator</a></li>
+          <li><a href="/local-schema-helper/ai-visibility-checker">AI Visibility Checker</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/local-schema-helper/guides/local-business-schema">How to Add LocalBusiness Schema</a></li>
+          <li><a href="/local-schema-helper/guides/faq-schema">How to Add FAQ Schema</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="mailto:hello@dahvio.com">Contact</a></li>
+          <li><a href="/local-schema-helper/privacy">Privacy</a></li>
+          <li><a href="/local-schema-helper/terms">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Local Schema Helper. Made by someone who was tired of manually coding JSON-LD.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

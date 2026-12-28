@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free AI Visibility Checker - Is Your Site Blocking GPTBot, ClaudeBot &amp; Perplexity?</title>
+  <meta name="description" content="Free tool: check whether GPTBot, ClaudeBot, PerplexityBot, and Google-Extended can actually read your site, plus a quick pass on structured data and heading structure.">
+  <link rel="canonical" href="https://dahvio.com/local-schema-helper/ai-visibility-checker">
+  <link rel="icon" href="/local-schema-helper/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/local-schema-helper/favicon-32x32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="/local-schema-helper/favicon-16x16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/local-schema-helper/apple-touch-icon.png">
+  <link rel="manifest" href="/local-schema-helper/site.webmanifest">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dahvio.com/local-schema-helper" },
+      { "@type": "ListItem", "position": 2, "name": "AI Visibility Checker", "item": "https://dahvio.com/local-schema-helper/ai-visibility-checker" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Visibility Checker",
+    "url": "https://dahvio.com/local-schema-helper/ai-visibility-checker",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any (runs in browser)",
+    "description": "Free tool that checks whether AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, and others) are allowed to read a website, plus a quick pass on structured data and heading structure.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "DahVio Studios" }
+  }
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #111; background: #fff; }
+
+    header { border-bottom: 4px solid #000; padding: 20px; display: flex; justify-content: space-between; align-items: center; background: #fff; position: sticky; top: 0; z-index: 100; gap: 16px; flex-wrap: wrap; }
+    .logo { font-size: 20px; font-weight: 900; color: #000; text-decoration: none; letter-spacing: -0.5px; }
+    .install-btn { background: #000; color: #fff; padding: 12px 24px; text-decoration: none; font-weight: 700; font-size: 14px; border: 3px solid #000; }
+    .install-btn:hover { background: #fff; color: #000; }
+
+    .breadcrumb { max-width: 900px; margin: 24px auto 0; padding: 0 20px; font-size: 13px; color: #666; }
+    .breadcrumb a { color: #666; }
+
+    .hero { max-width: 900px; margin: 0 auto; padding: 20px 20px 30px; }
+    .hero h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 900; letter-spacing: -1px; margin-bottom: 12px; }
+    .hero p { font-size: 18px; color: #555; max-width: 700px; }
+    .hero .badge { display: inline-block; margin-top: 16px; background: #f3f4f6; border: 2px solid #000; padding: 6px 14px; font-size: 13px; font-weight: 600; }
+
+    .checker { max-width: 900px; margin: 0 auto 20px; padding: 0 20px; }
+    .checker-form { display: flex; gap: 10px; flex-wrap: wrap; }
+    .checker-form input {
+      flex: 1; min-width: 220px; padding: 14px; border: 3px solid #000; font-size: 16px; font-family: inherit;
+    }
+    .checker-form button {
+      background: #000; color: #fff; border: 3px solid #000; padding: 14px 28px; font-weight: 700; font-size: 16px; cursor: pointer;
+    }
+    .checker-form button:hover { background: #fff; color: #000; }
+    .checker-form button:disabled { opacity: 0.5; cursor: default; }
+    .checker-hint { font-size: 13px; color: #777; margin-top: 8px; }
+    .checker-error { border: 3px solid #c00; background: #fee; color: #900; padding: 14px 18px; margin-top: 16px; font-weight: 600; display: none; }
+
+    .results { max-width: 900px; margin: 30px auto 0; padding: 0 20px; display: none; }
+    .result-card { border: 3px solid #000; padding: 24px; margin-bottom: 20px; }
+    .result-card h2 { font-size: 18px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; margin-bottom: 16px; }
+
+    .bot-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid #eee; font-size: 15px; gap: 12px; }
+    .bot-row:last-child { border-bottom: none; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin-right: 10px; flex-shrink: 0; }
+    .dot.ok { background: #1a9c4d; }
+    .dot.bad { background: #c00; }
+    .bot-status { font-size: 12px; font-weight: 700; text-transform: uppercase; padding: 3px 10px; border: 2px solid; white-space: nowrap; }
+    .bot-status.ok { color: #146c33; border-color: #146c33; }
+    .bot-status.bad { color: #900; border-color: #900; }
+
+    .check-list { list-style: none; }
+    .check-list li { padding: 6px 0; font-size: 15px; }
+    .check-ok { color: #146c33; font-weight: 600; }
+    .check-bad { color: #900; font-weight: 600; }
+
+    .fix-box { background: #ffd700; border: 2px solid #000; padding: 14px 18px; margin-top: 14px; font-size: 14.5px; }
+    .fix-box a { color: #000; font-weight: 700; }
+
+    .promo-band { max-width: 900px; margin: 50px auto 80px; padding: 0 20px; }
+    .promo-band > h2 { font-size: 24px; font-weight: 900; margin-bottom: 6px; }
+    .promo-band > p { color: #555; margin-bottom: 20px; }
+    .promo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .promo-card { border: 3px solid #000; padding: 20px; }
+    .promo-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+    .promo-card p { font-size: 14px; color: #444; margin-bottom: 12px; }
+    .promo-card a.btn, .promo-card span.btn-soon {
+      display: inline-block; font-size: 13px; font-weight: 700; padding: 8px 14px; border: 2px solid #000;
+    }
+    .promo-card a.btn { color: #000; text-decoration: none; }
+    .promo-card a.btn:hover { background: #000; color: #fff; }
+    .promo-card span.btn-soon { color: #888; border-color: #ccc; }
+
+    footer { background: #000; color: #fff; padding: 60px 20px 30px; }
+    .footer-content { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+    .footer-col h4 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col a { color: #ccc; text-decoration: none; display: block; padding: 6px 0; }
+    .footer-col a:hover { color: #ffd700; }
+    .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid #333; color: #999; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="/local-schema-helper" class="logo">LOCAL SCHEMA HELPER</a>
+    <a href="https://chromewebstore.google.com/detail/hghjikgnjpjlmoplihgldlocecmediif" class="install-btn">ADD TO CHROME</a>
+  </header>
+
+  <nav class="breadcrumb"><a href="/local-schema-helper">Home</a> / AI Visibility Checker</nav>
+
+  <section class="hero">
+    <h1>Is Your Site Even Visible to AI?</h1>
+    <p>ChatGPT, Claude, and Perplexity can't cite what they can't read. This checks whether their crawlers are allowed in, and whether your page gives them anything to work with once they are.</p>
+    <span class="badge">Free • No Signup • Checks Public Info Only</span>
+  </section>
+
+  <section class="checker">
+    <div class="checker-form">
+      <input id="urlInput" type="text" placeholder="yourbusiness.com" autocomplete="off">
+      <button id="checkBtn">Check My Site</button>
+    </div>
+    <p class="checker-hint">We fetch your robots.txt and homepage the same way a crawler would. Nothing is stored.</p>
+    <div class="checker-error" id="errorBox"></div>
+  </section>
+
+  <section class="results" id="results">
+    <div class="result-card">
+      <h2>AI Crawler Access</h2>
+      <div id="botList"></div>
+    </div>
+
+    <div class="result-card">
+      <h2>Structured Data</h2>
+      <ul class="check-list" id="schemaChecks"></ul>
+      <div class="fix-box" id="schemaFixBox" style="display:none;">
+        No structured data found. <a href="/local-schema-helper/schema-generator">Generate LocalBusiness schema free</a> or <a href="https://chromewebstore.google.com/detail/hghjikgnjpjlmoplihgldlocecmediif">install the extension</a> to auto-detect it.
+      </div>
+    </div>
+
+    <div class="result-card">
+      <h2>Page Structure</h2>
+      <ul class="check-list" id="headingChecks"></ul>
+    </div>
+  </section>
+
+  <section class="promo-band">
+    <h2>Being crawlable is step one</h2>
+    <p>Here's the rest of what actually affects whether AI and Google surfaces cite you correctly.</p>
+    <div class="promo-grid">
+      <div class="promo-card">
+        <h3>Local Schema Helper</h3>
+        <p>Generate LocalBusiness and FAQ schema so there's real structured data for crawlers to read once they're let in.</p>
+        <a href="/local-schema-helper/schema-generator" class="btn">Free Generator</a>
+      </div>
+      <div class="promo-card">
+        <h3>Citation Manager</h3>
+        <p>Your NAP details need to match across Yelp, Yellow Pages, BBB, and the other directories AI models pull from — this autofills and tracks them.</p>
+        <a href="https://dahvio.com/citation-manager" class="btn">Citation Manager</a>
+      </div>
+      <div class="promo-card">
+        <h3>EchoPost</h3>
+        <p>Turns an Instagram caption into a proper Google Business Profile post — another surface AI answer engines read from.</p>
+        <a href="https://chromewebstore.google.com/detail/echopost-%E2%80%94-instagram-to-g/ijpfmgkdkcjkkmpmgehgdocglbdodnmj" class="btn">Add to Chrome</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="https://chromewebstore.google.com/detail/hghjikgnjpjlmoplihgldlocecmediif">Chrome Extension</a></li>
+          <li><a href="/local-schema-helper#pricing-section">Pricing</a></li>
+          <li><a href="/local-schema-helper/faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Free Tools</h4>
+        <ul>
+          <li><a href="/local-schema-helper/schema-generator">Schema Generator</a></li>
+          <li><a href="/local-schema-helper/ai-visibility-checker">AI Visibility Checker</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/local-schema-helper/guides/local-business-schema">How to Add LocalBusiness Schema</a></li>
+          <li><a href="/local-schema-helper/guides/faq-schema">How to Add FAQ Schema</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="mailto:hello@dahvio.com">Contact</a></li>
+          <li><a href="/local-schema-helper/privacy">Privacy</a></li>
+          <li><a href="/local-schema-helper/terms">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Local Schema Helper. Made by someone who was tired of manually coding JSON-LD.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Backed by api/check-visibility.js, deployed automatically as a Vercel
+    // Edge Function alongside the rest of this site — same origin, no separate
+    // service to run.
+    const AI_CHECKER_API = '/api/local-schema-helper-check-visibility';
+
+    const urlInput = document.getElementById('urlInput');
+    const checkBtn = document.getElementById('checkBtn');
+    const errorBox = document.getElementById('errorBox');
+    const results = document.getElementById('results');
+    const botList = document.getElementById('botList');
+    const schemaChecks = document.getElementById('schemaChecks');
+    const schemaFixBox = document.getElementById('schemaFixBox');
+    const headingChecks = document.getElementById('headingChecks');
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = 'block';
+      results.style.display = 'none';
+    }
+
+    function renderBots(bots, missing) {
+      botList.innerHTML = '';
+      if (missing) {
+        const note = document.createElement('p');
+        note.style.marginBottom = '10px';
+        note.style.fontSize = '13px';
+        note.style.color = '#777';
+        note.textContent = 'No robots.txt found — that means nothing is blocked by default.';
+        botList.appendChild(note);
+      }
+      bots.forEach(bot => {
+        const row = document.createElement('div');
+        row.className = 'bot-row';
+        const ok = bot.status === 'allowed';
+        row.innerHTML = `
+          <span><span class="dot ${ok ? 'ok' : 'bad'}"></span>${bot.name}</span>
+          <span class="bot-status ${ok ? 'ok' : 'bad'}">${ok ? 'Allowed' : 'Blocked'}</span>
+        `;
+        botList.appendChild(row);
+      });
+    }
+
+    function renderSchema(page) {
+      schemaChecks.innerHTML = '';
+      const hasSchema = page.structuredDataBlocks > 0;
+      const items = [
+        { ok: hasSchema, label: hasSchema
+            ? `Found ${page.structuredDataBlocks} structured data block(s): ${page.structuredDataTypes.join(', ') || 'unknown type'}`
+            : 'No structured data (JSON-LD) found on this page' },
+        { ok: hasSchema ? page.structuredDataValidBlocks === page.structuredDataBlocks : false,
+          label: hasSchema ? `${page.structuredDataValidBlocks} of ${page.structuredDataBlocks} block(s) parse as valid JSON` : 'Nothing to validate yet' }
+      ];
+      items.forEach(i => {
+        const li = document.createElement('li');
+        li.className = i.ok ? 'check-ok' : 'check-bad';
+        li.textContent = (i.ok ? '✓ ' : '✗ ') + i.label;
+        schemaChecks.appendChild(li);
+      });
+      schemaFixBox.style.display = hasSchema ? 'none' : 'block';
+    }
+
+    function renderHeadings(page) {
+      headingChecks.innerHTML = '';
+      const items = [
+        { ok: page.hasTitle, label: page.hasTitle ? 'Page has a <title> tag' : 'Missing <title> tag' },
+        { ok: page.hasDescription, label: page.hasDescription ? 'Page has a meta description' : 'Missing meta description' },
+        { ok: page.h1Count === 1, label: page.h1Count === 1
+            ? 'Exactly one <h1> — correct'
+            : page.h1Count === 0 ? 'No <h1> found on the page' : `${page.h1Count} <h1> tags found — should be exactly one` },
+        { ok: page.hasSubheadings, label: page.hasSubheadings ? 'Has <h2> subheadings' : 'No <h2> subheadings found' }
+      ];
+      items.forEach(i => {
+        const li = document.createElement('li');
+        li.className = i.ok ? 'check-ok' : 'check-bad';
+        li.textContent = (i.ok ? '✓ ' : '✗ ') + i.label;
+        headingChecks.appendChild(li);
+      });
+    }
+
+    async function runCheck() {
+      const value = urlInput.value.trim();
+      if (!value) { showError('Enter a website address first.'); return; }
+
+      errorBox.style.display = 'none';
+      results.style.display = 'none';
+      checkBtn.disabled = true;
+      checkBtn.textContent = 'Checking...';
+
+      try {
+        const res = await fetch(AI_CHECKER_API + '?url=' + encodeURIComponent(value));
+        const data = await res.json();
+
+        if (!res.ok) {
+          showError(data.error || 'Something went wrong checking that URL.');
+          return;
+        }
+
+        if (data.robots.error) {
+          showError(data.robots.error);
+        } else {
+          renderBots(data.robots.bots, data.robots.missing);
+        }
+
+        if (data.page.fetched) {
+          renderSchema(data.page);
+          renderHeadings(data.page);
+        } else {
+          renderSchema({ structuredDataBlocks: 0, structuredDataTypes: [] });
+          headingChecks.innerHTML = `<li class="check-bad">✗ ${data.page.error || 'Could not load the page to check its structure.'}</li>`;
+        }
+
+        results.style.display = 'block';
+      } catch (err) {
+        showError('Could not reach the checker service. Try again in a moment.');
+      } finally {
+        checkBtn.disabled = false;
+        checkBtn.textContent = 'Check My Site';
+      }
+    }
+
+    checkBtn.addEventListener('click', runCheck);
+    urlInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') runCheck(); });
+  </script>
+</body>
+</html>
