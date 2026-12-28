@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Free NAP Formatter - Consistent Business Name, Address & Phone</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Free tool: paste your business name, address, and phone in whatever format you have them, get back one clean, consistent block to use across every citation directory." />
+  <link rel="canonical" href="https://dahvio.com/citation-manager/nap-formatter" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/citation-manager/icon32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/citation-manager/icon16.png" />
+  <link rel="apple-touch-icon" href="/citation-manager/icon128.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dahvio.com/citation-manager" },
+      { "@type": "ListItem", "position": 2, "name": "Free NAP Formatter", "item": "https://dahvio.com/citation-manager/nap-formatter" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free NAP Formatter",
+    "url": "https://dahvio.com/citation-manager/nap-formatter",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any (runs in browser)",
+    "description": "Free tool that normalizes a business Name, Address, and Phone number into one consistent format for use across local citation directories.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "DahVio Studios" }
+  }
+  </script>
+
+  <style>
+    :root {
+      --yellow: #FFD21E; --yellow-dark: #C99A00; --yellow-soft: #FFFBEC;
+      --black: #111827; --gray: #4b5563; --bg: #f9fafb; --rule: #e5e7eb; --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--black); }
+    header { background: var(--yellow); padding: 14px 20px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .logo { font-weight: 700; text-decoration: none; color: var(--black); }
+    .nav a { margin-left: 16px; font-size: 14px; color: var(--black); text-decoration: none; }
+    .nav a:hover { text-decoration: underline; }
+    .breadcrumb { max-width: 1040px; margin: 20px auto 0; padding: 0 16px; font-size: 13px; color: var(--gray); }
+    .breadcrumb a { color: var(--gray); }
+
+    .hero { max-width: 700px; margin: 0 auto; padding: 20px 16px 8px; }
+    .hero h1 { font-size: 30px; margin: 8px 0 10px; }
+    .hero p { color: var(--gray); font-size: 16px; line-height: 1.55; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #fef3c7; color: #92400e; font-size: 12px; margin-top: 8px; }
+
+    .app { max-width: 1040px; margin: 24px auto 0; padding: 0 16px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 860px) { .app { grid-template-columns: 1fr; } }
+
+    .card { background: #fff; border-radius: var(--radius); border: 1px solid var(--rule); padding: 22px; box-shadow: 0 8px 18px rgba(15,23,42,0.05); }
+    .card h2 { margin-top: 0; font-size: 16px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .field input { width: 100%; padding: 10px 12px; border: 1px solid #d4d4d8; border-radius: 8px; font-size: 14px; font-family: inherit; }
+    .field-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; }
+    .field-row.two { grid-template-columns: 1fr 1fr; }
+
+    .btn-primary {
+      background: var(--black); color: #fff; border-radius: 999px; padding: 12px 22px; border: none;
+      font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 6px;
+    }
+    .btn-primary:hover { background: #020617; }
+    .btn-ghost {
+      background: #fff; border-radius: 8px; padding: 9px 14px; border: 1px solid #d4d4d8;
+      font-size: 13px; font-weight: 600; cursor: pointer; color: var(--gray);
+    }
+    .btn-ghost:hover { border-color: var(--gray); color: var(--black); }
+    .btn-ghost.copied { background: var(--yellow-soft); border-color: var(--yellow); color: var(--black); }
+
+    .output-block { background: #f9fafb; border: 1px solid var(--rule); border-radius: 8px; padding: 16px; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 13.5px; line-height: 1.7; white-space: pre-wrap; min-height: 90px; }
+    .output-tools { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+
+    .warn-list { list-style: none; padding: 0; margin: 16px 0 0; font-size: 13.5px; }
+    .warn-list li { padding: 6px 0; }
+    .warn-ok { color: #146c33; }
+    .warn-bad { color: #92400e; }
+
+    .cta-inline { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13.5px; color: var(--gray); }
+    .cta-inline a { color: #1d4ed8; font-weight: 600; }
+
+    footer { border-top: 1px solid var(--rule); padding: 40px 16px 20px; font-size: 13px; color: var(--gray); background: #f3f4f6; }
+    .footer-grid { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; margin-bottom: 28px; text-align: left; }
+    .footer-grid h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--black); margin: 0 0 10px; }
+    .footer-grid ul { list-style: none; margin: 0; padding: 0; }
+    .footer-grid li { margin-bottom: 6px; }
+    .footer-grid a { color: var(--gray); text-decoration: none; }
+    .footer-grid a:hover { color: var(--black); text-decoration: underline; }
+    .footer-bottom { max-width: 980px; margin: 0 auto; padding-top: 18px; border-top: 1px solid var(--rule); text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/citation-manager" class="logo">Citation Manager</a>
+    <nav class="nav">
+      <a href="/citation-manager#features">Features</a>
+      <a href="/citation-manager#pricing">Pricing</a>
+      <a href="/citation-manager/faq">FAQ</a>
+      <a href="/citation-manager/privacy">Privacy</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb"><a href="/citation-manager">Home</a> / Free NAP Formatter</nav>
+
+  <section class="hero">
+    <h1>Free NAP Formatter</h1>
+    <p>Type your business details in however you have them. Get back one clean, consistent block to paste into every directory — plus the inconsistencies it catches along the way. Runs entirely in your browser; nothing is sent anywhere.</p>
+    <span class="badge">100% Free • No Signup • Nothing Leaves Your Browser</span>
+  </section>
+
+  <div class="app">
+    <div class="card">
+      <h2>Your Business Details</h2>
+
+      <div class="field">
+        <label for="bizName">Business name</label>
+        <input id="bizName" placeholder="Riverside Plumbing Co.">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="street">Street address</label>
+          <input id="street" placeholder="123 Main Street">
+        </div>
+        <div class="field">
+          <label for="unit">Suite / Unit</label>
+          <input id="unit" placeholder="Suite 200">
+        </div>
+      </div>
+
+      <div class="field-row two" style="margin-top:14px;">
+        <div class="field">
+          <label for="city">City</label>
+          <input id="city" placeholder="Springfield">
+        </div>
+        <div class="field">
+          <label for="state">State</label>
+          <input id="state" placeholder="Illinois or IL">
+        </div>
+      </div>
+
+      <div class="field-row two">
+        <div class="field">
+          <label for="zip">ZIP</label>
+          <input id="zip" placeholder="62704">
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" placeholder="555.123.4567">
+        </div>
+      </div>
+
+      <button class="btn-primary" id="btnFormat">Format My NAP</button>
+    </div>
+
+    <div class="card">
+      <h2>Consistent Format</h2>
+      <div class="output-block" id="output">Fill in the form and click Format to see your standardized NAP here.</div>
+      <div class="output-tools">
+        <button class="btn-ghost" id="btnCopy">Copy Block</button>
+      </div>
+      <ul class="warn-list" id="warnList"></ul>
+
+      <div class="cta-inline">
+        Website needs matching structured data too — <a href="https://dahvio.com/local-schema-helper/schema-generator">generate LocalBusiness schema free</a> with this same address.
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div><h4>Product</h4><ul>
+        <li><a href="https://chromewebstore.google.com/detail/obpobpkmhihkeminlfajfipdmijmlnbf">Chrome Extension</a></li>
+        <li><a href="/citation-manager#pricing">Pricing</a></li>
+        <li><a href="/citation-manager/faq">FAQ</a></li>
+      </ul></div>
+      <div><h4>Free Tools</h4><ul>
+        <li><a href="/citation-manager/nap-formatter">NAP Formatter</a></li>
+      </ul></div>
+      <div><h4>Resources</h4><ul>
+        <li><a href="/citation-manager/guides/nap-consistency">What Is NAP Consistency?</a></li>
+        <li><a href="/citation-manager/guides/local-citation-sites">Local Citation Sites List</a></li>
+      </ul></div>
+      <div><h4>Support</h4><ul>
+        <li><a href="mailto:hello@dahvio.com">Contact</a></li>
+        <li><a href="/citation-manager/privacy">Privacy</a></li>
+        <li><a href="/citation-manager/terms">Terms</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> Citation Manager · A <a href="https://dahvio.com">DahVio Studios</a> project</div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+  <script>
+    function val(id) { return document.getElementById(id).value.trim(); }
+
+    const STATE_ABBR = {
+      alabama:'AL',alaska:'AK',arizona:'AZ',arkansas:'AR',california:'CA',colorado:'CO',
+      connecticut:'CT',delaware:'DE',florida:'FL',georgia:'GA',hawaii:'HI',idaho:'ID',
+      illinois:'IL',indiana:'IN',iowa:'IA',kansas:'KS',kentucky:'KY',louisiana:'LA',
+      maine:'ME',maryland:'MD',massachusetts:'MA',michigan:'MI',minnesota:'MN',
+      mississippi:'MS',missouri:'MO',montana:'MT',nebraska:'NE',nevada:'NV',
+      'new hampshire':'NH','new jersey':'NJ','new mexico':'NM','new york':'NY',
+      'north carolina':'NC','north dakota':'ND',ohio:'OH',oklahoma:'OK',oregon:'OR',
+      pennsylvania:'PA','rhode island':'RI','south carolina':'SC','south dakota':'SD',
+      tennessee:'TN',texas:'TX',utah:'UT',vermont:'VT',virginia:'VA',washington:'WA',
+      'west virginia':'WV',wisconsin:'WI',wyoming:'WY'
+    };
+
+    const STREET_SUFFIX = [
+      [/\bstreet\b/gi, 'St'], [/\bavenue\b/gi, 'Ave'], [/\bboulevard\b/gi, 'Blvd'],
+      [/\bdrive\b/gi, 'Dr'], [/\blane\b/gi, 'Ln'], [/\broad\b/gi, 'Rd'],
+      [/\bcourt\b/gi, 'Ct'], [/\bplace\b/gi, 'Pl'], [/\bhighway\b/gi, 'Hwy'],
+      [/\bparkway\b/gi, 'Pkwy'], [/\bterrace\b/gi, 'Ter']
+    ];
+
+    function titleCase(str) {
+      return str.replace(/\w\S*/g, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+    }
+
+    function normalizeStreet(street) {
+      let s = titleCase(street.trim());
+      STREET_SUFFIX.forEach(([pattern, abbr]) => { s = s.replace(pattern, abbr); });
+      return s;
+    }
+
+    function normalizeUnit(unit) {
+      if (!unit) return '';
+      let u = unit.trim();
+      u = u.replace(/\bsuite\b/gi, 'Ste').replace(/\bapartment\b/gi, 'Apt').replace(/\bunit\b/gi, 'Unit');
+      if (/^\d+$/.test(u)) u = 'Ste ' + u;
+      return titleCase(u).replace(/^Ste /i, 'Ste ');
+    }
+
+    function normalizeState(state) {
+      const key = state.trim().toLowerCase();
+      if (STATE_ABBR[key]) return STATE_ABBR[key];
+      if (/^[a-z]{2}$/i.test(state.trim())) return state.trim().toUpperCase();
+      return titleCase(state.trim());
+    }
+
+    function normalizePhone(phone) {
+      const clean = phone.replace(/\D/g, '');
+      const ten = clean.length === 11 && clean.startsWith('1') ? clean.slice(1) : clean;
+      if (ten.length !== 10) return { formatted: phone.trim(), valid: false };
+      return { formatted: `(${ten.slice(0,3)}) ${ten.slice(3,6)}-${ten.slice(6)}`, valid: true, e164: `+1${ten}` };
+    }
+
+    function runFormat() {
+      const name = val('bizName');
+      const street = val('street');
+      const unit = val('unit');
+      const city = val('city');
+      const state = val('state');
+      const zip = val('zip');
+      const phone = val('phone');
+
+      const normStreet = normalizeStreet(street);
+      const normUnit = normalizeUnit(unit);
+      const normCity = titleCase(city);
+      const normState = normalizeState(state);
+      const phoneResult = normalizePhone(phone);
+
+      const addressLine = [normStreet, normUnit].filter(Boolean).join(', ');
+      const cityLine = [normCity, [normState, zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+
+      const lines = [name, addressLine, cityLine, phoneResult.formatted].filter(Boolean);
+      document.getElementById('output').textContent = lines.join('\n');
+
+      const warnings = [
+        { ok: !!name, label: name ? 'Business name set' : 'Add a business name' },
+        { ok: !!street, label: street ? 'Street address set' : 'Add a street address' },
+        { ok: phoneResult.valid, label: phoneResult.valid ? `Phone standardized to ${phoneResult.formatted}` : 'Phone number doesn\'t look like a valid 10-digit US number — check it' },
+        { ok: !!zip && /^\d{5}(-\d{4})?$/.test(zip), label: (!!zip && /^\d{5}(-\d{4})?$/.test(zip)) ? 'ZIP format looks right' : 'ZIP should be 5 digits (or 5+4)' },
+        { ok: !!normState, label: normState ? `State standardized to ${normState}` : 'Add a state' }
+      ];
+
+      const warnList = document.getElementById('warnList');
+      warnList.innerHTML = warnings.map(w =>
+        `<li class="${w.ok ? 'warn-ok' : 'warn-bad'}">${w.ok ? '✓' : '⚠'} ${w.label}</li>`
+      ).join('');
+    }
+
+    document.getElementById('btnFormat').addEventListener('click', runFormat);
+
+    document.getElementById('btnCopy').addEventListener('click', async (e) => {
+      const text = document.getElementById('output').textContent;
+      if (!text || text.startsWith('Fill in')) return;
+      try { await navigator.clipboard.writeText(text); } catch (err) {}
+      e.target.classList.add('copied');
+      const original = e.target.textContent;
+      e.target.textContent = 'Copied!';
+      setTimeout(() => { e.target.classList.remove('copied'); e.target.textContent = original; }, 1500);
+    });
+  </script>
+</body>
+</html>

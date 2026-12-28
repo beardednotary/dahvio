@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Schema Generator - LocalBusiness &amp; FAQ JSON-LD | Local Schema Helper</title>
+  <meta name="description" content="Free LocalBusiness and FAQ schema (JSON-LD) generator. No signup, no install, runs entirely in your browser. Fill in the form, copy the code.">
+  <link rel="canonical" href="https://dahvio.com/local-schema-helper/schema-generator">
+  <link rel="icon" href="/local-schema-helper/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/local-schema-helper/favicon-32x32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="/local-schema-helper/favicon-16x16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/local-schema-helper/apple-touch-icon.png">
+  <link rel="manifest" href="/local-schema-helper/site.webmanifest">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dahvio.com/local-schema-helper" },
+      { "@type": "ListItem", "position": 2, "name": "Free Schema Generator", "item": "https://dahvio.com/local-schema-helper/schema-generator" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free Schema Generator",
+    "url": "https://dahvio.com/local-schema-helper/schema-generator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any (runs in browser)",
+    "description": "Generate LocalBusiness and FAQ schema (JSON-LD) for free, directly in your browser. No account, no upload of your data anywhere.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "DahVio Studios" }
+  }
+  </script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #111; background: #fff; }
+
+    header {
+      border-bottom: 4px solid #000; padding: 20px; display: flex; justify-content: space-between;
+      align-items: center; background: #fff; position: sticky; top: 0; z-index: 100; gap: 16px; flex-wrap: wrap;
+    }
+    .logo { font-size: 20px; font-weight: 900; color: #000; text-decoration: none; letter-spacing: -0.5px; }
+    .install-btn { background: #000; color: #fff; padding: 12px 24px; text-decoration: none; font-weight: 700; font-size: 14px; border: 3px solid #000; }
+    .install-btn:hover { background: #fff; color: #000; }
+
+    .breadcrumb { max-width: 1200px; margin: 24px auto 0; padding: 0 20px; font-size: 13px; color: #666; }
+    .breadcrumb a { color: #666; }
+
+    .hero { max-width: 900px; margin: 0 auto; padding: 20px 20px 40px; }
+    .hero h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 900; letter-spacing: -1px; margin-bottom: 12px; }
+    .hero p { font-size: 18px; color: #555; max-width: 700px; }
+    .hero .badge { display: inline-block; margin-top: 16px; background: #f3f4f6; border: 2px solid #000; padding: 6px 14px; font-size: 13px; font-weight: 600; }
+
+    .tabs { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; gap: 0; border-bottom: 3px solid #000; }
+    .tab-btn {
+      background: #f3f4f6; border: 3px solid #000; border-bottom: none; padding: 12px 24px;
+      font-weight: 700; font-size: 15px; cursor: pointer; margin-right: 6px; margin-bottom: -3px;
+    }
+    .tab-btn.active { background: #ffd700; }
+
+    .app { max-width: 1200px; margin: 0 auto; padding: 32px 20px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 900px) { .app { grid-template-columns: 1fr; } }
+
+    .panel { border: 3px solid #000; padding: 24px; background: #fff; }
+    .panel h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; margin-bottom: 18px; }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px; border: 2px solid #000; font-size: 14px; font-family: inherit; background: #fff;
+    }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field-hint { font-size: 12px; color: #777; margin-top: 3px; }
+
+    .faq-row { border: 2px solid #000; padding: 14px; margin-bottom: 12px; position: relative; }
+    .faq-row .field { margin-bottom: 8px; }
+    .faq-remove {
+      background: #000; color: #fff; border: none; font-size: 12px; font-weight: 700;
+      padding: 6px 10px; cursor: pointer; margin-top: 4px;
+    }
+    .add-faq-btn, .generate-btn {
+      background: #000; color: #fff; border: 3px solid #000; padding: 12px 20px; font-weight: 700;
+      font-size: 14px; cursor: pointer; width: 100%; margin-top: 8px;
+    }
+    .add-faq-btn:hover, .generate-btn:hover { background: #fff; color: #000; }
+
+    .output-tools { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .output-tools button {
+      flex: 1; min-width: 110px; background: #fff; color: #000; border: 2px solid #000; padding: 10px;
+      font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .output-tools button:hover { background: #000; color: #fff; }
+    .output-tools button.copied { background: #ffd700; }
+
+    #output { width: 100%; min-height: 340px; border: 2px solid #000; padding: 14px; font-family: 'Monaco', 'Courier New', monospace; font-size: 12.5px; resize: vertical; background: #f8f8f8; }
+
+    .check-list { margin-top: 16px; list-style: none; font-size: 13.5px; }
+    .check-list li { padding: 4px 0; }
+    .check-ok { color: #070; }
+    .check-bad { color: #c00; }
+
+    .cta-band { max-width: 1200px; margin: 0 auto 80px; padding: 0 20px; }
+    .cta-inner { border: 3px solid #000; background: #ffd700; padding: 32px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .cta-inner h2 { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+    .cta-inner a.btn { background: #000; color: #fff; padding: 14px 28px; text-decoration: none; font-weight: 700; border: 3px solid #000; white-space: nowrap; }
+    .cta-inner a.btn:hover { background: #fff; color: #000; }
+
+    footer { background: #000; color: #fff; padding: 60px 20px 30px; }
+    .footer-content { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+    .footer-col h4 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col a { color: #ccc; text-decoration: none; display: block; padding: 6px 0; }
+    .footer-col a:hover { color: #ffd700; }
+    .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid #333; color: #999; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="/local-schema-helper" class="logo">LOCAL SCHEMA HELPER</a>
+    <a href="https://chromewebstore.google.com/detail/hghjikgnjpjlmoplihgldlocecmediif" class="install-btn">ADD TO CHROME</a>
+  </header>
+
+  <nav class="breadcrumb"><a href="/local-schema-helper">Home</a> / Free Schema Generator</nav>
+
+  <section class="hero">
+    <h1>Free LocalBusiness &amp; FAQ Schema Generator</h1>
+    <p>Fill in the form, get valid JSON-LD back. Runs entirely in this tab — nothing you type is sent anywhere. Want it to auto-detect your business info instead of typing it in? <a href="https://chromewebstore.google.com/detail/hghjikgnjpjlmoplihgldlocecmediif">Install the free extension</a> instead.</p>
+    <span class="badge">100% Free • No Signup • Nothing Leaves Your Browser</span>
+  </section>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="business" id="tabBusinessBtn">LocalBusiness Schema</button>
+    <button class="tab-btn" data-tab="faq" id="tabFaqBtn">FAQ Schema</button>
+  </div>
+
+  <div class="app">
+    <!-- BUSINESS FORM -->
+    <div class="panel" id="businessPanel">
+      <h2>Your Business Details</h2>
+
+      <div class="field">
+        <label for="bizType">Business type</label>
+        <select id="bizType">
+          <option value="LocalBusiness">LocalBusiness (generic)</option>
+          <option value="Restaurant">Restaurant / Cafe</option>
+          <option value="Store">Store / Retail</option>
+          <option value="ProfessionalService">Professional Service</option>
+          <option value="Attorney">Attorney / Law Firm</option>
+          <option value="Dentist">Dentist</option>
+          <option value="MedicalBusiness">Medical / Health Practice</option>
+          <option value="BeautySalon">Salon / Spa</option>
+          <option value="AutoRepair">Auto Repair Shop</option>
+          <option value="Plumber">Plumber</option>
+          <option value="Electrician">Electrician</option>
+          <option value="HVACBusiness">HVAC Company</option>
+          <option value="RoofingContractor">Roofing Contractor</option>
+          <option value="GeneralContractor">General Contractor</option>
+          <option value="MovingCompany">Moving Company</option>
+          <option value="Locksmith">Locksmith</option>
+          <option value="RealEstateAgent">Real Estate Agent</option>
+          <option value="ChildCare">Child Care</option>
+          <option value="VeterinaryCare">Veterinary Clinic</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="bizName">Business name *</label>
+        <input id="bizName" placeholder="Riverside Plumbing Co.">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="bizPhone">Phone</label>
+          <input id="bizPhone" placeholder="(555) 123-4567">
+        </div>
+        <div class="field">
+          <label for="bizEmail">Email</label>
+          <input id="bizEmail" placeholder="hello@yourbusiness.com">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="bizUrl">Website URL</label>
+          <input id="bizUrl" placeholder="https://yourbusiness.com">
+        </div>
+        <div class="field">
+          <label for="priceRange">Price range</label>
+          <input id="priceRange" placeholder="$$">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="imageUrl">Image / logo URL</label>
+        <input id="imageUrl" placeholder="https://yourbusiness.com/logo.png">
+      </div>
+
+      <div class="field">
+        <label for="streetAddress">Street address</label>
+        <input id="streetAddress" placeholder="123 Main St">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="addressLocality">City</label>
+          <input id="addressLocality" placeholder="Springfield">
+        </div>
+        <div class="field">
+          <label for="addressRegion">State</label>
+          <input id="addressRegion" placeholder="IL">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="postalCode">ZIP</label>
+          <input id="postalCode" placeholder="62704">
+        </div>
+        <div class="field">
+          <label for="addressCountry">Country code</label>
+          <input id="addressCountry" value="US">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="openingHours">Opening hours</label>
+        <textarea id="openingHours" rows="2" placeholder="Mo-Fr 09:00-17:00; Sa 10:00-14:00"></textarea>
+        <div class="field-hint">Separate multiple day ranges with a semicolon.</div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="latitude">Latitude (optional)</label>
+          <input id="latitude" placeholder="39.7817">
+        </div>
+        <div class="field">
+          <label for="longitude">Longitude (optional)</label>
+          <input id="longitude" placeholder="-89.6501">
+        </div>
+      </div>
+
+      <button class="generate-btn" id="btnGenerateBusiness">Generate LocalBusiness Schema</button>
+    </div>
+
+    <!-- FAQ FORM -->
+    <div class="panel" id="faqPanel" style="display:none;">
+      <h2>Your FAQ</h2>
+      <div id="faqRows"></div>
+      <button class="add-faq-btn" id="btnAddFaqRow" type="button">+ Add Question</button>
+      <button class="generate-btn" id="btnGenerateFaq" style="margin-top:16px;">Generate FAQ Schema</button>
+    </div>
+
+    <!-- OUTPUT -->
+    <div class="panel">
+      <h2>Generated JSON-LD</h2>
+      <div class="output-tools">
+        <button id="btnCopyScript">Copy &lt;script&gt; Tag</button>
+        <button id="btnCopyPretty">Copy JSON</button>
+        <button id="btnCopyMin">Copy Minified</button>
+      </div>
+      <textarea id="output" readonly placeholder="Fill in the form and click Generate to see your schema here."></textarea>
+      <ul class="check-list" id="checkList"></ul>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <div class="cta-inner">
+      <div>
+        <h2>Doing this for more than one site?</h2>
+        <p>The extension auto-detects your business info from the page, remembers client templates, and Pro can bulk-scan up to 100 URLs at once.</p>
+      </div>
+      <a href="/local-schema-helper#pricing-section" class="btn">See Pricing</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="https://chromewebstore.google.com/detail/hghjikgnjpjlmoplihgldlocecmediif">Chrome Extension</a></li>
+          <li><a href="/local-schema-helper#pricing-section">Pricing</a></li>
+          <li><a href="/local-schema-helper/faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Free Tools</h4>
+        <ul>
+          <li><a href="/local-schema-helper/schema-generator">Schema Generator</a></li>
+          <li><a href="/local-schema-helper/ai-visibility-checker">AI Visibility Checker</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/local-schema-helper/guides/local-business-schema">How to Add LocalBusiness Schema</a></li>
+          <li><a href="/local-schema-helper/guides/faq-schema">How to Add FAQ Schema</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="mailto:hello@dahvio.com">Contact</a></li>
+          <li><a href="/local-schema-helper/privacy">Privacy</a></li>
+          <li><a href="/local-schema-helper/terms">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Local Schema Helper. Made by someone who was tired of manually coding JSON-LD.</p>
+    </div>
+  </footer>
+
+  <script>
+    function val(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+
+    function cleanObject(obj) {
+      if (!obj || typeof obj !== 'object') return obj;
+      const cleaned = Array.isArray(obj) ? [] : {};
+      Object.entries(obj).forEach(([key, value]) => {
+        if (value === null || value === undefined) return;
+        if (typeof value === 'string' && !value.trim()) return;
+        if (Array.isArray(value) && !value.length) return;
+        if (typeof value === 'object' && !Array.isArray(value)) {
+          const nested = cleanObject(value);
+          if (nested && Object.keys(nested).length) cleaned[key] = nested;
+          return;
+        }
+        cleaned[key] = value;
+      });
+      return cleaned;
+    }
+
+    function parseOpeningHours(raw) {
+      if (!raw) return null;
+      if (/[;|]/.test(raw)) return raw.split(/[;|]/).map(v => v.trim()).filter(Boolean);
+      return [raw];
+    }
+
+    function buildAddress() {
+      const address = cleanObject({
+        '@type': 'PostalAddress',
+        streetAddress: val('streetAddress'),
+        addressLocality: val('addressLocality'),
+        addressRegion: val('addressRegion'),
+        postalCode: val('postalCode'),
+        addressCountry: val('addressCountry')
+      });
+      return address && Object.keys(address).length > 1 ? address : null;
+    }
+
+    function buildGeo() {
+      const latitude = val('latitude');
+      const longitude = val('longitude');
+      if (!latitude || !longitude) return null;
+      return { '@type': 'GeoCoordinates', latitude: Number(latitude), longitude: Number(longitude) };
+    }
+
+    function buildBusinessSchema() {
+      const type = val('bizType') || 'LocalBusiness';
+      const schema = {
+        '@context': 'https://schema.org',
+        '@type': type,
+        name: val('bizName'),
+        url: val('bizUrl'),
+        telephone: val('bizPhone'),
+        email: val('bizEmail'),
+        priceRange: val('priceRange'),
+        image: val('imageUrl'),
+        address: buildAddress(),
+        geo: buildGeo(),
+        openingHours: parseOpeningHours(val('openingHours'))
+      };
+      return cleanObject(schema);
+    }
+
+    function renderBusinessChecks(schema) {
+      const checks = [
+        { ok: !!schema.name, label: 'Business name' },
+        { ok: !!schema.address, label: 'Address (needs street, city, state, ZIP)' },
+        { ok: !!schema.telephone, label: 'Phone number' },
+        { ok: !!schema['@type'], label: 'Schema type set' }
+      ];
+      return checks.map(c => `<li class="${c.ok ? 'check-ok' : 'check-bad'}">${c.ok ? '✓' : '✗'} ${c.label}</li>`).join('');
+    }
+
+    // ---- FAQ builder ----
+    let faqRowCount = 0;
+    function addFaqRow(question, answer) {
+      faqRowCount += 1;
+      const id = faqRowCount;
+      const wrap = document.createElement('div');
+      wrap.className = 'faq-row';
+      wrap.dataset.rowId = id;
+      wrap.innerHTML = `
+        <div class="field">
+          <label>Question</label>
+          <input class="faq-q" placeholder="Do you offer emergency service?" value="${question ? question.replace(/"/g, '&quot;') : ''}">
+        </div>
+        <div class="field">
+          <label>Answer</label>
+          <textarea class="faq-a" rows="2" placeholder="Yes, we offer 24/7 emergency service in the greater Springfield area.">${answer || ''}</textarea>
+        </div>
+        <button type="button" class="faq-remove" data-remove="${id}">Remove</button>
+      `;
+      document.getElementById('faqRows').appendChild(wrap);
+    }
+
+    function buildFaqSchema() {
+      const rows = Array.from(document.querySelectorAll('.faq-row'));
+      const mainEntity = rows.map(row => {
+        const q = row.querySelector('.faq-q').value.trim();
+        const a = row.querySelector('.faq-a').value.trim();
+        if (!q || !a) return null;
+        return { '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } };
+      }).filter(Boolean);
+
+      return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity };
+    }
+
+    function renderFaqChecks(schema) {
+      const count = (schema.mainEntity || []).length;
+      return `<li class="${count > 0 ? 'check-ok' : 'check-bad'}">${count > 0 ? '✓' : '✗'} ${count} question${count === 1 ? '' : 's'} with an answer</li>`;
+    }
+
+    function getOutputs(schema) {
+      const pretty = JSON.stringify(schema, null, 2);
+      const minified = JSON.stringify(schema);
+      const script = `<!-- Paste this in your <head> section, before </head> -->\n<script type="application/ld+json">\n${pretty}\n<\/script>`;
+      return { pretty, minified, script };
+    }
+
+    let lastSchema = null;
+
+    function setOutput(schema, checksHtml) {
+      lastSchema = schema;
+      document.getElementById('output').value = JSON.stringify(schema, null, 2);
+      document.getElementById('checkList').innerHTML = checksHtml;
+    }
+
+    async function copyText(text, btn) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (err) {
+        const ta = document.getElementById('output');
+        ta.select();
+        document.execCommand('copy');
+      }
+      if (btn) {
+        btn.classList.add('copied');
+        const original = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.classList.remove('copied'); btn.textContent = original; }, 1500);
+      }
+    }
+
+    document.getElementById('btnGenerateBusiness').addEventListener('click', () => {
+      const schema = buildBusinessSchema();
+      setOutput(schema, renderBusinessChecks(schema));
+    });
+
+    document.getElementById('btnGenerateFaq').addEventListener('click', () => {
+      const schema = buildFaqSchema();
+      setOutput(schema, renderFaqChecks(schema));
+    });
+
+    document.getElementById('btnAddFaqRow').addEventListener('click', () => addFaqRow());
+
+    document.getElementById('faqRows').addEventListener('click', (e) => {
+      const id = e.target?.dataset?.remove;
+      if (!id) return;
+      const row = document.querySelector(`.faq-row[data-row-id="${id}"]`);
+      if (row) row.remove();
+    });
+
+    document.getElementById('btnCopyPretty').addEventListener('click', (e) => {
+      if (!lastSchema) return;
+      copyText(getOutputs(lastSchema).pretty, e.target);
+    });
+    document.getElementById('btnCopyMin').addEventListener('click', (e) => {
+      if (!lastSchema) return;
+      copyText(getOutputs(lastSchema).minified, e.target);
+    });
+    document.getElementById('btnCopyScript').addEventListener('click', (e) => {
+      if (!lastSchema) return;
+      copyText(getOutputs(lastSchema).script, e.target);
+    });
+
+    // Tabs
+    const tabBusinessBtn = document.getElementById('tabBusinessBtn');
+    const tabFaqBtn = document.getElementById('tabFaqBtn');
+    const businessPanel = document.getElementById('businessPanel');
+    const faqPanel = document.getElementById('faqPanel');
+
+    tabBusinessBtn.addEventListener('click', () => {
+      tabBusinessBtn.classList.add('active');
+      tabFaqBtn.classList.remove('active');
+      businessPanel.style.display = 'block';
+      faqPanel.style.display = 'none';
+    });
+    tabFaqBtn.addEventListener('click', () => {
+      tabFaqBtn.classList.add('active');
+      tabBusinessBtn.classList.remove('active');
+      faqPanel.style.display = 'block';
+      businessPanel.style.display = 'none';
+    });
+
+    // Seed one empty FAQ row on load
+    addFaqRow();
+  </script>
+</body>
+</html>

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Citation Manager – NAP Autofill for Local Citations</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+        content="Chrome extension that auto-fills your business NAP on Yelp, YellowPages, BBB, Bing Places and Apple Maps Connect, and tracks which citations you've built." />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/citation-manager/icon32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/citation-manager/icon16.png" />
+  <link rel="apple-touch-icon" href="/citation-manager/icon128.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Citation Manager – NAP Autofill for Local Citations" />
+  <meta property="og:description"
+        content="Save each client's NAP once. Auto-fill it on every citation site. Track what's done." />
+  <meta property="og:url" content="https://dahvio.com/citation-manager" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://dahvio.com/citation-manager" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Citation Manager",
+    "url": "https://dahvio.com/citation-manager",
+    "logo": "https://dahvio.com/citation-manager/citation_manager_icon_512.png",
+    "email": "hello@dahvio.com",
+    "sameAs": [
+      "https://chromewebstore.google.com/detail/obpobpkmhihkeminlfajfipdmijmlnbf"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Citation Manager",
+    "url": "https://dahvio.com/citation-manager",
+    "description": "Chrome extension that auto-fills your business NAP on major local citation directories and tracks which citations you've built.",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome",
+    "downloadUrl": "https://chromewebstore.google.com/detail/obpobpkmhihkeminlfajfipdmijmlnbf",
+    "publisher": { "@type": "Organization", "name": "DahVio Studios" },
+    "offers": [
+      { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Pro", "price": "12.00", "priceCurrency": "USD" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is NAP and why does it need to be consistent?",
+        "acceptedAnswer": { "@type": "Answer", "text": "NAP is your business Name, Address, and Phone number. Google cross-checks the same NAP across the directories it can find — Yelp, BBB, YellowPages, and others — to confirm your business is real and located where you say it is. When your address is formatted differently on different sites, that's a weaker signal, not a technical error, and it's the single most common local SEO problem." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does inconsistent NAP actually hurt my Google rankings?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Indirectly, yes. Google doesn't penalize you for it the way it might for spam, but inconsistent NAP makes your business harder for Google to confirm as a single, trustworthy entity, which weakens local ranking signals like the Local Pack and Maps results. Fixing it doesn't guarantee a ranking boost, but leaving it broken is a real, avoidable disadvantage." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Citation Manager actually free, or is that a trial?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Free forever for one business profile — full auto-fill, citation tracking, and JSON import/export, no time limit. Pro ($12/mo or $99/yr) is for freelancers and agencies managing more than one client, and adds unlimited profiles and exportable citation reports." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which directories does Citation Manager support?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yelp, YellowPages, BBB, Bing Places, Apple Maps Connect, and MapQuest, with more added over time based on what people ask for." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the extension send my business data to your servers?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Every business profile and citation record stays in your browser's local storage. The only network requests it makes are to OpenAI, only if you supply your own API key to generate a description, and to ExtensionPay, only to check a Pro subscription." }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      /* Matches the extension icon family */
+      --yellow: #FFD21E;
+      --yellow-dark: #C99A00;
+      --yellow-soft: #FFFBEC;
+      --black: #111827;
+      --gray: #4b5563;
+      --bg: #f9fafb;
+      --rule: #e5e7eb;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--black);
+    }
+    header {
+      background: var(--yellow);
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+    .logo-mark { width: 30px; height: 30px; display: block; }
+    .nav a {
+      margin-left: 16px;
+      font-size: 14px;
+      color: var(--black);
+      text-decoration: none;
+    }
+    .nav a:hover { text-decoration: underline; }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--black);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 16px 64px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+    .hero h1 {
+      font-size: 32px;
+      line-height: 1.15;
+      margin: 0 0 12px;
+      text-wrap: balance;
+    }
+    .hero p {
+      margin: 0 0 16px;
+      color: var(--gray);
+      line-height: 1.55;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .btn-primary {
+      background: var(--black);
+      color: #fff;
+      border-radius: 999px;
+      padding: 11px 22px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary:hover { background: #020617; }
+    .btn-ghost {
+      background: transparent;
+      border-radius: 999px;
+      padding: 11px 20px;
+      border: 1px solid #d4d4d8;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--gray);
+      display: inline-flex;
+      align-items: center;
+    }
+    .btn-ghost:hover { border-color: var(--gray); }
+
+    .card {
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--rule);
+      padding: 18px;
+      box-shadow: 0 8px 18px rgba(15,23,42,0.05);
+    }
+    .card h2 { margin-top: 0; font-size: 20px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    .feature-title { font-weight: 600; margin-bottom: 6px; }
+    .feature-text { font-size: 14px; color: var(--gray); line-height: 1.55; }
+
+    .section-title {
+      margin-top: 44px;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    ul.checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+    ul.checklist li::before {
+      content: "✓";
+      color: var(--yellow-dark);
+      margin-right: 6px;
+      font-weight: 700;
+    }
+    .fineprint {
+      font-size: 12.5px;
+      color: var(--gray);
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      line-height: 1.5;
+    }
+
+    .directories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .directories span {
+      font-size: 12.5px;
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 5px 11px;
+      color: var(--gray);
+    }
+
+    /* ---- pricing ---- */
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+    @media (max-width: 700px) {
+      .plans { grid-template-columns: 1fr; }
+    }
+    .plan { display: flex; flex-direction: column; }
+    .plan.pro { border-color: var(--yellow); background: var(--yellow-soft); }
+    .plan-name {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+    .plan.pro .plan-name { color: var(--yellow-dark); }
+    .plan-price {
+      font-size: 30px;
+      font-weight: 700;
+      margin: 6px 0 2px;
+      letter-spacing: -0.02em;
+    }
+    .plan-period { font-size: 13px; color: var(--gray); margin-bottom: 14px; }
+    .plan ul { margin: 0 0 18px; }
+    .plan .btn-primary, .plan .btn-ghost { margin-top: auto; justify-content: center; }
+    .plan-note {
+      font-size: 12.5px;
+      color: var(--gray);
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    .faq-section { margin-top: 44px; }
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 10px;
+    }
+    .faq-item h3 { margin: 0 0 6px; font-size: 15.5px; }
+    .faq-item p { margin: 0; font-size: 14px; color: var(--gray); line-height: 1.6; }
+    .faq-more {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--black);
+    }
+
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 40px 16px 20px;
+      font-size: 13px;
+      color: var(--gray);
+      background: #f3f4f6;
+    }
+    .footer-grid {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+      margin-bottom: 28px;
+      text-align: left;
+    }
+    .footer-grid h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--black);
+      margin: 0 0 10px;
+    }
+    .footer-grid ul { list-style: none; margin: 0; padding: 0; }
+    .footer-grid li { margin-bottom: 6px; }
+    .footer-grid a { color: var(--gray); text-decoration: none; }
+    .footer-grid a:hover { color: var(--black); text-decoration: underline; }
+    .footer-bottom {
+      max-width: 980px;
+      margin: 0 auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+    }
+    footer a { color: var(--gray); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <svg class="logo-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Citation Manager">
+        <path d="M256 476 C256 476 104 306 104 212 A152 152 0 1 1 408 212 C408 306 256 476 256 476 Z" fill="#111827"/>
+        <circle cx="256" cy="210" r="92" fill="#FFD21E"/>
+        <rect x="196" y="168" width="120" height="22" rx="11" fill="#111827"/>
+        <rect x="196" y="199" width="120" height="22" rx="11" fill="#111827"/>
+        <rect x="196" y="230" width="80"  height="22" rx="11" fill="#111827"/>
+      </svg>
+      <span>Citation Manager</span>
+    </div>
+    <nav class="nav">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="/citation-manager/faq">FAQ</a>
+      <a href="/citation-manager/privacy">Privacy</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="badge">Free for one business — Pro for agencies</div>
+        <h1>Stop retyping the same NAP on every citation site.</h1>
+        <p>
+          Citation Manager is a Chrome extension that saves your business Name, Address,
+          Phone and Website once, then auto-fills them on Yelp, YellowPages, BBB,
+          Bing Places, Apple Maps Connect and more — and tracks which citations you've
+          already built.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary"
+             href="https://chromewebstore.google.com/detail/obpobpkmhihkeminlfajfipdmijmlnbf"
+             target="_blank" rel="noopener noreferrer">
+            Install on Chrome — free
+          </a>
+          <a class="btn-ghost" href="#how-it-works">See how it works</a>
+        </div>
+        <div class="directories">
+          <span>Yelp</span>
+          <span>YellowPages</span>
+          <span>BBB</span>
+          <span>Bing Places</span>
+          <span>Apple Maps Connect</span>
+          <span>MapQuest</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Free, with no time limit</h2>
+          <ul class="checklist">
+            <li>One business profile with full NAP</li>
+            <li>One-click auto-fill on every supported site</li>
+            <li>Track which sites already have citations</li>
+            <li>Import and export your data as JSON</li>
+            <li>Everything stored locally in your browser</li>
+          </ul>
+          <p class="fineprint">
+            Managing more than one business? That's what
+            <a href="#pricing">Pro</a> is for.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title">Why SEOs use Citation Manager</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="feature-title">Consistent NAP, every time</div>
+          <div class="feature-text">
+            Save the NAP once, then reuse it everywhere. Citation Manager detects common
+            form fields and fills them for you, so a typo on listing forty doesn't undo
+            listings one through thirty-nine.
+          </div>
+        </div>
+        <div class="card">
+          <div class="feature-title">Know what's already done</div>
+          <div class="feature-text">
+            Every citation you create is logged against the profile with the directory
+            and date — so you always know what's built, what's pending, and what to
+            show the client.
+          </div>
+        </div>
+        <div class="card">
+          <div class="feature-title">Reports you can hand over</div>
+          <div class="feature-text">
+            Pro exports a clean citation report for any client — their NAP, every
+            directory, status and date. The deliverable you attach to an invoice
+            instead of screenshotting a spreadsheet.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works">
+      <h2 class="section-title">How it works</h2>
+      <div class="card">
+        <ol style="margin:0; padding-left:18px; font-size:14px; color:var(--gray); line-height:1.7;">
+          <li>Install the extension and create a business profile with NAP, industry and a master description.</li>
+          <li>Open a supported directory — the Citation Manager sidebar appears automatically.</li>
+          <li>Click <strong>Auto-Fill NAP</strong> to populate name, address, phone and website.</li>
+          <li>Mark the citation as created, and it's logged against that profile.</li>
+          <li>Optional: with your own OpenAI key, generate a unique description per listing instead of pasting the same blurb fifty times.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2 class="section-title">Pricing</h2>
+      <div class="plans">
+        <div class="card plan">
+          <div class="plan-name">Free</div>
+          <div class="plan-price">$0</div>
+          <div class="plan-period">forever, no account needed</div>
+          <ul class="checklist">
+            <li>One business profile</li>
+            <li>Auto-fill on all supported directories</li>
+            <li>Citation tracking and history</li>
+            <li>JSON import and export</li>
+          </ul>
+          <a class="btn-ghost"
+             href="https://chromewebstore.google.com/detail/obpobpkmhihkeminlfajfipdmijmlnbf"
+             target="_blank" rel="noopener noreferrer">Install free</a>
+        </div>
+
+        <div class="card plan pro">
+          <div class="plan-name">Pro</div>
+          <div class="plan-price">$12</div>
+          <div class="plan-period">per month, or $99/year</div>
+          <ul class="checklist">
+            <li>Everything in Free</li>
+            <li><strong>Unlimited client profiles</strong></li>
+            <li>Exportable citation reports</li>
+            <li>Priority on new directories</li>
+          </ul>
+          <a class="btn-primary"
+             href="https://chromewebstore.google.com/detail/obpobpkmhihkeminlfajfipdmijmlnbf"
+             target="_blank" rel="noopener noreferrer">Get Pro</a>
+        </div>
+      </div>
+      <p class="plan-note">
+        Pro unlocks inside the extension through ExtensionPay. Cancel any time — your
+        profiles and citation history stay in your browser either way. Anyone who already
+        has more than one profile keeps them all.
+      </p>
+    </section>
+
+    <section id="companion">
+      <h2 class="section-title">Consistent NAP is half the job</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="feature-title">Local Schema Helper</div>
+          <div class="feature-text">Your website needs the same NAP in its structured data as your directories carry. Generate LocalBusiness schema free.</div>
+          <p style="margin-top:10px;"><a href="https://dahvio.com/local-schema-helper" style="font-size:14px; font-weight:600;">Local Schema Helper →</a></p>
+        </div>
+        <div class="card">
+          <div class="feature-title">Free NAP Formatter</div>
+          <div class="feature-text">Paste your business details in and get back one clean, consistent format to use across every directory you fill out.</div>
+          <p style="margin-top:10px;"><a href="/citation-manager/nap-formatter" style="font-size:14px; font-weight:600;">Try it free →</a></p>
+        </div>
+        <div class="card">
+          <div class="feature-title">EchoPost</div>
+          <div class="feature-text">Turns an Instagram caption into a proper Google Business Profile post — another surface that needs to match your NAP.</div>
+          <p style="margin-top:10px;"><a href="https://chromewebstore.google.com/detail/echopost-%E2%80%94-instagram-to-g/ijpfmgkdkcjkkmpmgehgdocglbdodnmj" style="font-size:14px; font-weight:600;">Add to Chrome →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section">
+      <h2 class="section-title">FAQ</h2>
+
+      <div class="faq-item">
+        <h3>What is NAP and why does it need to be consistent?</h3>
+        <p>NAP is your business Name, Address, and Phone number. Google cross-checks the same NAP across the directories it can find to confirm your business is real and located where you say it is. When your address is formatted differently on different sites, that's a weaker signal — and it's the single most common local SEO problem.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does inconsistent NAP actually hurt my Google rankings?</h3>
+        <p>Indirectly. Google doesn't penalize you for it like spam, but inconsistent NAP makes your business harder to confirm as a single trustworthy entity, which weakens local ranking signals like the Local Pack and Maps results.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is Citation Manager actually free, or is that a trial?</h3>
+        <p>Free forever for one business profile — full auto-fill, citation tracking, and JSON import/export. Pro ($12/mo or $99/yr) is for freelancers and agencies managing more than one client.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does the extension send my business data to your servers?</h3>
+        <p>No. Every profile and citation record stays in your browser's local storage. The only network requests are to OpenAI (only if you supply your own key to generate a description) and to ExtensionPay (only to check a Pro subscription).</p>
+      </div>
+
+      <a href="/citation-manager/faq" class="faq-more">Read the full FAQ →</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="https://chromewebstore.google.com/detail/obpobpkmhihkeminlfajfipdmijmlnbf">Chrome Extension</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="/citation-manager/faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Free Tools</h4>
+        <ul>
+          <li><a href="/citation-manager/nap-formatter">NAP Formatter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/citation-manager/guides/nap-consistency">What Is NAP Consistency?</a></li>
+          <li><a href="/citation-manager/guides/local-citation-sites">Local Citation Sites List</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="mailto:hello@dahvio.com">Contact</a></li>
+          <li><a href="/citation-manager/privacy">Privacy</a></li>
+          <li><a href="/citation-manager/terms">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year"></span> Citation Manager · A
+      <a href="https://dahvio.com" target="_blank" rel="noopener noreferrer">DahVio Studios</a> project
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -333,4 +333,68 @@
         <priority>0.7</priority>
     </url>
 
+
+    <!-- Citation Manager -->
+    <url>
+        <loc>https://dahvio.com/citation-manager</loc>
+        <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+        <loc>https://dahvio.com/citation-manager/faq</loc>
+        <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+        <loc>https://dahvio.com/citation-manager/privacy</loc>
+        <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+        <loc>https://dahvio.com/citation-manager/terms</loc>
+        <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+        <loc>https://dahvio.com/citation-manager/nap-formatter</loc>
+        <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+        <loc>https://dahvio.com/citation-manager/guides/nap-consistency</loc>
+        <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+        <loc>https://dahvio.com/citation-manager/guides/local-citation-sites</loc>
+        <lastmod>2026-12-28</lastmod>
+    </url>
+
+    <!-- Local Schema Helper -->
+    <url>
+        <loc>https://dahvio.com/local-schema-helper</loc>
+        <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+        <loc>https://dahvio.com/local-schema-helper/faq</loc>
+        <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+        <loc>https://dahvio.com/local-schema-helper/privacy</loc>
+        <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+        <loc>https://dahvio.com/local-schema-helper/terms</loc>
+        <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+        <loc>https://dahvio.com/local-schema-helper/schema-generator</loc>
+        <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+        <loc>https://dahvio.com/local-schema-helper/ai-visibility-checker</loc>
+        <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+        <loc>https://dahvio.com/local-schema-helper/guides/local-business-schema</loc>
+        <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+        <loc>https://dahvio.com/local-schema-helper/guides/faq-schema</loc>
+        <lastmod>2026-12-28</lastmod>
+    </url>
 </urlset>

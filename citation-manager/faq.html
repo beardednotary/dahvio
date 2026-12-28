@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NAP & Local Citation FAQ | Citation Manager</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Straight answers on NAP consistency, local citations, and whether any of this actually moves Google rankings. No SEO folklore." />
+  <link rel="canonical" href="https://dahvio.com/citation-manager/faq" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/citation-manager/icon32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/citation-manager/icon16.png" />
+  <link rel="apple-touch-icon" href="/citation-manager/icon128.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dahvio.com/citation-manager" },
+      { "@type": "ListItem", "position": 2, "name": "FAQ", "item": "https://dahvio.com/citation-manager/faq" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "What is NAP?", "acceptedAnswer": { "@type": "Answer", "text": "Name, Address, and Phone number — the three fields every local business directory asks for, and the three fields Google cross-checks across directories to confirm your business is real and where you say it is." } },
+      { "@type": "Question", "name": "Why does NAP consistency matter?", "acceptedAnswer": { "@type": "Answer", "text": "When your address reads '123 Main St, Suite 4' on one directory and '123 Main Street Ste. 4' on another, that's the same business to a human but a weaker match to an algorithm cross-referencing listings. Consistent formatting makes it easy for Google to confirm you're one real, stable business rather than several ambiguous ones." } },
+      { "@type": "Question", "name": "Does fixing NAP consistency improve my Google ranking?", "acceptedAnswer": { "@type": "Answer", "text": "Not directly, and we won't claim it does. It removes a real, common obstacle to local visibility — Google has less confidence in a business it can't confirm consistently. Fixing it is a prerequisite for good local SEO, not a ranking hack on top of it." } },
+      { "@type": "Question", "name": "What's a citation, exactly?", "acceptedAnswer": { "@type": "Answer", "text": "Any online mention of your business NAP, whether or not it links back to your site — a Yelp listing, a BBB profile, a YellowPages entry. Each one is a small trust signal, and the value comes from the total set being accurate and consistent, not from any single listing." } },
+      { "@type": "Question", "name": "Which directories does Citation Manager support?", "acceptedAnswer": { "@type": "Answer", "text": "Yelp, YellowPages, BBB, Bing Places, Apple Maps Connect, and MapQuest today, with more added based on what people ask for." } },
+      { "@type": "Question", "name": "Is Citation Manager actually free, or is that a trial?", "acceptedAnswer": { "@type": "Answer", "text": "Free forever for one business profile — full auto-fill, citation tracking and history, and JSON import/export, no time limit. If you look after a single business, that's the whole tool." } },
+      { "@type": "Question", "name": "What does Pro add?", "acceptedAnswer": { "@type": "Answer", "text": "Pro ($12/month or $99/year) is for freelancers and agencies managing more than one client: unlimited business profiles, exportable citation reports you can hand a client or attach to an invoice, and priority on new directory requests." } },
+      { "@type": "Question", "name": "Will auto-filling a directory's form get my listing flagged as spam?", "acceptedAnswer": { "@type": "Answer", "text": "No — the extension fills in the same fields you'd type by hand, with the same information. What gets a listing flagged is fake, duplicate, or misleading business information, which is true whether you type it or an extension does. Use real data and you're fine." } },
+      { "@type": "Question", "name": "Does the extension send my business data to Citation Manager's servers?", "acceptedAnswer": { "@type": "Answer", "text": "No. Every profile and citation record stays in your browser's local storage — there's no server that stores it. The only network requests happen if you supply your own OpenAI key to generate a description, or when checking a Pro subscription with ExtensionPay." } },
+      { "@type": "Question", "name": "How does the AI description generator work, and is it required?", "acceptedAnswer": { "@type": "Answer", "text": "It's entirely optional. If you enter your own OpenAI API key, the extension can draft a unique 'About this business' description per listing from your master description, industry, and USP, so you're not pasting the same paragraph into fifty directories. Every other feature works without a key." } },
+      { "@type": "Question", "name": "I manage citations for multiple clients — how do I hand one a report?", "acceptedAnswer": { "@type": "Answer", "text": "Pro's citation report exports a clean summary of a client's NAP and the status of every directory you've worked on, ready to attach to an invoice or send as a deliverable." } },
+      { "@type": "Question", "name": "Can I back up or move my data?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Export everything as JSON from the extension at any time, and import it back — on a new machine, a new browser profile, or just as a backup." } }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --yellow: #FFD21E; --yellow-dark: #C99A00; --yellow-soft: #FFFBEC;
+      --black: #111827; --gray: #4b5563; --bg: #f9fafb; --rule: #e5e7eb; --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--black); }
+    header { background: var(--yellow); padding: 14px 20px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .logo { font-weight: 700; text-decoration: none; color: var(--black); }
+    .nav a { margin-left: 16px; font-size: 14px; color: var(--black); text-decoration: none; }
+    .nav a:hover { text-decoration: underline; }
+    .breadcrumb { max-width: 760px; margin: 20px auto 0; padding: 0 16px; font-size: 13px; color: var(--gray); }
+    .breadcrumb a { color: var(--gray); }
+    .container { max-width: 760px; margin: 0 auto; padding: 20px 16px 64px; }
+    h1 { font-size: 32px; margin: 16px 0 8px; }
+    .lede { color: var(--gray); font-size: 17px; margin-bottom: 32px; }
+    .cat { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--yellow-dark); margin: 36px 0 4px; }
+    .faq-item { background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 12px; box-shadow: 0 8px 18px rgba(15,23,42,0.04); }
+    .faq-item h2 { margin: 0 0 8px; font-size: 16.5px; }
+    .faq-item p { margin: 0; font-size: 14.5px; color: var(--gray); line-height: 1.65; }
+    .faq-item a { color: #1d4ed8; }
+    .cta-band { margin-top: 44px; border-radius: var(--radius); padding: 26px; background: var(--yellow-soft); border: 1px solid var(--yellow); }
+    .cta-band h2 { margin: 0 0 8px; font-size: 19px; }
+    .cta-band p { margin: 0 0 14px; color: var(--gray); font-size: 14.5px; }
+    .btn-primary { background: var(--black); color: #fff; border-radius: 999px; padding: 11px 22px; border: none; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary:hover { background: #020617; }
+    footer { border-top: 1px solid var(--rule); padding: 40px 16px 20px; font-size: 13px; color: var(--gray); background: #f3f4f6; }
+    .footer-grid { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; margin-bottom: 28px; text-align: left; }
+    .footer-grid h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--black); margin: 0 0 10px; }
+    .footer-grid ul { list-style: none; margin: 0; padding: 0; }
+    .footer-grid li { margin-bottom: 6px; }
+    .footer-grid a { color: var(--gray); text-decoration: none; }
+    .footer-grid a:hover { color: var(--black); text-decoration: underline; }
+    .footer-bottom { max-width: 980px; margin: 0 auto; padding-top: 18px; border-top: 1px solid var(--rule); text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/citation-manager" class="logo">Citation Manager</a>
+    <nav class="nav">
+      <a href="/citation-manager#features">Features</a>
+      <a href="/citation-manager#pricing">Pricing</a>
+      <a href="/citation-manager/faq">FAQ</a>
+      <a href="/citation-manager/privacy">Privacy</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb"><a href="/citation-manager">Home</a> / FAQ</nav>
+
+  <main class="container">
+    <h1>NAP & Local Citation FAQ</h1>
+    <p class="lede">Straight answers on NAP consistency, citations, and what any of this actually does for your rankings.</p>
+
+    <p class="cat">The basics</p>
+    <div class="faq-item"><h2>What is NAP?</h2><p>Name, Address, and Phone number — the three fields every local business directory asks for, and the three fields Google cross-checks across directories to confirm your business is real and where you say it is.</p></div>
+    <div class="faq-item"><h2>Why does NAP consistency matter?</h2><p>When your address reads "123 Main St, Suite 4" on one directory and "123 Main Street Ste. 4" on another, that's the same business to a human but a weaker match to an algorithm cross-referencing listings. Consistent formatting makes it easy for Google to confirm you're one real, stable business rather than several ambiguous ones.</p></div>
+    <div class="faq-item"><h2>Does fixing NAP consistency improve my Google ranking?</h2><p>Not directly, and we won't claim it does. It removes a real, common obstacle to local visibility — Google has less confidence in a business it can't confirm consistently. Fixing it is a prerequisite for good local SEO, not a ranking hack on top of it.</p></div>
+    <div class="faq-item"><h2>What's a citation, exactly?</h2><p>Any online mention of your business NAP, whether or not it links back to your site — a Yelp listing, a BBB profile, a YellowPages entry. Each one is a small trust signal, and the value comes from the total set being accurate and consistent, not from any single listing. See the <a href="/citation-manager/guides/local-citation-sites">full list of citation sites</a> we support.</p></div>
+
+    <p class="cat">Using the extension</p>
+    <div class="faq-item"><h2>Which directories does Citation Manager support?</h2><p>Yelp, YellowPages, BBB, Bing Places, Apple Maps Connect, and MapQuest today, with more added based on what people ask for.</p></div>
+    <div class="faq-item"><h2>Will auto-filling a directory's form get my listing flagged as spam?</h2><p>No — the extension fills in the same fields you'd type by hand, with the same information. What gets a listing flagged is fake, duplicate, or misleading business information, which is true whether you type it or an extension does. Use real data and you're fine.</p></div>
+    <div class="faq-item"><h2>How does the AI description generator work, and is it required?</h2><p>It's entirely optional. If you enter your own OpenAI API key, the extension can draft a unique "About this business" description per listing from your master description, industry, and USP, so you're not pasting the same paragraph into fifty directories. Every other feature works without a key.</p></div>
+    <div class="faq-item"><h2>Can I back up or move my data?</h2><p>Yes. Export everything as JSON from the extension at any time, and import it back — on a new machine, a new browser profile, or just as a backup.</p></div>
+
+    <p class="cat">Pricing & agencies</p>
+    <div class="faq-item"><h2>Is Citation Manager actually free, or is that a trial?</h2><p>Free forever for one business profile — full auto-fill, citation tracking and history, and JSON import/export, no time limit. If you look after a single business, that's the whole tool.</p></div>
+    <div class="faq-item"><h2>What does Pro add?</h2><p>Pro ($12/month or $99/year) is for freelancers and agencies managing more than one client: unlimited business profiles, exportable citation reports you can hand a client or attach to an invoice, and priority on new directory requests.</p></div>
+    <div class="faq-item"><h2>I manage citations for multiple clients — how do I hand one a report?</h2><p>Pro's citation report exports a clean summary of a client's NAP and the status of every directory you've worked on, ready to attach to an invoice or send as a deliverable.</p></div>
+
+    <p class="cat">Privacy</p>
+    <div class="faq-item"><h2>Does the extension send my business data to Citation Manager's servers?</h2><p>No. Every profile and citation record stays in your browser's local storage — there's no server that stores it. The only network requests happen if you supply your own OpenAI key to generate a description, or when checking a Pro subscription with ExtensionPay. Full detail on the <a href="/citation-manager/privacy">privacy page</a>.</p></div>
+
+    <div class="cta-band">
+      <h2>Not sure your NAP is even consistent right now?</h2>
+      <p>Run it through the free formatter first — it flags the common mismatches before you touch a single directory.</p>
+      <a href="/citation-manager/nap-formatter" class="btn-primary">Try the Free NAP Formatter</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div><h4>Product</h4><ul>
+        <li><a href="https://chromewebstore.google.com/detail/obpobpkmhihkeminlfajfipdmijmlnbf">Chrome Extension</a></li>
+        <li><a href="/citation-manager#pricing">Pricing</a></li>
+        <li><a href="/citation-manager/faq">FAQ</a></li>
+      </ul></div>
+      <div><h4>Free Tools</h4><ul>
+        <li><a href="/citation-manager/nap-formatter">NAP Formatter</a></li>
+      </ul></div>
+      <div><h4>Resources</h4><ul>
+        <li><a href="/citation-manager/guides/nap-consistency">What Is NAP Consistency?</a></li>
+        <li><a href="/citation-manager/guides/local-citation-sites">Local Citation Sites List</a></li>
+      </ul></div>
+      <div><h4>Support</h4><ul>
+        <li><a href="mailto:hello@dahvio.com">Contact</a></li>
+        <li><a href="/citation-manager/privacy">Privacy</a></li>
+        <li><a href="/citation-manager/terms">Terms</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> Citation Manager · A <a href="https://dahvio.com">DahVio Studios</a> project</div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
