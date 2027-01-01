@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/loadout-assets/analytics.js"></script>
+  <title>LoadOut Privacy Policy</title>
+  <meta name="description" content="How LoadOut handles your data: everything stays in your browser, plus exactly which Chrome permissions it uses and why.">
+  <link rel="canonical" href="https://dahvio.com/loadout-privacy">
+  <meta name="theme-color" content="#f2f7f7">
+    <link rel="icon" href="/loadout-assets/icon-32.png" sizes="32x32" type="image/png">
+  <meta property="og:title" content="LoadOut Privacy Policy">
+  <meta property="og:image" content="https://dahvio.com/loadout-assets/og.jpg">
+  <link rel="stylesheet" href="/loadout-assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar"><div class="wrap header-inner">
+    <a class="brand" href="/loadout"><img src="/loadout-assets/icon-128.png" width="40" height="40" alt=""><strong>LoadOut</strong></a>
+    <nav class="nav" aria-label="Main"><a href="/loadout#features">Features</a><a href="/loadout-guide">Guide</a><a class="btn btn-small" href="https://chromewebstore.google.com/detail/loadout-project-workspace/hlkflndgfegfdgbnhiboeagmdhbgpboj">Add to Chrome</a></nav>
+  </div></header>
+
+  <main id="main" class="doc">
+    <p class="label" style="color: var(--accent)">LoadOut · DahVio Studios</p>
+    <h1>Privacy policy</h1>
+    <p class="updated">Last updated January 1, 2027</p>
+
+    <div class="summary">
+      <p><strong>The short version:</strong> LoadOut keeps everything you put into it in Chrome's storage on your own computer. There are no accounts, no LoadOut servers, no analytics and no ads, and nothing you store in LoadOut is sent to us or anyone else. On this website, we only receive your email address if you join the early-access list, and Google Analytics only sets cookies if you allow it.</p>
+    </div>
+
+    <h2>What the extension stores, and where</h2>
+    <p>LoadOut saves your spaces, projects, modes, links, snippets, notes, next actions, saved tab sessions, saved pages, time entries and settings using Chrome's local extension storage (<code>chrome.storage.local</code>). That data stays on your device, inside your Chrome profile. It is not synced to other devices and is not accessible to DahVio Studios.</p>
+    <p>Backup files you export are saved wherever you choose on your computer. We never see them. Uninstalling the extension deletes its stored data from Chrome.</p>
+    <p>When you import an export file from another tool (such as a bookmarks file, or a OneTab, Toby or Raindrop export), LoadOut reads it inside your browser and keeps only the folders and links you choose. The file isn't uploaded anywhere.</p>
+
+    <h2>What the extension sends over the network</h2>
+    <p>Nothing to us: LoadOut has no servers, and the extension contains no analytics, crash reporting or advertising code. Its fonts and icons are bundled inside the extension, and site icons are shown using Chrome's built-in favicon service rather than a third-party lookup.</p>
+    <p>When you open a link, workspace or search from LoadOut, Chrome loads that website as it normally would, and that website's own privacy policy applies. The optional "Search Google Drive" and "Search Gmail" shortcuts simply open those Google sites with your search term.</p>
+
+    <h2>Chrome permissions and why LoadOut needs them</h2>
+    <div class="perm-wrap">
+      <table class="perm-table">
+        <thead><tr><th scope="col">Permission</th><th scope="col">What LoadOut uses it for</th></tr></thead>
+        <tbody>
+          <tr><td>Storage</td><td>Saving your projects, links, notes and settings on your computer.</td></tr>
+          <tr><td>Tabs</td><td>Reading the titles and addresses of your open tabs when you save a session, search open tabs, or add links from open tabs; opening your saved workspaces.</td></tr>
+          <tr><td>Tab groups</td><td>Grouping a workspace's tabs under the project's name and color.</td></tr>
+          <tr><td>Context menus</td><td>The right-click "Save to project" menu.</td></tr>
+          <tr><td>Favicon</td><td>Showing each site's icon on your link tiles, using Chrome's own icon cache.</td></tr>
+          <tr><td>Idle</td><td>Pausing the optional timer when your computer has been idle or locked, so it doesn't count time you were away. LoadOut only learns "active", "idle" or "locked", nothing about what you were doing.</td></tr>
+          <tr><td>Alarms</td><td>Updating the timer shown on the toolbar icon once a minute.</td></tr>
+          <tr><td>Bookmarks (optional)</td><td>Only requested the first time you choose to add links from your bookmarks or start a project from a bookmark folder. Bookmarks are read inside your browser and never sent anywhere.</td></tr>
+          <tr><td>History and Sessions (optional)</td><td>Only requested if you turn on searching your browsing history and recently closed tabs, from the search box or Settings. LoadOut reads matching history entries and recently closed tabs while you search, to show them as results and reopen the one you pick. They aren't stored or sent anywhere. Turning the option off in Settings removes the permission.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>LoadOut also replaces your new tab page, adds keyboard shortcuts, and adds the <code>lo</code> keyword to Chrome's address bar. None of these involve collecting data.</p>
+
+    <h2 id="website">This website and the early-access list</h2>
+    <p>If you join the early-access list, the email address you enter is sent to <a href="https://formspree.io">Formspree</a>, the service that processes our signup form. We use it only to email you about LoadOut, such as early-access news and turning on your founding-member Pro. We don't sell or share it, and you can ask us to delete it at any time.</p>
+    <p><strong>Analytics.</strong> This website (not the extension) uses Google Analytics 4 to understand how people find and use it: which pages are viewed, where visitors came from, and roughly what kind of device and region they're using. It runs with Google Consent Mode:</p>
+    <ul>
+      <li><strong>If you click Allow</strong>, Google Analytics sets first-party cookies (named with the LoadOut-specific prefix, such as <code>loadout_ga</code> and <code>loadout_ga_…</code>) that recognize return visits. They expire after 13 months.</li>
+      <li><strong>If you click No thanks, or don't choose</strong>, no analytics cookies are set. Google may still receive limited cookieless signals, such as that a page was viewed, which aren't used to recognize you across visits.</li>
+    </ul>
+    <p>Google processes this data on our behalf. We don't use it for advertising, and we don't send Google your email address. You can change your choice at any time with <button type="button" class="linklike" data-consent-settings>Cookie settings</button>, which is also at the bottom of every page; choosing No thanks removes the analytics cookies.</p>
+    <p>Our host, <a href="https://vercel.com">Vercel</a>, may also process standard technical request information, such as IP addresses, to deliver the site and keep it secure.</p>
+
+    <h2>Chrome Web Store user data policy</h2>
+    <p>LoadOut's use of information received through Chrome extension APIs adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+
+    <h2>Children</h2>
+    <p>LoadOut isn't directed at children under 13, and we don't knowingly collect personal information from them.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, we'll update the date at the top of this page. Significant changes will also be noted in the extension's release notes.</p>
+
+    <h2>Contact</h2>
+    <p>Questions or deletion requests: <a href="mailto:hello@dahvio.com">hello@dahvio.com</a>. LoadOut is made by <a href="https://dahvio.com">DahVio Studios</a>.</p>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>LoadOut is made by <a href="https://dahvio.com">DahVio Studios</a> · © 2027</span>
+      <nav aria-label="Footer">
+        <a href="/loadout-guide">User guide</a>
+        <a href="/loadout-privacy">Privacy</a>
+        <button type="button" class="linklike" data-consent-settings>Cookie settings</button>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
+
