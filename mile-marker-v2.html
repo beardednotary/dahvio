@@ -11,6 +11,14 @@
 <meta name="theme-color" content="#006747">
 <meta name="robots" content="noindex, nofollow">
 <title>Mile Marker</title>
+<script>(function () {
+  // The studio splash: every launch in the app (STUDIO decides there); on the web, the first page
+  // of a browser session, so a reload does not play it again. ?studio=1 always, ?studio=0 never.
+  var q = location.search, on = /[?&]studio=1\b/.test(q);
+  if (/[?&]studio=0\b/.test(q)) return;
+  if (!on) try { if (!sessionStorage.getItem('mm_studio')) { sessionStorage.setItem('mm_studio', '1'); on = true; } } catch (e) {}
+  if (on) document.documentElement.classList.add('studio');
+})();</script>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=VT323&family=Caveat:wght@500;700&family=Permanent+Marker&family=Nanum+Pen+Script&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <style>
 /* ═══════════════════════════════════════════════════════════════════════
@@ -532,6 +540,41 @@ html.look-worn .rs-led::after { content: ''; position: absolute; inset: 0; borde
 /* handwriting: one span per letter, each with its own small turn */
 .hw { display: inline-block; white-space: nowrap; }
 .hc { display: inline-block; }
+/* ── the studio splash (STUDIO in the script) ─────────────────────────────────────────────
+   It opens on the launch screen (the gauge at dusk). Night comes down from the top; a guide sign on
+   two posts is there in the dark; headlights sweep onto it from the left, hold, and leave to the
+   right; then the ground goes to day (the game's own 0.9 s) and the roads screen comes up under it. */
+html.studio body { --ground: #070707; }
+html.studio #app { opacity: 0; }
+html.studio-out #app { transition: opacity 0.8s ease 0.25s; }
+#studio { position: fixed; inset: 0; z-index: 2000; -webkit-tap-highlight-color: transparent; transition: opacity 0.45s ease; }
+#studio.ss-out { opacity: 0; }
+#studio .ss-dusk, #studio .ss-night { position: absolute; inset: 0; }
+#studio .ss-dusk { background: #070707 url(art/launch-dusk.jpg) center / cover no-repeat; }
+#studio .ss-night { background: #070707; -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 60%); mask-image: linear-gradient(180deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 100% 250%; mask-size: 100% 250%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+#studio.ss-go .ss-night { animation: ss-dusk 1.1s cubic-bezier(0.45, 0, 0.55, 1) 0.3s both; }
+#studio.ss-still .ss-night { -webkit-mask-image: none; mask-image: none; animation: ss-fade 0.5s ease 0.4s both; }
+#studio.ss-still .ss-stage { animation: ss-fade 0.4s ease 0.9s both; }
+@keyframes ss-dusk { from { -webkit-mask-position: 0 100%; mask-position: 0 100%; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+@keyframes ss-fade { from { opacity: 0; } to { opacity: 1; } }
+#studio .ss-stage { position: absolute; left: 50%; top: 24%; width: min(78vw, 340px); aspect-ratio: 851 / 1104; transform: translateX(-50%) scale(0.955); transform-origin: 50% 24%; }
+#studio .ss-layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#studio .ss-dark { opacity: 0; }
+#studio .ss-lit { -webkit-mask-image: linear-gradient(98deg, transparent 0%, transparent 24%, #000 33%, #000 67%, transparent 76%, transparent 100%); mask-image: linear-gradient(98deg, transparent 0%, transparent 24%, #000 33%, #000 67%, transparent 76%, transparent 100%);
+  -webkit-mask-size: 500% 100%; mask-size: 500% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+#studio.ss-go .ss-stage { animation: ss-near 3.6s linear 1.1s both; }
+#studio.ss-go .ss-dark { animation: ss-dark 3.6s linear 1.1s both; }
+#studio.ss-go .ss-lit { animation: ss-beam 3.6s linear 1.1s both; }
+#studio.ss-still .ss-stage { transform: translateX(-50%); }
+#studio.ss-still .ss-lit { -webkit-mask-image: none; mask-image: none; }
+@keyframes ss-near { from { transform: translateX(-50%) scale(0.955); } to { transform: translateX(-50%) scale(1); } }
+@keyframes ss-dark { 0%, 8% { opacity: 0; } 30%, 100% { opacity: 0.75; } }
+@keyframes ss-beam {
+  0%, 13% { -webkit-mask-position: 100% 0; mask-position: 100% 0; animation-timing-function: cubic-bezier(0.25, 0.55, 0.35, 1); }
+  41%, 76% { -webkit-mask-position: 50% 0; mask-position: 50% 0; animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.45); }
+  97%, 100% { -webkit-mask-position: 0% 0; mask-position: 0% 0; }
+}
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 
@@ -1550,10 +1593,10 @@ const NODES = {
     ],
     choices: [
       { text: "Take a room at the Desert Wind", sub: "$30 for a bed, AC and a lock on the door. Doesn't put anything in the tank.", type: "safe", requires: {"walletMin":30}, next: "sw_008", deltas: { wallet: -30, nerve: +1 }, flags: {"stayed_roys":true,"stayed_desert_wind":true},
-        after: ["You take it because the sign says cheap, and cheap is a relative word when you are tired enough."] },
-      { text: "Sleep in the car", sub: "Free. The only lock is the car's.", type: "neutral", next: "sw_008", deltas: { nerve: -2, gut: -1 }, flags: {"slept_car":true} },
+        after: ["You take it because the sign says cheap, and cheap is a relative word when you are tired enough.", "The motel has been called the Desert Wind since 1961, according to the sign. The room smells like the last ten people who stayed here but the AC works and the lock catches."] },
+      { text: "Sleep in the car", sub: "Free. The only lock is the car's.", after: ["The back seat is exactly as comfortable as it looks."], type: "neutral", next: "sw_008", deltas: { nerve: -2, gut: -1 }, flags: {"slept_car":true} },
       { text: "Keep driving through the night", sub: "Risky — saves the room money and costs you the sleep.", type: "risky", check: { stat: "nerve", difficulty: 7 }, road: -2, success: { next: "sw_0105", deltas: { tank: -18, nerve: -3, gut: -2 }, flags: { drove_through_night: true } }, failure: { next: "death_night", deltas: { tank: -18, nerve: -3, gut: -2 } } },
-      { text: "Buy gas, sleep in the car", sub: (s) => pumpSub(s, { rate: 0.30 }, "Town prices. The lot is lit all night and you will not sleep well."), type: "safe", requires: pumpOpen, lockText: pumpClosed, pump: { rate: 0.30 }, next: "sw_008", deltas: { nerve: -2, gut: -1 }, flags: {"slept_car":true} }
+      { text: "Buy gas, sleep in the car", sub: (s) => pumpSub(s, { rate: 0.30 }, "Town prices. The lot is lit all night and you will not sleep well."), after: ["The back seat is exactly as comfortable as it looks."], type: "safe", requires: pumpOpen, lockText: pumpClosed, pump: { rate: 0.30 }, next: "sw_008", deltas: { nerve: -2, gut: -1 }, flags: {"slept_car":true} }
     ]
   },
 
@@ -1568,10 +1611,10 @@ const NODES = {
     ],
     choices: [
       { text: "Take a room at Roy's", sub: "$24 — a key and four walls. The pump will still be there in the morning, and it will still be expensive.", type: "safe", requires: {"walletMin":24}, next: "sw_008", deltas: { wallet: -24, nerve: +1 }, flags: {"stayed_roys":true},
-        after: ["The man behind the counter doesn't look up. Kingman can wait until morning."] },
-      { text: "Sleep in the car", sub: "Saves the Wallet. Roy doesn't care either way.", type: "neutral", next: "sw_008", deltas: { nerve: -2, gut: -1 }, flags: {"slept_car":true} },
+        after: ["The man behind the counter doesn't look up. Kingman can wait until morning.", "Roy's room is exactly what it costs. A bed, a window unit that works, a TV with four channels. The taxidermy on the office wall doesn't follow you back here. You checked."] },
+      { text: "Sleep in the car", sub: "Saves the Wallet. Roy doesn't care either way.", after: ["The back seat is exactly as comfortable as it looks."], type: "neutral", next: "sw_008", deltas: { nerve: -2, gut: -1 }, flags: {"slept_car":true} },
       { text: "Keep driving through the night", sub: "Risky — Kingman can wait, if you can.", type: "risky", check: { stat: "nerve", difficulty: 7 }, road: -2, success: { next: "sw_0105", deltas: { tank: -18, nerve: -3, gut: -2 }, flags: { drove_through_night: true } }, failure: { next: "death_night", deltas: { tank: -18, nerve: -3, gut: -2 } } },
-      { text: "Buy gas, sleep in the car", sub: (s) => pumpSub(s, { rate: 0.34 }, "Roy's gas is the most expensive on this road. It is also here."), type: "safe", requires: pumpOpen, lockText: pumpClosed, pump: { rate: 0.34 }, next: "sw_008", deltas: { nerve: -2, gut: -1 }, flags: {"slept_car":true} }
+      { text: "Buy gas, sleep in the car", sub: (s) => pumpSub(s, { rate: 0.34 }, "Roy's gas is the most expensive on this road. It is also here."), after: ["The back seat is exactly as comfortable as it looks."], type: "safe", requires: pumpOpen, lockText: pumpClosed, pump: { rate: 0.34 }, next: "sw_008", deltas: { nerve: -2, gut: -1 }, flags: {"slept_car":true} }
     ]
   },
 
@@ -1604,6 +1647,9 @@ const NODES = {
         "The knock comes again. Same rhythm. Same patience."
       ];
     },
+    brief: (s) => s.flags.slept_car
+      ? ["Something taps the driver's side glass. Two taps. Patient.", "The dashboard clock reads 2:03. Someone is standing just outside the cone of the parking lot light."]
+      : ["Somewhere around two in the morning, a knock at the door.", "Two knocks. Measured. Patient. You can't see who's at the door from this angle."],
     choices: [
       // The morning scene has always said something was taken in the night. Now it is.
       // Answering is the only branch where it comes back, which is the whole point of her.
@@ -1659,6 +1705,9 @@ const NODES = {
     textFn: (s) => s.flags.slept_car
       ? ["You look through the windshield without lifting your head much.", "A man stands near the front of your car with his back to you. You can't see his face. You can see his jacket.", "Denim. Faded. A patch on the left shoulder you can't quite make out.", "He taps the glass again. Patient.", "You blink once. Longer than you mean to.", "When you look again he's gone. The lot is empty except for a denim jacket folded under the passenger-side wiper.", "You don't get out to take it.", "In the morning it's still there."]
       : ["You ease the curtain back an inch.", "A man. Standing at your door with his back to the window. You can't see his face. You can see his jacket.", "Denim. Faded. A patch on the left shoulder you can't quite make out.", "He knocks again. Patient.", "You let the curtain fall.", "You don't open the door.", "Five minutes later you look again. He's gone. The lot is empty except for a denim jacket folded over your door handle.", "You don't open the door to get it.", "In the morning it's still there."],
+    brief: (s) => s.flags.slept_car
+      ? ["A man stands near the front of your car with his back to you. Denim jacket, faded, a patch on the left shoulder.", "You blink. He's gone. The jacket is folded under the passenger-side wiper.", "In the morning it's still there."]
+      : ["A man at your door with his back to the window. Denim jacket, faded, a patch on the left shoulder.", "Five minutes later he's gone. The jacket is folded over your door handle.", "In the morning it's still there."],
     choices: [
       { text: "Take the jacket", sub: "It's just a jacket. Probably.", type: "risky", next: "sw_009", road: -1, flags: {"took_jacket":true} },
       { text: "Leave it. Don't touch it.", sub: "Some things you leave where they are.", type: "safe", next: "sw_009", road: +1 }
@@ -1698,6 +1747,19 @@ const NODES = {
       else base.push("Something small is missing. You stand there and inventory without meaning to. Something was taken in the night.", "Whoever it was had standards. Or at least a sense of proportion.");
       base.push("You look at the other car in the lot.", "It's empty.", "The office isn't open yet.");
       return base;
+    },
+    brief: (s) => {
+      const b = ["Morning. You put your bag in the back seat.", "Something is wrong."];
+      if (s.flags.took_jacket) b.push("The jacket is gone from the back seat. You remember putting it there.");
+      else if (s.flags.lost_in_the_night) {
+        const took = s.taken || 0;
+        b.push(took === 0 ? "Your wallet is on the gravel under the driver's door, open. There was nothing in it to take. Somebody checked anyway."
+          : took >= 12 ? "Your wallet is on the gravel under the driver's door, open, twelve dollars lighter. Everything else is still in it."
+          : "Your wallet is on the gravel under the driver's door, open and empty. Everything else is still in it.");
+      }
+      else b.push("Something small is missing. Something was taken in the night.");
+      b.push("The office isn't open yet.");
+      return b;
     },
     choices: [
       { text: "Ask at the office", sub: "Nerve check — the office opens at eight. You have time.", type: "neutral", check: { stat: "nerve", difficulty: 6 }, success: { next: "sw_009a", deltas: { wallet: +10, nerve: +1 } }, failure: { next: "sw_009b", deltas: { nerve: -1 } } },
@@ -1786,6 +1848,11 @@ const NODES = {
       base.push("A truck goes by close enough to move your hair. Then nothing for a long time.");
       return base;
     },
+    brief: (s) => {
+      const b = ["Fifty miles out the car starts pulling right.", "Front passenger side, down to the rim. No nail. No glass. It's just flat."];
+      if (s.flags.hitchhiker_picked_up) b.push("The valve cap is on the roof of the car. You don't remember checking the pressure in Needles.");
+      return b;
+    },
     choices: [
       { text: "Put the spare on", sub: "Free. It's a donut — fifty miles an hour and you feel every hill.", type: "safe", next: "sw_010", outcome: "spare", deltas: { nerve: -2, tank: -6 }, flags: { on_donut: true } },
       { text: "Get a real tire in Winslow", sub: "Requires $24 — mounted, balanced, an hour you don't have. Keeps every road up the grade open.", type: "safe", requires: { walletMin: 24 }, next: "sw_010", outcome: "mounted", deltas: { wallet: -24 } },
@@ -1839,6 +1906,12 @@ const NODES = {
       base.push("There's a hundred and ten miles of nothing between here and the rest area, and an open hole into your tank.");
       return base;
     },
+    brief: (s) => {
+      const b = ["You can smell gas. The filler door is open and the cap is gone. The tether is still there, unbroken, with nothing on the end of it."];
+      if (s.flags.hitchhiker_picked_up) b.push("You think about Needles. You can picture putting it back so clearly that you stop trusting the picture.");
+      b.push("A hundred and ten miles of nothing to the rest area.");
+      return b;
+    },
     choices: [
       { text: "Stuff a rag in the filler neck", sub: "Free. It won't seal. You'll smell it the whole way and the tank will keep breathing out.", type: "safe", next: "sw_010", outcome: "rag", deltas: { nerve: -2 }, flags: { leaky_cap: true } },
       { text: "Buy a cap at the next place that has one", sub: "Requires $15 — a universal, the wrong colour, and it will be on the car forever.", type: "safe", requires: { walletMin: 15 }, next: "sw_010", outcome: "bought", deltas: { wallet: -15 } },
@@ -1890,6 +1963,12 @@ const NODES = {
         base.push("In the side mirror he's on the radio, holding your license up to the light like there's a watermark on it.");
       base.push("Eleven minutes. You know because you watched the clock do it.", "Then he's back, and he hands it through, and he says: 'You're fine.'", "He doesn't say what you're fine from.");
       return base;
+    },
+    brief: (s) => {
+      const b = ["Lights behind you. No siren. You were doing sixty-two.", "A county car. He takes your license back to his car and keeps it eleven minutes."];
+      if (s.flags.elcamino_context_unlocked || s.flags.elcamino_approached) b.push("In the side mirror he's on the radio, holding your license up to the light.");
+      b.push("Then he hands it through. 'You're fine.' He doesn't say what you're fine from.");
+      return b;
     },
     choices: [
       { text: "Say thank you and go", sub: "Costs fuel — eleven minutes of idling in the heat, and nothing learned.", type: "safe", next: "sw_010", outcome: "went", deltas: { tank: -11, nerve: -1 } },
@@ -1946,6 +2025,16 @@ const NODES = {
       else base.push("He doesn't look up.");
       base.push("He folds the map.", "'You made it this far,' he says.", "It's not a question.");
       return base;
+    },
+    brief: (s) => {
+      const b = ["A rest stop. The El Camino is there. Of course it is.", "He's at a concrete picnic table with a paper map, folded wrong."];
+      if (s.flags.elcamino_trusted && s.flags.stopped_on_cords_road) b.push("He looks up, and then past you, back down the road you came in on. He doesn't ask about it.");
+      else if (s.flags.elcamino_trusted) b.push("He looks up like he was expecting you again.");
+      else if (s.flags.elcamino_debt) b.push(s.flags.washed_hands ? "His eyes go to your hands first. They're clean. He looks a moment longer anyway." : "His eyes go to your hands first. Then your face. Like he's checking something.");
+      else if (s.flags.took_jacket) b.push("He looks at you long enough that you become aware of what you're wearing.");
+      else if (s.flags.found_note) b.push("His eyes go to your shirt pocket. Where the note is. Just for a second.");
+      b.push("'You made it this far,' he says. It's not a question.");
+      return b;
     },
     choices: [
       { text: "Sit down", sub: "You've earned a minute. So has this.", type: "neutral", next: "sw_010a", deltas: { nerve: +2, gut: +1 } },
@@ -2012,6 +2101,15 @@ const NODES = {
       base.push("There is a pullout ahead. There is also traffic behind you and a long grade still climbing.");
       return base;
     },
+    brief: (s) => {
+      const b = [];
+      if (s.flags.drove_through_night) b.push("You don't remember deciding to keep driving. You remember yellow lines.");
+      b.push("The road climbs into pines. Then the temperature gauge starts moving the wrong way. Not the fuel gauge. The other one.");
+      if (s.flags.trucker_help) b.push("The trucker told you this grade eats cooling systems. Knowing doesn't help as much as it usually does.");
+      if (s.flags.on_donut) b.push("The donut was rated for fifty. You have not been doing fifty.");
+      b.push("There's a pullout ahead, traffic behind you, and a long grade still climbing.");
+      return b;
+    },
     choices: [
       { text: "Pull over and let it cool", sub: "Safe — costs time, gas and some nerve, but the car lives.", type: "safe", next: "sw_0105a", deltas: { nerve: -1 } },
       { text: "Turn off the AC and nurse it uphill", sub: "Gut check — slow, ugly, maybe enough.", type: "neutral", check: { stat: "gut", difficulty: 7 }, success: { next: "sw_0105d", deltas: { gut: +1 }, flags: { killed_ac: true } }, failure: { next: "sw_0105_fail", deltas: { tank: -14, nerve: -2 } } },
@@ -2038,6 +2136,10 @@ const NODES = {
     tags: ["travel","money","night"],
     mile: 470, paywall: false,
     text: ["You keep your foot light and your eyes on the needle.", "The gauge rises, holds, then drops just enough to let you breathe again.", "Flagstaff comes up in fragments: exits, lights, pines, trucks grinding uphill in the right lane. A city, or what passes for one at this hour. The first place since Kingman with more than one of anything.", "There's a station at the bottom of the ramp with every light on and a price on the sign that would be ordinary anywhere else. Out here it reads like a misprint.", "You made it over the grade. That was the hard part. This is the part where you decide whether to be smart about it."],
+    brief: [
+      "The gauge rises, holds, then drops just enough to let you breathe.",
+      "Flagstaff. A station at the bottom of the ramp with every light on and a price that reads like a misprint."
+    ],
     choices: [
       { text: "Fill up under the lights", sub: (s) => pumpSub(s, { rate: 0.24 }, "City prices. The cheapest gas since Barstow."), type: "safe", requires: pumpOpen, lockText: pumpClosed, pump: { rate: 0.24 }, next: "sw_0107", outcome: "filled" },
       { text: "Keep the engine easy", sub: "No coasting. Not yet. The state line might be cheaper, or might not be there.", type: "neutral", next: "sw_0107" }
@@ -2058,6 +2160,10 @@ const NODES = {
     // The Planner's card is the only
     // thing on this route that works because of who you are rather than what you rolled.
     text: ["The frontage road runs close enough to I-40 that you can see the traffic and far enough that it feels like a different trip.", "For ten minutes you think you made the wrong choice.", "Then the road drops slightly, the engine noise softens, and the gauge settles.", "There's a station on the frontage road with the canopy lights on and nothing else. CASH INSIDE, says the pump, and inside is dark. The card reader has a green light on it."],
+    brief: [
+      "On the frontage road the gauge settles.",
+      "A station with the canopy lights on and nothing else. CASH INSIDE, says the pump, and inside is dark. The card reader has a green light on it."
+    ],
     choices: [
       { text: "Pay at the pump", sub: (s) => s.archetype === 'planner' ? pumpSub(s, { rate: 0.30 }, "The reader has a green light. The one card you own that still works is a gas card, and this is a pump.") : "A card the reader will take. Yours stopped being a card in Bakersfield.", type: "safe", requires: (s) => s.archetype === 'planner' && pumpOpen(s), lockText: (s) => s.archetype === 'planner' ? pumpClosed(s) : "no card. CASH INSIDE, and inside is dark.", pump: { rate: 0.30 }, next: "sw_0107", outcome: "card" },
       { text: "Back on the interstate", sub: "A little worse off, but moving.", type: "neutral", next: "sw_0107", outcome: "passed" }
@@ -2079,6 +2185,10 @@ const NODES = {
     tags: ["tension"],
     mile: 470, paywall: false,
     text: ["The gauge climbs into the red and stays there.", "Then the engine gives you a sound you have never heard before and immediately understand.", "You coast to the shoulder with semis shaking the car every few seconds.", "Steam leaks from under the hood.", "This is no longer a driving problem. This is a stranded problem."],
+    brief: [
+      "The gauge climbs into the red and stays there. Then a sound you have never heard before and immediately understand.",
+      "Steam from under the hood. Semis shaking the car every few seconds."
+    ],
     choices: [
       { text: "Call for a tow", sub: "Requires $35 — it'll cost you, but it works.", type: "safe", requires: {"walletMin":35}, next: "sw_0107", outcome: "towed", deltas: { wallet: -35, tank: +45, nerve: -1 } },
       { text: "Flag someone down", sub: "Nerve check — you need a stranger to care.", type: "risky", check: { stat: "nerve", difficulty: 7 }, road: +1, success: { next: "sw_0107", outcome: "flagged", deltas: { tank: +26, nerve: -1 } }, failure: { next: "sw_0107", deltas: { nerve: -2, gut: -1 }, strand: true, strandReturn: "sw_011" } },
@@ -2144,9 +2254,22 @@ const NODES = {
       base.push("There are three crosses wired to the guardrail. Plastic flowers gone white in the sun. The wire isn't rusted, which means somebody has been out here recently enough to replace it.");
       return base;
     },
+    brief: (s) => {
+      const b = s.flags.killed_ac
+        ? ["You shut the AC off. The engine starts sounding better. You start sounding worse.", "At a turnout you get out, and the cold puts a hand flat on your chest."]
+        : ["You get out while it cools. The cold puts a hand flat on your chest."];
+      b.push("Then you notice the quiet.");
+      if (s.flags.on_donut) b.push("The donut looks smaller than it did at three in the afternoon.");
+      b.push("Three crosses are wired to the guardrail. The wire isn't rusted.");
+      return b;
+    },
     choices: [
-      { text: "Sit on the guardrail until it passes", sub: "Costs nothing but time. You need the minute more than you'll admit.", type: "safe", next: "sw_0107", outcome: "sat", deltas: { nerve: +1, gut: +1 } },
-      { text: "Walk out past the end of the turnout", sub: "Gut check — there's nothing out there. That's most of the point.", type: "risky", check: { stat: "gut", difficulty: 6 },
+      { text: "Sit on the guardrail until it passes", sub: "Costs nothing but time. You need the minute more than you'll admit.", after: [
+          "Not silence. Silence has a sound to it. This has none at all, and your ears keep going out looking and coming back with nothing, over and over, the way your tongue goes to a missing tooth."
+        ], type: "safe", next: "sw_0107", outcome: "sat", deltas: { nerve: +1, gut: +1 } },
+      { text: "Walk out past the end of the turnout", sub: "Gut check — there's nothing out there. That's most of the point.", after: [
+          "Not silence. Silence has a sound to it. This has none at all, and your ears keep going out looking and coming back with nothing, over and over, the way your tongue goes to a missing tooth."
+        ], type: "risky", check: { stat: "gut", difficulty: 6 },
         success: { next: "sw_0107", outcome: "walked", deltas: { gut: +2 } },
         failure: { next: "sw_0107", outcome: "turned_back", deltas: { nerve: -2 } } },
       { text: "Get back in the car", sub: "Costs Nerve — you're still not right and you're driving anyway.", type: "neutral", next: "sw_0107", outcome: "left", deltas: { nerve: -1 } }
@@ -2206,6 +2329,16 @@ const NODES = {
       );
       return base;
     },
+    brief: (s) => {
+      const b = ["The land opens out flat and enormous, and at night you can't see any of it."];
+      if (s.flags.on_donut) b.push("The donut hums at a different pitch than the other three.");
+      b.push(SW_SIGN.paint(['TRADING POST', 'MOCCASINS &middot; ICE', '42 MILES'], { arrow: true }),
+        "Twenty-two.",
+        SW_SIGN.paint(['TRADING POST', 'MOCCASINS &middot; ICE', '22 MILES'], { arrow: true, worn: true }),
+        "Then the exit, and the building. Dark. The pumps are gone. Not closed, gone.",
+        "There is a light on around the back.");
+      return b;
+    },
     choices: [
       { text: "Take the exit", sub: "Gut check — somebody's back there. That's either good or it isn't.", type: "risky", check: { stat: "gut", difficulty: 7 }, road: +1,
         success: { next: "sw_011", outcome: "post_open", pump: { rate: 0.62, cap: 45 }, deltas: { gut: +1 } },
@@ -2258,6 +2391,12 @@ const NODES = {
       if (s.flags.knows_cord_name) base.push("Watch the second one. That's what he said. You remember it.");
       return base;
     },
+    brief: (s) => {
+      const b = ["New Mexico. Not dramatically different from Arizona. Just enough.", "Albuquerque is still a stretch. A couple of gas stations between here and the city limits."];
+      if (s.flags.knows_cord_name) b.push("Watch the second one. That's what he said.");
+      return b;
+    },
+    after: ["The air through the window has something in it that wasn't there before."],
     choices: [
       { text: "Stop at the first station", sub: (s) => pumpSub(s, { rate: 0.36 }, "A known quantity, and it knows it's the last one for a while."), type: "safe", requires: pumpOpen, lockText: pumpClosed, pump: { rate: 0.36 }, next: "sw_011a" },
       { text: "Push to the second station", sub: (s) => s.flags.knows_cord_name ? "28c a point if it's there, and he said watch it. You're watching." : "28c a point if it's there at all. Cheaper than the first. Might not exist.", type: "neutral", requires: pumpOpen, lockText: pumpClosed, check: { stat: "gut", difficulty: 6 }, success: { next: "sw_011b", pump: { rate: 0.28 }, deltas: { gut: +1 } }, failure: { next: "sw_011c", deltas: { gut: -1 } } },
@@ -2278,6 +2417,12 @@ const NODES = {
         base.push("At the next pump a kid about your age is feeding bills into the slot one at a time, watching the number on the pump instead of the number on the sign. Four. Five. He stops at six because that's what there was.", "Pay the next one, the man said.");
       base.push("Albuquerque is close.", "The road is clear.");
       return base;
+    },
+    brief: (s) => {
+      const b = ["The first station is expensive but fine."];
+      if (s.flags.owes_the_road) b.push("At the next pump a kid is feeding bills in one at a time. He stops at six because that's what there was.", "Pay the next one, the man said.");
+      b.push("Albuquerque is close.");
+      return b;
     },
     choices: [
       { text: "Put ten on the kid's pump", sub: "Costs $10 — you were told to pay the next one. This is the next one.", type: "neutral", showIf: (s) => !!s.flags.owes_the_road, requires: { walletMin: 10 }, road: +2, next: "sw_012", outcome: "paid_forward", deltas: { wallet: -10 }, flags: { paid_it_forward: true } },
@@ -2307,6 +2452,13 @@ const NODES = {
         base.push("At the next island a woman with two kids asleep in the back runs her card and it comes back declined, and she runs it again, slower, like that's the variable.", "Pay the next one, the man said.");
       base.push("Albuquerque is close.");
       return base;
+    },
+    brief: (s) => {
+      const b = ["The second station is cheaper."];
+      b.push(s.flags.knows_cord_name ? "The sign says one price. The pump charges a lower one. Posted wrong, like he said. Cord knew it." : "Your gut knew it. Sometimes that's enough.");
+      if (s.flags.owes_the_road) b.push("At the next island a woman with two kids asleep in the back runs her card and it comes back declined.", "Pay the next one, the man said.");
+      b.push("Albuquerque is close.");
+      return b;
     },
     choices: [
       { text: "Put ten on her pump", sub: "Costs $10 — you were told to pay the next one. This is the next one.", type: "neutral", showIf: (s) => !!s.flags.owes_the_road, requires: { walletMin: 10 }, road: +2, next: "sw_012", outcome: "paid_forward", deltas: { wallet: -10 }, flags: { paid_it_forward: true } },
@@ -2351,6 +2503,11 @@ const NODES = {
       "You sit on the shoulder a mile on and do the math. It's the only part of this you have any say in.",
       "It's close.",
       "Very close."
+    ],
+    brief: [
+      "The second station is closed off: a sheriff's car across the entrance, a deputy waving you past.",
+      "In the mirror, two people stand well back from something on the concrete.",
+      "A mile on you do the math. It's close. Very close."
     ],
     choices: [
       { text: "Push for Albuquerque", sub: "The city's close. The tank is what it is.", type: "risky", check: { stat: "tank", difficulty: 7 },
@@ -2477,6 +2634,11 @@ const NODES = {
       "He says he's got a can in the back and there's a station about twenty minutes on.",
       "'Twenty-five,' he says. 'For the can and the trouble.'",
       "He says it the way you'd say the time."
+    ],
+    brief: [
+      "The engine doesn't announce it. It just stops pulling.",
+      "You wait on the shoulder until a truck pulls over. The driver has a can in the back.",
+      "'Twenty-five,' he says. 'For the can and the trouble.'"
     ],
     choices: [
       { text: "Pay him the twenty-five", sub: "Requires $25 — the simple, expensive version.", type: "safe", requires: { walletMin: 25 }, next: "strand_resume", outcome: "paid", deltas: { wallet: -25, tank: +30 } },
@@ -2786,6 +2948,106 @@ function nativeBridge() { return (typeof window !== 'undefined' && window.MMNati
     new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) tiles(n.matches && n.matches('.mq-row') ? n.parentNode : n); }))).observe(document.body, { childList: true, subtree: true });
   };
   if (document.body) watch(); else document.addEventListener('DOMContentLoaded', watch);
+})();
+// The studio's splash, at every launch of the app: dusk, then a DahVio Studios guide sign at night.
+// It starts on the launch screen's own picture, so boot() waits for STUDIO.loaded before it lifts
+// the native splash, then calls STUDIO.go(). A tap skips it. With Reduce Motion it fades from dusk
+// to the lit sign, still, for 2.2 s. On the web it plays on the first page of a browser session
+// (the script in <head> decides, before anything paints). ?studio=1 always, ?studio=0 never.
+const STUDIO = (function studio() {
+  const off = { go() {}, loaded: Promise.resolve() };
+  if (typeof location === 'undefined' || typeof document === 'undefined' || !document.documentElement || typeof document.addEventListener !== 'function') return off;
+  const q = location.search || '', root = document.documentElement;
+  if (/[?&]studio=0\b/.test(q) || !(root.classList.contains('app') || root.classList.contains('studio') || /[?&]studio=1\b/.test(q))) { root.classList.remove('studio'); return off; }
+  root.classList.add('studio');
+  const MARK = 'M570 291H730Q823 291 866 351L760 593Q742 606 710 606H570Z M660 370H709C807 370 807 519 709 519H660Z M875 366L928 472L1010 291L1132 291L973 606L883 606L823 484Z';
+  const NAME = [
+    ['531', 'M0 641H23C63 641 63 695 23 695H0Z M10 650V686H23C48 686 48 650 23 650Z'],
+    ['591', 'M2 659Q10 653 21 653Q39 653 39 671V695H29V690C22 700 0 697 0 683Q0 670 18 670H29Q29 656 7 666Z M29 677H18C4 677 9 692 23 687Q29 685 29 680Z'],
+    ['642', 'M0 637H10V659C20 648 42 651 42 671V695H32V673C32 657 10 659 10 674V695H0Z'],
+    ['687', 'M0 641H12L30 682 48 641H59L35 695H24Z'],
+    ['749', 'M3 654H13V695H3Z M8 635C17 635 17 647 8 647C-1 647 -1 635 8 635Z'],
+    ['770', 'M23 653C53 653 53 696 23 696C-7 696 -7 653 23 653Z M23 662C6 662 6 687 23 687C40 687 40 662 23 662Z'],
+    ['843', 'M43 645L39 654C29 647 12 648 12 655C12 665 45 659 45 679C45 697 19 701 0 690L4 681C15 690 34 689 34 681C34 671 1 677 1 657C1 641 23 635 43 645Z'],
+    ['890', 'M7 644H17V654H29V662H17V680Q17 690 28 686L31 693Q7 702 7 681V662H0V654H7Z'],
+    ['927', 'M0 654H10V676C10 692 31 690 31 675V654H41V695H31V690C21 701 0 697 0 678Z'],
+    ['977', 'M34 637H44V695H34V690C22 702 0 695 0 675C0 655 21 647 34 659Z M22 662C6 662 6 687 22 687C39 687 39 662 22 662Z'],
+    ['1033', 'M3 654H13V695H3Z M8 635C17 635 17 647 8 647C-1 647 -1 635 8 635Z'],
+    ['1054', 'M23 653C53 653 53 696 23 696C-7 696 -7 653 23 653Z M23 662C6 662 6 687 23 687C40 687 40 662 23 662Z'],
+    ['1106', 'M36 656L32 664C24 659 11 660 11 665C11 672 37 666 37 683C37 697 15 700 0 692L4 684C13 690 26 689 26 684C26 677 1 683 1 666C1 653 20 650 36 656Z']
+  ];
+  // One sign, drawn twice: unlit (what you can just make out in the dark) and in the headlights.
+  const sign = (id, c) => {
+    const panel = 'x="432" y="206" width="811" height="582" rx="20"';
+    const seams = [309, 412, 515, 618, 721].map(y => '<path d="M432 ' + y + 'H1243" stroke="rgba(0,0,0,0.34)" stroke-width="2.5"/><path d="M432 ' + (y + 2.5) + 'H1243" stroke="rgba(255,255,255,' + c.seamHi + ')" stroke-width="1.5"/>').join('');
+    // U-channel steel: a flat face, a lit flange, a shadowed flange, the channel down the middle
+    const post = x => '<rect x="' + x + '" y="760" width="38" height="560" fill="' + c.post[1] + '"/>' +
+      '<rect x="' + x + '" y="760" width="5" height="560" fill="' + c.post[0] + '"/><rect x="' + (x + 33) + '" y="760" width="5" height="560" fill="' + c.post[2] + '"/>' +
+      '<rect x="' + (x + 14) + '" y="760" width="10" height="560" fill="#000" opacity="0.2"/>';
+    return '<svg class="ss-layer ss-' + id + '" viewBox="412 196 851 1104" aria-hidden="true"><defs>' +
+      '<linearGradient id="' + id + 'fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="0.75" stop-color="#000"/></linearGradient>' +
+      '<mask id="' + id + 'pm" maskUnits="userSpaceOnUse" x="412" y="760" width="851" height="560"><rect x="412" y="760" width="851" height="560" fill="url(#' + id + 'fade)"/></mask>' +
+      '<clipPath id="' + id + 'clip"><rect ' + panel + '/></clipPath>' +
+      '<linearGradient id="' + id + 'shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="' + c.top + '"/><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="0.8" stop-color="#2a1c0c" stop-opacity="0"/><stop offset="1" stop-color="#2a1c0c" stop-opacity="0.34"/></linearGradient>' +
+      '<filter id="' + id + 'grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.4 0"/></filter>' +
+      '<filter id="' + id + 'blot" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.007" numOctaves="2" seed="17"/><feColorMatrix values="0 0 0 0 0.06  0 0 0 0 0.05  0 0 0 0 0.03  1.3 0 0 0 -0.5"/></filter>' +
+      '</defs>' +
+      '<g mask="url(#' + id + 'pm)">' + post(571) + post(1070) + '</g>' +
+      '<g transform="rotate(-0.6 838 497)">' +
+      '<rect x="436" y="212" width="811" height="582" rx="20" fill="#000" opacity="0.5"/>' +
+      '<rect ' + panel + ' fill="' + c.green + '"/>' +
+      '<g clip-path="url(#' + id + 'clip)">' +
+      '<rect x="448" y="222" width="779" height="550" rx="12" fill="none" stroke="' + c.legend + '" stroke-width="12"/>' +
+      '<path d="' + MARK + '" fill="' + c.legend + '" fill-rule="evenodd"/>' +
+      '<g fill="' + c.legend + '" fill-rule="evenodd">' + NAME.map(([x, d]) => '<path transform="translate(' + x + ' 0)" d="' + d + '"/>').join('') + '</g>' +
+      seams +
+      '<rect x="432" y="206" width="811" height="582" filter="url(#' + id + 'blot)" opacity="' + c.blot + '"/>' +
+      '<rect x="432" y="206" width="811" height="582" filter="url(#' + id + 'grain)" opacity="' + c.grain + '"/>' +
+      '<rect x="432" y="206" width="811" height="582" fill="url(#' + id + 'shade)"/>' +
+      '</g>' +
+      '<rect ' + panel + ' fill="none" stroke="rgba(0,0,0,0.55)" stroke-width="3"/>' +
+      '</g></svg>';
+  };
+  const DUSK = 'art/launch-dusk.jpg';
+  const loaded = new Promise(done => {
+    if (typeof Image !== 'function') { done(); return; }
+    const img = new Image();
+    img.onload = img.onerror = () => done();
+    img.src = DUSK;
+    if (img.decode) img.decode().then(done, done);
+    setTimeout(done, 1500);             // never hold the launch longer than this for a picture
+  });
+  const html = '<div id="studio" role="img" aria-label="DahVio Studios"><div class="ss-dusk"></div><div class="ss-night"></div><div class="ss-stage">' +
+    sign('dark', { green: '#0a1511', legend: '#1d1e1b', post: ['#0b0c0c', '#080909', '#050606'], seamHi: 0, top: 0.3, blot: 0.3, grain: 0.6 }) +
+    sign('lit', { green: '#0a6c46', legend: '#f4efe2', post: ['#4a4f52', '#2e3235', '#1b1e20'], seamHi: 0.06, top: 0.3, blot: 0.32, grain: 0.5 }) +
+    '</div></div>';
+  let el = null, started = false, over = false;
+  const end = () => {
+    if (over) return; over = true;
+    root.classList.add('studio-out');
+    root.classList.remove('studio');
+    if (el) el.classList.add('ss-out');
+    setTimeout(() => { if (el && el.parentNode) el.parentNode.removeChild(el); root.classList.remove('studio-out'); }, 1100);
+  };
+  const put = () => {
+    if (el || over) return;
+    document.body.insertAdjacentHTML('beforeend', html);
+    el = document.getElementById('studio');
+    el.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); end(); });
+  };
+  if (document.body) put(); else document.addEventListener('DOMContentLoaded', put);
+  // If boot() never gets there, don't leave anyone on a black screen.
+  setTimeout(() => { if (!started) end(); }, 9000);
+  return {
+    loaded,
+    go() {
+      if (started || over) return; started = true;
+      put();
+      const still = motionReduced();
+      el.classList.add(still ? 'ss-still' : 'ss-go');
+      setTimeout(end, still ? 3300 : 4750);
+    }
+  };
 })();
 // In the app only #scene and #main-screen scroll. If anything moves the page or the shell, put it back.
 (function pinShell() {
@@ -3463,7 +3725,7 @@ function motionReduced() {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
 }
 // Bump this on every build that goes to testers, so "which one did you play?" has an answer.
-const BUILD = '2027-01-01.3';
+const BUILD = '2027-01-01.7';
 
 function startRadioTicker(block, tries) {
   if (block.dataset.started) return;
@@ -3571,11 +3833,13 @@ function foldThrough(nodeId, node) {
   return c;
 }
 
-// ?setup=short (trial, 2027-01-01): a scene with a `brief` shows that instead of its full
-// setup, and the text it moved shows after you choose: the choice's (or roll arm's) `after`,
-// then its outcome, then the scene's own `after`. Without the flag nothing changes.
+// Short setups (2027-01-01): a scene with a `brief` shows that instead of its full setup, and
+// the text it moved shows after you choose: the choice's (or roll arm's) `after`, then its
+// outcome, then the scene's own `after`. With ?setup=long nothing of this runs.
+// On by default since 2027-01-01 (build .7); ?setup=long plays the full text. Off in the node
+// harness, which has no location, unless it sets __SETUP_SHORT.
 const SETUP_SHORT = (typeof globalThis !== 'undefined' && globalThis.__SETUP_SHORT === true) ||
-  (typeof location !== 'undefined' && !!location && /[?&]setup=short\b/.test(location.search || ''));
+  (typeof location !== 'undefined' && !!location && !/[?&]setup=long\b/.test(location.search || ''));
 
 function setupText(node) {
   if (SETUP_SHORT && node.brief) return typeof node.brief === 'function' ? node.brief(state) : node.brief;
@@ -3658,7 +3922,9 @@ function loadNode(nodeId, lead) {
   // Take the only way out the way handleChoice would, and carry this scene's text forward.
   const _pass = foldThrough(nodeId, node);
   if (_pass) {
-    const carried = (lead || []).concat(text.filter(p => !(typeof p === 'string' && p.indexOf('%%RADIO%%') === 0)));
+    // ?setup=short: what the scene moved onto its one way out is said on the way out, here too.
+    const carried = (lead || []).concat(text.filter(p => !(typeof p === 'string' && p.indexOf('%%RADIO%%') === 0)),
+      movedAfter(node, _pass, {}, null) || []);
     applyFlags(_pass.flags);
     if (_pass.road) state.road = Math.max(-8, Math.min(8, (state.road || 0) + _pass.road));
     const before = (state.lastEffects || []).slice();
@@ -4200,7 +4466,9 @@ async function boot() {
   let goto = routeFromUrl();
   try { const g = sessionStorage.getItem('mm_goto'); if (g) { sessionStorage.removeItem('mm_goto'); if (ROUTES[g]) goto = g; } } catch (e) {}
   if (goto && routeState(goto).kind === 'open') showTravellers(goto); else showRoads();
+  await STUDIO.loaded;
   if (n && n.ready) { try { n.ready(); } catch (e) {} }
+  STUDIO.go();
 }
 document.addEventListener('DOMContentLoaded', () => { boot(); });
 </script>
